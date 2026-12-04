@@ -439,6 +439,11 @@ footer p { margin: 0; max-width: var(--measure); }
   var BRANCH = "main";
   var REFRESH_AFTER = 10 * 60 * 1000; // reuse a list fetched in the last 10 minutes
 
+  /* Folders left out of the directory. Anything inside a folder with one of
+     these names (at any level, any capitalisation) is hidden, so moving a
+     file into Archive removes it from this page. */
+  var EXCLUDED_FOLDERS = ["archive"];
+
   /* Research activities, keyed by top-level folder name. Unknown folders
      still appear, titled from the folder name. */
   var AREAS = {
@@ -504,6 +509,7 @@ footer p { margin: 0; max-width: var(--measure); }
       if (!/\.html?$/i.test(file)) return;
       if (parts.length === 1 && /^index\.html?$/i.test(file)) return;
       if (parts.some(function (p) { return p.charAt(0) === "." || p.charAt(0) === "_"; })) return;
+      if (parts.slice(0, -1).some(function (p) { return EXCLUDED_FOLDERS.indexOf(p.toLowerCase()) !== -1; })) return;
 
       var item = { path: path, file: file, title: titleFromName(file) };
 
