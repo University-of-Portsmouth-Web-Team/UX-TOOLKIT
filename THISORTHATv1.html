@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>This or That – UX Toolkit – University of Portsmouth</title>
+<meta name="description" content="Attract loop for the UX research stand: This or That? Help us decide.">
+<meta name="theme-color" content="#009FE3">
+<!-- Lets the page run full screen when added to the iPad home screen -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="This or That">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat+Brush&family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* Design language from the 5 Dec 2026 A4 "This or That" sheets in Figma
+   (Open Days Research > Asset_Open Day Stand (This or That)). */
+:root {
+  color-scheme: light;
+  --blue: #009FE3;
+  --pink: #E4007C;
+  --yellow: #E6E42C;
+  --black: #000000;
+  --white: #FFFFFF;
+  --pale-blue: #CCECF9;
+  --line-grey: #D0D5D8;
+
+  --display: "Anton", Impact, "Arial Narrow", sans-serif;
+  --hand: "Caveat Brush", "Comic Sans MS", cursive;
+  --body: "Montserrat", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+
+  /* One unit that scales with the tablet, landscape first */
+  --u: min(1vw, 1.5vh);
+  --tab-w: calc(var(--u) * 25);
+  --tab-h: calc(var(--tab-w) * 0.45);
+
+  --snap: cubic-bezier(.7, 0, .2, 1);
+  --back: cubic-bezier(.3, 1.45, .5, 1);
+  --out: cubic-bezier(.2, .8, .2, 1);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  background: var(--white);
+  font-family: var(--body);
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+  /* Kiosk niceties: no text selection, callouts or double-tap zoom */
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: manipulation;
+}
+h2, p { margin: 0; font-weight: inherit; }
+
+/* White border round a blue card, like the printed sheets */
+.frame {
+  position: fixed;
+  inset: 0;
+  padding:
+    max(calc(var(--u) * 1.4), env(safe-area-inset-top, 0px))
+    max(calc(var(--u) * 1.4), env(safe-area-inset-right, 0px))
+    max(calc(var(--u) * 1.4), env(safe-area-inset-bottom, 0px))
+    max(calc(var(--u) * 1.4), env(safe-area-inset-left, 0px));
+}
+.card {
+  position: relative;
+  height: 100%;
+  background: var(--blue);
+  overflow: hidden;
+}
+
+/* ---------- Logo tab (always on screen) ---------- */
+.logo-tab {
+  position: absolute;
+  top: 0; left: 0;
+  z-index: 5;
+  width: var(--tab-w);
+  height: var(--tab-h);
+  background: var(--white);
+  clip-path: polygon(0 0, 100% 0, 97% 91.5%, 0 100%);
+}
+.logo-tab svg {
+  position: absolute;
+  left: 8%; top: 15.5%;
+  width: 80%; height: auto;
+}
+
+/* ---------- Scenes ---------- */
+.scene {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: calc(var(--tab-h) + var(--u) * 2) calc(var(--u) * 5) calc(var(--u) * 5);
+  visibility: hidden;
+}
+.scene.is-active, .scene.is-leaving { visibility: visible; }
+
+/* Black headline boxes */
+.box {
+  width: fit-content;
+  background: var(--black);
+  color: var(--white);
+  font-family: var(--display);
+  font-weight: 400;
+  line-height: 1.04;
+  padding: 0.04em 0.16em 0.02em;
+  white-space: nowrap;
+}
+.box--s  { font-size: calc(var(--u) * 7); }
+.box--m  { font-size: calc(var(--u) * 12); }
+.box--l  { font-size: calc(var(--u) * 15); }
+.box--xl { font-size: calc(var(--u) * 20); }
+
+/* Yellow hand-lettered tag */
+.tag {
+  width: fit-content;
+  background: var(--yellow);
+  color: var(--black);
+  font-family: var(--hand);
+  font-size: calc(var(--u) * 6.4);
+  line-height: 1;
+  padding: 0.1em 0.4em 0.14em;
+  rotate: -2deg;
+}
+
+/* Magenta starburst */
+.burst {
+  position: absolute;
+  top: calc(var(--u) * 1);
+  right: calc(var(--u) * 1.5);
+  z-index: 2;
+  width: calc(var(--u) * 31);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+}
+.burst::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--pink);
+  clip-path: polygon(50.0% 0.0%, 55.8% 9.4%, 64.1% 2.0%, 67.0% 12.7%, 77.0% 7.9%, 76.8% 19.0%, 87.8% 17.3%, 84.5% 27.8%, 95.5% 29.2%, 89.3% 38.4%, 99.5% 42.9%, 91.0% 50.0%, 99.5% 57.1%, 89.3% 61.6%, 95.5% 70.8%, 84.5% 72.2%, 87.8% 82.7%, 76.8% 81.0%, 77.0% 92.1%, 67.0% 87.3%, 64.1% 98.0%, 55.8% 90.6%, 50.0% 100.0%, 44.2% 90.6%, 35.9% 98.0%, 33.0% 87.3%, 23.0% 92.1%, 23.2% 81.0%, 12.2% 82.7%, 15.5% 72.2%, 4.5% 70.8%, 10.7% 61.6%, 0.5% 57.1%, 9.0% 50.0%, 0.5% 42.9%, 10.7% 38.4%, 4.5% 29.2%, 15.5% 27.8%, 12.2% 17.3%, 23.2% 19.0%, 23.0% 7.9%, 33.0% 12.7%, 35.9% 2.0%, 44.2% 9.4%);
+}
+.burst__text {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: var(--display);
+  color: var(--white);
+  line-height: 1.05;
+  font-size: calc(var(--u) * 3);
+}
+.burst__big { font-size: calc(var(--u) * 9.6); line-height: 1; }
+
+/* Magenta small-print strip */
+.strip {
+  width: fit-content;
+  margin-top: calc(var(--u) * 2.4);
+  background: var(--pink);
+  color: var(--white);
+  font-weight: 600;
+  font-size: calc(var(--u) * 2.1);
+  line-height: 1.3;
+  padding: calc(var(--u) * 1) calc(var(--u) * 1.6);
+}
+
+/* Scene 1: prize */
+.scene--prize { justify-content: flex-end; }
+.prize { display: flex; flex-direction: column; gap: calc(var(--u) * 1.2); }
+
+/* Scene 2: help us decide */
+.lockup {
+  width: fit-content;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+.lockup .tag { margin-top: calc(var(--u) * 1.2); margin-right: calc(var(--u) * 1); }
+
+/* Scenes 3 and 5: THIS? / THAT? */
+.pick {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--u) * 3);
+}
+
+/* Mini website mock-up cards, as on the A4 sheets */
+.choice {
+  flex: none;
+  width: calc(var(--u) * 31);
+  background: var(--white);
+  border-radius: calc(var(--u) * 1.6);
+  padding: calc(var(--u) * 2.2);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(var(--u) * 1.6);
+  rotate: var(--r, 0deg);
+}
+.choice__label {
+  background: var(--black);
+  color: var(--white);
+  font-family: var(--display);
+  font-size: calc(var(--u) * 4.8);
+  line-height: 1.04;
+  padding: 0.02em 0.3em;
+}
+.choice__img {
+  align-self: stretch;
+  height: calc(var(--u) * 7.5);
+  border-radius: calc(var(--u) * 0.6);
+  background: var(--pale-blue);
+}
+.choice__lines { display: flex; flex-direction: column; gap: calc(var(--u) * 0.9); width: 100%; }
+.choice__lines span { height: calc(var(--u) * 1.1); border-radius: 99px; background: var(--line-grey); width: 86%; }
+.choice__lines span + span { width: 60%; }
+.choice__btn {
+  font-weight: 700;
+  font-size: calc(var(--u) * 1.9);
+  line-height: 1.2;
+  color: var(--white);
+  padding: calc(var(--u) * 1) calc(var(--u) * 2.4);
+  background: var(--pink);
+  border-radius: 99px;
+}
+.choice--that .choice__btn { background: var(--black); border-radius: 0; }
+
+/* Scene 4: OR */
+.scene--or { align-items: center; padding-top: calc(var(--u) * 5); }
+.or {
+  position: relative;
+  width: calc(var(--u) * 46);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--pink);
+  border: calc(var(--u) * 1.4) solid var(--white);
+  display: grid;
+  place-items: center;
+  rotate: -8deg;
+  font-family: var(--display);
+  font-size: calc(var(--u) * 21);
+  line-height: 1;
+  color: var(--white);
+}
+.or::after {
+  content: "";
+  position: absolute;
+  inset: calc(var(--u) * -1.4);
+  border-radius: 50%;
+  border: calc(var(--u) * 1) solid var(--white);
+  opacity: 0;
+}
+
+/* ---------- Motion ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .scene.is-leaving { animation: leave 240ms ease-in forwards; }
+
+  .is-active .wipe { animation: wipe 420ms var(--snap) both; animation-delay: var(--d, 0ms); }
+  .is-active .wipe--rtl { animation-name: wipe-rtl; }
+  .is-active .slap { animation: slap 520ms var(--back) both; animation-delay: var(--d, 0ms); }
+  .is-active .rise { animation: rise 500ms var(--out) both; animation-delay: var(--d, 0ms); }
+  .is-active .impact { animation: shake 380ms linear both; animation-delay: var(--shake, 400ms); }
+
+  .is-active .burst { animation: burst-in 760ms var(--back) both; animation-delay: var(--d, 0ms); }
+  .burst::before { animation: turn 28s linear infinite; }
+
+  .is-active .fly { animation: fly 680ms var(--out) both; animation-delay: var(--d, 0ms); }
+
+  .is-active .or {
+    animation:
+      or-pop 640ms var(--back) both,
+      or-pulse 640ms ease-in-out 900ms infinite alternate;
+  }
+  .is-active .or::after { animation: ring 900ms var(--out) 260ms both; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene.is-active { animation: fade 400ms ease-out both; }
+}
+
+@keyframes fade  { from { opacity: 0; } }
+@keyframes leave { to { opacity: 0; transform: scale(1.12); } }
+@keyframes wipe     { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes wipe-rtl { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0 0 0 0); } }
+@keyframes slap {
+  from { opacity: 0; transform: scale(2.6) rotate(-12deg); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes rise { from { opacity: 0; transform: translateY(120%); } }
+@keyframes shake {
+  0%, 100% { transform: none; }
+  20% { transform: translate(calc(var(--u) * -0.9), calc(var(--u) * 0.5)); }
+  40% { transform: translate(calc(var(--u) * 0.8), calc(var(--u) * -0.5)); }
+  60% { transform: translate(calc(var(--u) * -0.5), calc(var(--u) * 0.3)); }
+  80% { transform: translate(calc(var(--u) * 0.3), calc(var(--u) * -0.2)); }
+}
+@keyframes burst-in {
+  from { opacity: 0; transform: scale(0) rotate(-200deg); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes turn { to { transform: rotate(360deg); } }
+@keyframes fly {
+  from { opacity: 0; transform: translateX(var(--from, 70vw)) rotate(var(--spin, 28deg)); }
+  70%  { opacity: 1; transform: translateX(calc(var(--from, 70vw) * -0.03)) rotate(calc(var(--spin, 28deg) * -0.1)); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes or-pop {
+  from { opacity: 0; transform: scale(0) rotate(-90deg); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes or-pulse { to { transform: scale(1.05); } }
+@keyframes ring {
+  from { opacity: 0.9; transform: scale(1); }
+  to   { opacity: 0; transform: scale(1.6); }
+}
+
+/* Paused: freeze everything mid-move */
+.is-paused .scene,
+.is-paused .scene *,
+.is-paused .scene *::before,
+.is-paused .scene *::after { animation-play-state: paused !important; }
+
+/* ---------- Facilitator pause control ---------- */
+.controls {
+  position: absolute;
+  right: calc(var(--u) * 1.4);
+  bottom: calc(var(--u) * 1.4);
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.pause {
+  width: 44px; height: 44px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.3);
+  color: var(--white);
+  opacity: 0.6;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.pause:hover, .pause:focus-visible, .is-paused .pause { opacity: 1; background: var(--black); }
+.pause:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+.pause svg { width: 18px; height: 18px; }
+.pause .icon-play { display: none; }
+.is-paused .pause .icon-play { display: block; }
+.is-paused .pause .icon-pause { display: none; }
+.status {
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--white);
+  background: var(--black);
+  padding: 6px 10px;
+  opacity: 0;
+}
+.is-paused .status { opacity: 1; }
+</style>
+
+<!-- Microsoft Clarity -->
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zcjijuxicg");
+</script>
+</head>
+<body>
+<div class="frame">
+<main class="card">
+
+  <div class="logo-tab">
+    <svg viewBox="0 0 227 89" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="University of Portsmouth">
+      <path d="M5.37299 46.5396C5.37299 57.0485 13.9066 65.5821 24.4155 65.5821H43.458V8.45456H5.37299V46.5396Z" fill="#009FE3"/>
+      <path d="M43.458 27.497H24.4155V65.582V84.6245L43.458 65.582C53.9669 65.582 62.4215 57.0485 62.4215 46.5395C62.4215 36.0306 53.9669 27.497 43.458 27.497Z" fill="#621360"/>
+      <path d="M43.458 8.45456V27.4971H24.4155L43.458 8.45456Z" fill="#0A78B4"/>
+      <path d="M24.4155 27.497H43.458V65.582H24.4155V27.497Z" fill="#3D0238"/>
+      <g fill="#505456">
+      <path d="M80.9899 42.9839C76.8811 42.9839 74.6687 40.5345 74.6687 36.8998V27.5761H77.5923V36.8998C77.5923 39.0332 78.6195 40.5345 80.9899 40.5345C83.2813 40.5345 84.3875 39.0332 84.3875 36.8998V27.5761H87.232V36.8998C87.232 40.5345 85.0986 42.9839 80.9899 42.9839Z"/>
+      <path d="M99.4793 42.7469L92.526 32.317V42.7469H89.6815V27.5761H92.7631L99.6373 37.848V27.5761H102.482V42.7469H99.4793Z"/>
+      <path d="M105.089 27.5761H108.092V42.7469H105.089V27.5761Z"/>
+      <path d="M118.285 42.7469H115.045L109.751 27.5761H112.833L116.704 39.1122L120.576 27.5761H123.5L118.285 42.7469Z"/>
+      <path d="M125.159 42.7469V27.5761H136.616V30.0255H128.083V33.5812H135.589V36.1096H128.083V40.2184H136.616V42.7469H125.159Z"/>
+      <path d="M147.994 42.7469L145.308 36.9788H141.752V42.7469H138.828V27.5761H145.545C149.416 27.5761 151.155 29.7885 151.155 32.2379C151.155 34.2923 149.97 35.8726 148.152 36.5047L151.155 42.7469H147.994ZM145.545 29.9465H141.752V34.5294H145.624C147.283 34.5294 148.231 33.6602 148.231 32.2379C148.231 31.0527 147.204 29.9465 145.545 29.9465Z"/>
+      <path d="M163.56 41.4036C162.375 42.5098 160.478 42.9839 158.503 42.9839C156.844 42.9839 155.026 42.5888 153.762 41.4826C152.814 40.6135 152.024 39.3492 152.024 37.927H155.026C155.026 38.6381 155.422 39.3492 155.896 39.7443C156.528 40.4554 157.634 40.6135 158.582 40.6135C159.688 40.6135 160.715 40.3764 161.348 39.7443C161.743 39.4282 161.98 39.0332 161.98 38.322C161.98 37.2158 161.111 36.6627 160.083 36.5047C158.977 36.3467 157.634 36.2677 156.528 36.1096C154.315 35.7936 152.498 34.3713 152.498 31.8429C152.498 30.6576 153.051 29.6304 153.841 28.8403C154.947 27.8921 156.686 27.26 158.582 27.26C160.32 27.26 161.98 27.8131 163.086 28.7613C164.034 29.6304 164.666 30.7366 164.666 32.0009H161.664C161.664 31.4478 161.348 30.8947 160.953 30.4996C160.478 29.9465 159.372 29.6304 158.582 29.6304C157.634 29.6304 156.607 29.8675 155.975 30.4996C155.58 30.8157 155.422 31.2107 155.422 31.7638C155.422 32.791 156.054 33.2651 157.002 33.4231C158.029 33.5812 159.451 33.6602 160.478 33.8182C162.928 34.1343 164.903 35.6355 164.903 38.243C164.903 39.6653 164.35 40.6135 163.56 41.4036Z"/>
+      <path d="M166.958 27.5761H169.96V42.7469H166.958V27.5761Z"/>
+      <path d="M179.6 30.1045V42.7469H176.676V30.1045H171.936V27.5761H184.341V30.1045H179.6Z"/>
+      <path d="M194.139 36.8998V42.7469H191.215V36.8998L185.605 27.5761H188.766L192.795 34.1343L196.746 27.5761H199.749L194.139 36.8998Z"/>
+      <path d="M81.464 56.9695H78.0663V62.4215H75.1428V47.1717H81.464C85.1776 47.1717 87.153 49.068 87.153 51.9915C87.153 54.9151 85.1776 56.9695 81.464 56.9695ZM81.3849 49.5421H78.0663V54.52H81.3849C83.2813 54.52 84.1504 53.4928 84.1504 52.0706C84.1504 50.5693 83.2813 49.5421 81.3849 49.5421Z"/>
+      <path d="M99.0842 60.9202C97.899 62.1054 96.1607 62.6585 94.5014 62.6585C92.763 62.6585 91.1037 62.1054 89.8395 60.9202C88.1012 59.2609 87.7851 57.2855 87.7851 54.757C87.7851 52.3076 88.1012 50.2532 89.8395 48.5939C91.1037 47.4087 92.763 46.8556 94.5014 46.8556C96.1607 46.8556 97.899 47.4087 99.0842 48.5939C100.823 50.2532 101.139 52.3076 101.139 54.757C101.139 57.2855 100.823 59.2609 99.0842 60.9202ZM97.0298 50.4112C96.3977 49.7791 95.3705 49.3841 94.5014 49.3841C93.5532 49.3841 92.605 49.7791 91.9729 50.4112C90.7877 51.5174 90.7877 53.4138 90.7877 54.757C90.7877 56.1793 90.7877 58.0757 91.9729 59.1819C92.605 59.814 93.5532 60.13 94.5014 60.13C95.3705 60.13 96.3977 59.814 97.0298 59.1819C98.136 58.0757 98.136 56.1793 98.136 54.757C98.136 53.4138 98.136 51.5174 97.0298 50.4112Z"/>
+      <path d="M112.043 62.4215L109.356 56.6534H105.8V62.4215H102.877V47.1717H109.593C113.465 47.1717 115.203 49.3841 115.203 51.9125C115.203 53.8879 114.018 55.5472 112.28 56.1793L115.203 62.4215H112.043ZM109.593 49.5421H105.8V54.1249H109.672C111.331 54.1249 112.28 53.3348 112.28 51.9125C112.28 50.6483 111.252 49.5421 109.593 49.5421Z"/>
+      <path d="M123.737 49.7001V62.4215H120.813V49.7001H116.072V47.1717H128.478V49.7001H123.737Z"/>
+      <path d="M140.488 61.0782C139.224 62.1844 137.406 62.6585 135.431 62.6585C133.693 62.6585 131.954 62.2634 130.611 61.0782C129.663 60.2881 128.952 59.0238 128.952 57.5226H131.954C131.954 58.3127 132.27 58.9448 132.744 59.4189C133.456 60.051 134.562 60.209 135.431 60.209C136.537 60.209 137.643 60.051 138.275 59.4189C138.591 59.0238 138.908 58.7078 138.908 57.9966C138.908 56.8114 137.959 56.3373 137.011 56.1793C135.905 55.9423 134.483 55.9423 133.377 55.7842C131.164 55.3892 129.347 54.0459 129.347 51.5174C129.347 50.2532 129.9 49.305 130.769 48.5149C131.796 47.4877 133.535 46.8556 135.431 46.8556C137.169 46.8556 138.829 47.4087 139.935 48.3569C140.883 49.226 141.515 50.3322 141.594 51.5965H138.591C138.591 51.0434 138.275 50.4903 137.88 50.0952C137.327 49.5421 136.3 49.305 135.431 49.305C134.562 49.305 133.456 49.4631 132.823 50.0952C132.507 50.4903 132.27 50.8063 132.27 51.4384C132.27 52.3866 132.981 52.9397 133.93 53.0187C134.957 53.1768 136.379 53.3348 137.406 53.4138C139.777 53.7299 141.831 55.2311 141.831 57.8386C141.831 59.2609 141.278 60.2881 140.488 61.0782Z"/>
+      <path d="M157.239 62.4215V51.5175L153.051 62.1844H150.839L146.73 51.3594V62.4215H143.885V47.1717H147.836L152.024 57.9967L156.291 47.1717H160.004V62.4215H157.239Z"/>
+      <path d="M173.042 60.9202C171.778 62.1054 170.118 62.6585 168.38 62.6585C166.642 62.6585 164.982 62.1054 163.797 60.9202C162.059 59.2609 161.743 57.2855 161.743 54.757C161.743 52.3076 162.059 50.2532 163.797 48.5939C164.982 47.4087 166.642 46.8556 168.38 46.8556C170.118 46.8556 171.778 47.4087 173.042 48.5939C174.78 50.2532 175.096 52.3076 175.096 54.757C175.096 57.2855 174.78 59.2609 173.042 60.9202ZM170.908 50.4112C170.276 49.7791 169.328 49.3841 168.38 49.3841C167.511 49.3841 166.484 49.7791 165.851 50.4112C164.745 51.5174 164.666 53.4138 164.666 54.757C164.666 56.1793 164.745 58.0757 165.851 59.1819C166.484 59.814 167.511 60.13 168.38 60.13C169.328 60.13 170.276 59.814 170.908 59.1819C172.015 58.0757 172.094 56.1793 172.094 54.757C172.094 53.4138 172.015 51.5174 170.908 50.4112Z"/>
+      <path d="M183.156 62.6585C179.047 62.6585 176.913 60.2091 176.913 56.5744V47.1717H179.837V56.4954C179.837 58.7078 180.864 60.13 183.156 60.13C185.526 60.13 186.553 58.7078 186.553 56.4954V47.1717H189.477V56.5744C189.477 60.2091 187.343 62.6585 183.156 62.6585Z"/>
+      <path d="M198.722 49.7001V62.4215H195.798V49.7001H191.057V47.1717H203.541V49.7001H198.722Z"/>
+      <path d="M214.445 62.4215V55.7842H207.887V62.4215H204.964V47.1717H207.887V53.0977H214.445V47.1717H217.448V62.4215H214.445Z"/>
+      <path d="M208.282 41.7197C207.413 42.5098 206.228 42.9049 204.964 42.9049C203.699 42.9049 202.514 42.5098 201.566 41.7197C200.302 40.5344 200.144 39.0332 200.144 37.2158C200.144 35.3985 200.302 33.9762 201.566 32.791C202.514 31.9219 203.699 31.5268 204.964 31.5268C206.228 31.5268 207.413 31.9219 208.282 32.791C209.546 33.9762 209.784 35.3985 209.784 37.2158C209.784 39.0332 209.546 40.5344 208.282 41.7197ZM206.781 34.0553C206.307 33.5812 205.596 33.3441 204.964 33.3441C204.253 33.3441 203.541 33.5812 203.146 34.0553C202.277 34.8454 202.277 36.1886 202.277 37.2158C202.277 38.243 202.277 39.5863 203.146 40.3764C203.541 40.8505 204.253 41.0875 204.964 41.0875C205.596 41.0875 206.307 40.8505 206.781 40.3764C207.571 39.5863 207.65 38.243 207.65 37.2158C207.65 36.1886 207.571 34.8454 206.781 34.0553Z"/>
+      <path d="M213.102 33.5022V36.5047H218.396V38.322H213.102V42.7468H210.969V31.6848H219.028V33.5022H213.102Z"/>
+      </g>
+    </svg>
+  </div>
+
+  <!-- 1. Prize -->
+  <section class="scene scene--prize" data-name="prize" data-duration="5200" aria-label="Want to win up to a £100 voucher?">
+    <div class="burst" style="--d: 650ms">
+      <p class="burst__text"><span>WIN UP TO</span><span class="burst__big">£100</span><span>IN VOUCHERS</span></p>
+    </div>
+    <div class="prize impact" style="--shake: 520ms">
+      <h2 class="box box--s wipe">WANT TO WIN UP TO</h2>
+      <h2 class="box box--m wipe" style="--d: 160ms">A £100 VOUCHER?</h2>
+      <p class="strip rise" style="--d: 1100ms">Online survey: each survey is one prize draw entry. 18 or over, terms apply.</p>
+    </div>
+  </section>
+
+  <!-- 2. Help us decide -->
+  <section class="scene" data-name="decide" data-duration="3200" aria-label="Help us decide">
+    <div class="lockup impact" style="--shake: 380ms">
+      <h2 class="box box--l wipe">HELP US DECIDE</h2>
+      <p class="tag slap" style="--d: 700ms">Your views matter</p>
+    </div>
+  </section>
+
+  <!-- 3. This? -->
+  <section class="scene" data-name="this" data-duration="2600" aria-label="This?">
+    <div class="pick impact" style="--shake: 380ms">
+      <h2 class="box box--xl wipe">THIS?</h2>
+      <div class="choice choice--this fly" style="--r: -4deg; --from: 70vw; --spin: 28deg; --d: 260ms" aria-hidden="true">
+        <span class="choice__label">THIS</span>
+        <span class="choice__img"></span>
+        <span class="choice__lines"><span></span><span></span></span>
+        <span class="choice__btn">Book now</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Or -->
+  <section class="scene scene--or" data-name="or" data-duration="1700" aria-label="Or">
+    <h2 class="or">OR</h2>
+  </section>
+
+  <!-- 5. That? -->
+  <section class="scene" data-name="that" data-duration="2800" aria-label="That?">
+    <div class="pick impact" style="--shake: 380ms">
+      <div class="choice choice--that fly" style="--r: 4deg; --from: -70vw; --spin: -28deg; --d: 260ms" aria-hidden="true">
+        <span class="choice__label">THAT</span>
+        <span class="choice__img"></span>
+        <span class="choice__lines"><span></span><span></span></span>
+        <span class="choice__btn">Book now</span>
+      </div>
+      <h2 class="box box--xl wipe wipe--rtl">THAT?</h2>
+    </div>
+  </section>
+
+  <!-- Facilitator control: tap to pause on the current screen. Space bar also works; arrow keys step through. -->
+  <div class="controls">
+    <span class="status" aria-live="polite"></span>
+    <button class="pause" type="button" aria-pressed="false" aria-label="Pause">
+      <svg class="icon-pause" viewBox="0 0 18 18" aria-hidden="true"><rect x="3" y="2" width="4" height="14" fill="currentColor"/><rect x="11" y="2" width="4" height="14" fill="currentColor"/></svg>
+      <svg class="icon-play" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2l12 7-12 7z" fill="currentColor"/></svg>
+    </button>
+  </div>
+
+</main>
+</div>
+
+<script>
+/* The loop. Each scene's on-screen time is its data-duration (ms). */
+(function () {
+  var scenes = Array.prototype.slice.call(document.querySelectorAll('.scene'));
+  var button = document.querySelector('.pause');
+  var status = document.querySelector('.status');
+  var current = 0, timer = null, startedAt = 0, remaining = 0, paused = false;
+
+  function duration(i) { return parseInt(scenes[i].dataset.duration, 10) || 3000; }
+
+  function setHidden() {
+    scenes.forEach(function (s, i) { s.setAttribute('aria-hidden', i === current ? 'false' : 'true'); });
+  }
+
+  function schedule(ms) {
+    clearTimeout(timer);
+    remaining = ms;
+    startedAt = performance.now();
+    if (!paused) timer = setTimeout(function () { show(current + 1); }, ms);
+  }
+
+  function show(i) {
+    var prev = scenes[current];
+    var next = (i + scenes.length) % scenes.length;
+    if (prev !== scenes[next]) {
+      prev.classList.remove('is-active');
+      prev.classList.add('is-leaving');
+      setTimeout(function () { prev.classList.remove('is-leaving'); }, 260);
+    } else {
+      prev.classList.remove('is-active');
+      void prev.offsetWidth; // restart its animations
+    }
+    current = next;
+    scenes[current].classList.add('is-active');
+    setHidden();
+    schedule(duration(current));
+  }
+
+  function pause() {
+    paused = true;
+    clearTimeout(timer);
+    remaining = Math.max(0, remaining - (performance.now() - startedAt));
+    document.body.classList.add('is-paused');
+    button.setAttribute('aria-pressed', 'true');
+    button.setAttribute('aria-label', 'Play');
+    status.textContent = 'Paused';
+  }
+
+  function play() {
+    paused = false;
+    document.body.classList.remove('is-paused');
+    button.setAttribute('aria-pressed', 'false');
+    button.setAttribute('aria-label', 'Pause');
+    status.textContent = '';
+    startedAt = performance.now();
+    timer = setTimeout(function () { show(current + 1); }, remaining);
+  }
+
+  button.addEventListener('click', function () { paused ? play() : pause(); });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === ' ' || e.key === 'k' || e.key === 'p') {
+      if (e.target !== button) { e.preventDefault(); paused ? play() : pause(); }
+    } else if (e.key === 'ArrowRight') {
+      show(current + 1);
+    } else if (e.key === 'ArrowLeft') {
+      show(current - 1);
+    }
+  });
+
+  // Start at a scene named in the link, e.g. THISORTHATv1.html#or
+  var start = scenes.findIndex(function (s) { return '#' + s.dataset.name === location.hash; });
+  current = start > -1 ? start : 0;
+  scenes[current].classList.add('is-active');
+  setHidden();
+  schedule(duration(current));
+})();
+
+/* Ask the iPad to keep the screen on while this page is showing.
+   Safari 16.4+ supports this; some versions need a tap first, so we
+   also retry on the first touch and whenever the page becomes visible. */
+(function () {
+  if (!('wakeLock' in navigator)) return;
+  var lock = null;
+  function request() {
+    if (lock || document.visibilityState !== 'visible') return;
+    navigator.wakeLock.request('screen').then(function (l) {
+      lock = l;
+      lock.addEventListener('release', function () { lock = null; });
+    }).catch(function () {});
+  }
+  request();
+  document.addEventListener('visibilitychange', request);
+  document.addEventListener('pointerdown', request, { passive: true });
+})();
+</script>
+</body>
+</html>
