@@ -285,7 +285,8 @@ main { padding-bottom: var(--uop-space-6xl); }
 .group .about { margin: var(--uop-space-s) 0 0; font-size: 0.9375rem; color: var(--uop-color-text-secondary); }
 .items { list-style: none; margin: var(--uop-space-xs) 0 0; padding: 0; }
 .items a {
-  display: block;
+  display: flex; align-items: center;
+  min-height: 3rem;
   padding: var(--uop-space-m) var(--uop-space-m);
   margin: 0 calc(var(--uop-space-m) * -1);
   border-radius: var(--uop-radius-m);
@@ -297,11 +298,7 @@ main { padding-bottom: var(--uop-space-6xl); }
 .items a:hover { background: var(--uop-pink-pale-200); }
 .items a:hover .t { text-decoration-thickness: 2px; }
 .items a:active { background: var(--uop-color-surface-brand); }
-.items .path {
-  display: block; margin-top: var(--uop-space-2xs);
-  font-weight: 400; font-size: 0.8125rem; color: var(--uop-color-text-secondary);
-  overflow-wrap: anywhere;
-}
+.items li + li { border-top: 1px solid var(--uop-color-surface-alt); }
 
 /* Featured tool tile (top-level tools such as the wheel) */
 .tools { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr)); gap: var(--uop-space-xl); }
@@ -314,7 +311,6 @@ main { padding-bottom: var(--uop-space-6xl); }
 }
 .tool h3 { font-size: 1.5rem; font-weight: 750; margin-bottom: var(--uop-space-xs); }
 .tool p { margin: 0; }
-.tool .path { display: block; font-size: 0.8125rem; color: var(--uop-color-text-secondary); margin-top: var(--uop-space-xs); }
 .tool-mark { width: 5rem; height: 5rem; }
 .btn {
   grid-column: 1 / -1; justify-self: start;
@@ -350,6 +346,60 @@ main { padding-bottom: var(--uop-space-6xl); }
 footer { border-top: 1px solid var(--uop-color-border); font-size: 0.9375rem; color: var(--uop-color-text-secondary); }
 footer .wrap { padding-top: var(--uop-space-xl); padding-bottom: var(--uop-space-2xl); display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--uop-space-m) var(--uop-space-xl); }
 footer p { margin: 0; max-width: var(--measure); }
+
+/* ---------- Design viewer ----------
+   Opens a design full screen with a bar for switching between the other
+   variants in the same group, so a session can flick between them quickly. */
+body.viewing { overflow: hidden; }
+.viewer {
+  position: fixed; inset: 0; z-index: 20;
+  display: flex; flex-direction: column;
+  background: var(--uop-color-surface);
+}
+.viewer-bar {
+  background: var(--uop-navy-500); color: var(--uop-color-text-inverse);
+  padding: var(--uop-space-s) var(--uop-space-l);
+  padding-top: calc(env(safe-area-inset-top, 0px) + var(--uop-space-s));
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--uop-space-s) var(--uop-space-m);
+}
+.viewer-row { display: flex; align-items: center; gap: var(--uop-space-s) var(--uop-space-m); flex: 1 1 100%; min-width: 0; }
+.viewer-title {
+  flex: 1 1 auto; min-width: 0; margin: 0;
+  font-size: 0.9375rem; font-weight: 700; font-stretch: 112%;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.viewer-title span { font-weight: 400; font-stretch: 100%; color: var(--uop-navy-100); }
+.vbtn {
+  font: inherit; font-weight: 600; font-size: 0.9375rem;
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--uop-space-xs);
+  min-height: 2.75rem; min-width: 2.75rem; padding: 0 var(--uop-space-m);
+  color: var(--uop-color-text-inverse); background: transparent;
+  border: 2px solid var(--uop-navy-400); border-radius: var(--uop-radius-pill);
+  cursor: pointer; text-decoration: none; white-space: nowrap;
+}
+.vbtn:visited { color: var(--uop-color-text-inverse); }
+.vbtn:hover { background: var(--uop-navy-400); color: var(--uop-color-text-inverse); }
+.vbtn:focus-visible { outline-color: var(--uop-pink-pale-500); outline-offset: 2px; }
+.vbtn svg { width: 1.25rem; height: 1.25rem; flex: none; }
+.viewer-row > .vbtn { flex: none; }
+.viewer-step { display: flex; align-items: center; gap: var(--uop-space-xs); flex: none; }
+.viewer-step .vbtn { padding: 0; }
+.viewer-count { font-size: 0.875rem; color: var(--uop-navy-100); font-variant-numeric: tabular-nums; min-width: 3.5rem; text-align: center; }
+.viewer-tabs {
+  list-style: none; margin: 0; padding: var(--uop-space-2xs) 0;
+  display: flex; gap: var(--uop-space-s); flex: 1 1 100%;
+  overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: thin;
+}
+.viewer-tabs li { flex: none; }
+.viewer-tabs .vbtn[aria-current="true"] {
+  background: var(--uop-pink-pale-500); border-color: var(--uop-pink-pale-500);
+  color: var(--uop-color-text-primary); font-weight: 700;
+}
+.viewer-frame { flex: 1 1 auto; position: relative; }
+.viewer-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #fff; }
+@media (max-width: 40rem) {
+  .vbtn .label-wide { display: none; }
+}
 
 [hidden] { display: none !important; }
 .visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -422,6 +472,34 @@ footer p { margin: 0; max-width: var(--measure); }
     <p><a href="https://github.com/University-of-Portsmouth-Web-Team/UX-TOOLKIT">View the repository on GitHub</a></p>
   </div>
 </footer>
+
+<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-labelledby="viewer-title" hidden>
+  <div class="viewer-bar">
+    <div class="viewer-row">
+      <button type="button" class="vbtn" id="viewer-close" aria-label="Back to all designs">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 12H6M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="label-wide">All designs</span>
+      </button>
+      <p class="viewer-title" id="viewer-title"></p>
+      <div class="viewer-step" id="viewer-step">
+        <button type="button" class="vbtn" id="viewer-prev" aria-label="Previous variant">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <span class="viewer-count" id="viewer-count" aria-live="polite"></span>
+        <button type="button" class="vbtn" id="viewer-next" aria-label="Next variant">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+      <a class="vbtn" id="viewer-open" target="_blank" rel="noopener">
+        <span class="label-wide">Open on its own</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="visually-hidden">(opens in a new tab)</span>
+      </a>
+    </div>
+    <ul class="viewer-tabs" id="viewer-tabs" aria-label="Variants in this group"></ul>
+  </div>
+  <div class="viewer-frame" id="viewer-frame"></div>
+</div>
 
 <script>
 (function () {
@@ -621,13 +699,26 @@ footer p { margin: 0; max-width: var(--measure); }
   }
   function plural(n, one, many) { return n + " " + (n === 1 ? one : many); }
 
+  /* Shorter names for the variants in one group: drops the words every file
+     in the group starts with ("UoP Gallery ..."), since the group heading
+     already says them. "UoP Gallery A Carousel Lightbox" becomes
+     "A Carousel Lightbox". */
+  function shortLabels(items) {
+    if (items.length < 2) return items.map(function (it) { return it.title; });
+    var words = items.map(function (it) { return it.title.split(" "); });
+    var n = 0;
+    while (words.every(function (w) { return w.length > n + 1 && w[n] === words[0][n]; })) n++;
+    return words.map(function (w) { return w.slice(n).join(" "); });
+  }
+
   /* ---------- Render ---------- */
   var searchable = []; // { node, text, group, session, area }
+  var viewIndex = {};  // path -> { group, index } for the design viewer
 
   function render(model) {
     var board = document.getElementById("board-list");
     var areasRoot = document.getElementById("areas");
-    board.textContent = ""; areasRoot.textContent = ""; searchable = [];
+    board.textContent = ""; areasRoot.textContent = ""; searchable = []; viewIndex = {};
     var total = model.tools.length;
 
     // Tools
@@ -647,8 +738,7 @@ footer p { margin: 0; max-width: var(--measure); }
         var tile = el("article", { className: "tool" }, [
           el("div", null, [
             el("h3", { text: t.title }),
-            t.note ? el("p", { text: t.note }) : null,
-            el("span", { className: "path", text: t.path })
+            t.note ? el("p", { text: t.note }) : null
           ]),
           isWheel ? wheelMark() : null,
           el("a", { className: "btn", href: encodeURI(t.path), text: "Open " + t.title })
@@ -696,13 +786,19 @@ footer p { margin: 0; max-width: var(--measure); }
         var groupsWrap = el("div", { className: "groups" });
         s.groupList.forEach(function (g) {
           var list = el("ul", { className: "items" });
-          g.items.forEach(function (it) {
-            var li = el("li", null, [
-              el("a", { href: encodeURI(it.path) }, [
-                el("span", { className: "t", text: it.title }),
-                el("span", { className: "path", text: it.path })
-              ])
+          var labels = shortLabels(g.items);
+          var viewGroup = {
+            title: g.title,
+            context: s.label,
+            items: g.items.map(function (it, i) { return { path: it.path, title: it.title, label: labels[i] }; })
+          };
+          g.items.forEach(function (it, i) {
+            viewIndex[it.path] = { group: viewGroup, index: i };
+            var link = el("a", { href: encodeURI(it.path), "data-view": it.path }, [
+              el("span", { className: "t", text: labels[i] })
             ]);
+            link.addEventListener("click", onDesignClick);
+            var li = el("li", null, [link]);
             list.appendChild(li);
             searchable.push({ node: li, text: (it.title + " " + it.path + " " + g.title + " " + area.title + " " + s.label).toLowerCase() });
           });
@@ -730,6 +826,7 @@ footer p { margin: 0; max-width: var(--measure); }
     board.removeAttribute("aria-busy");
     document.getElementById("loading").hidden = true;
     applyFilter();
+    syncViewer();
   }
 
   /* ---------- Search ---------- */
@@ -767,6 +864,147 @@ footer p { margin: 0; max-width: var(--measure); }
   }
   q.addEventListener("input", applyFilter);
   document.getElementById("clear").addEventListener("click", function () { q.value = ""; applyFilter(); q.focus(); });
+
+  /* ---------- Design viewer ----------
+     Clicking a design opens it here instead of leaving the page. The bar
+     lists every variant in the same group, so moving between them is one
+     tap. The address ends in #view=<path>, so the browser's back button
+     returns to the directory and a refresh keeps the same design open.
+     Cmd/Ctrl-click still opens a design on its own in a new tab. */
+  var viewer = document.getElementById("viewer");
+  var viewerTitle = document.getElementById("viewer-title");
+  var viewerTabs = document.getElementById("viewer-tabs");
+  var viewerStep = document.getElementById("viewer-step");
+  var viewerCount = document.getElementById("viewer-count");
+  var viewerOpen = document.getElementById("viewer-open");
+  var viewerFrame = document.getElementById("viewer-frame");
+  var viewing = null;        // { group, index }
+  var openedByClick = false; // true when opening added a history entry
+  var returnFocus = null;
+
+  function viewHash(path) { return "#view=" + encodeURIComponent(path); }
+  function pathFromHash() {
+    var m = /^#view=(.+)$/.exec(location.hash);
+    if (!m) return null;
+    try { return decodeURIComponent(m[1]); } catch (e) { return null; }
+  }
+
+  function onDesignClick(e) {
+    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var path = this.getAttribute("data-view");
+    if (!viewIndex[path]) return;
+    e.preventDefault();
+    returnFocus = this;
+    openedByClick = true;
+    location.hash = viewHash(path); // hashchange then opens the viewer
+  }
+
+  function goTo(index) {
+    if (!viewing) return;
+    var items = viewing.group.items;
+    var i = (index + items.length) % items.length; // wraps round at either end
+    var path = items[i].path;
+    // Replace rather than add a history entry, so Back always returns to the directory
+    if (window.history && history.replaceState) history.replaceState(null, "", viewHash(path));
+    showDesign(path);
+  }
+
+  function setInert(on) {
+    Array.prototype.forEach.call(document.body.children, function (n) {
+      if (n === viewer || n.tagName === "SCRIPT") return;
+      if (on) n.setAttribute("inert", ""); else n.removeAttribute("inert");
+      if (on) n.setAttribute("aria-hidden", "true"); else n.removeAttribute("aria-hidden");
+    });
+  }
+
+  function buildTabs(group) {
+    viewerTabs.textContent = "";
+    group.items.forEach(function (it, i) {
+      var b = el("button", { type: "button", className: "vbtn", text: it.label, title: it.title });
+      b.addEventListener("click", function () { goTo(i); });
+      viewerTabs.appendChild(el("li", null, [b]));
+    });
+  }
+
+  function showDesign(path) {
+    var ref = viewIndex[path];
+    if (!ref) { hideViewer(); return; }
+    var firstOpen = viewer.hidden;
+    var groupChanged = !viewing || viewing.group !== ref.group;
+    viewing = ref;
+
+    if (firstOpen) {
+      viewer.hidden = false;
+      document.body.classList.add("viewing");
+      setInert(true);
+    }
+    if (groupChanged) {
+      viewerTitle.textContent = "";
+      viewerTitle.appendChild(document.createTextNode(ref.group.title + " "));
+      viewerTitle.appendChild(el("span", { text: "· " + ref.group.context }));
+      buildTabs(ref.group);
+    }
+
+    var items = ref.group.items, many = items.length > 1;
+    viewerTabs.hidden = !many;
+    viewerStep.hidden = !many;
+    viewerCount.textContent = (ref.index + 1) + " of " + items.length;
+    Array.prototype.forEach.call(viewerTabs.querySelectorAll("button"), function (b, i) {
+      if (i === ref.index) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current");
+    });
+    var current = viewerTabs.querySelectorAll("button")[ref.index];
+    if (current && current.scrollIntoView) current.scrollIntoView({ block: "nearest", inline: "nearest" });
+
+    viewerOpen.href = encodeURI(path);
+    var item = items[ref.index];
+    document.title = item.label + " – UX Toolkit";
+
+    // A fresh frame for each design: it starts the design from the top and
+    // keeps the frame's own navigation out of the browser history.
+    viewerFrame.textContent = "";
+    viewerFrame.appendChild(el("iframe", { src: encodeURI(path), title: item.title, allow: "fullscreen" }));
+
+    if (firstOpen) {
+      var focusTarget = many ? current : document.getElementById("viewer-close");
+      if (focusTarget) focusTarget.focus({ preventScroll: true });
+    }
+  }
+
+  function hideViewer() {
+    if (viewer.hidden) return;
+    viewer.hidden = true;
+    viewerFrame.textContent = "";
+    document.body.classList.remove("viewing");
+    setInert(false);
+    document.title = "UX Toolkit – University of Portsmouth";
+    viewing = null;
+    openedByClick = false;
+    if (returnFocus && document.body.contains(returnFocus)) returnFocus.focus({ preventScroll: true });
+    returnFocus = null;
+  }
+
+  function closeViewer() {
+    if (openedByClick) { history.back(); return; } // hashchange then hides it
+    if (window.history && history.replaceState) history.replaceState(null, "", location.pathname + location.search);
+    hideViewer();
+  }
+
+  function syncViewer() {
+    var path = pathFromHash();
+    if (path && viewIndex[path]) showDesign(path);
+    else hideViewer();
+  }
+
+  window.addEventListener("hashchange", syncViewer);
+  document.getElementById("viewer-close").addEventListener("click", closeViewer);
+  document.getElementById("viewer-prev").addEventListener("click", function () { if (viewing) goTo(viewing.index - 1); });
+  document.getElementById("viewer-next").addEventListener("click", function () { if (viewing) goTo(viewing.index + 1); });
+  document.addEventListener("keydown", function (e) {
+    if (!viewing || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.key === "Escape") { e.preventDefault(); closeViewer(); }
+    else if (e.key === "ArrowLeft") { e.preventDefault(); goTo(viewing.index - 1); }
+    else if (e.key === "ArrowRight") { e.preventDefault(); goTo(viewing.index + 1); }
+  });
 
   /* ---------- Load ---------- */
   var status = document.getElementById("board-status");
