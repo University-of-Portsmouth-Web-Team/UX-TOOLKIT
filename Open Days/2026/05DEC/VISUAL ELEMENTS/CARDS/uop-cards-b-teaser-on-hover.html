@@ -144,7 +144,10 @@ a { color: inherit; }
 /* ---------- B (727:14091) ---------- */
 .news--b { padding-bottom: 87px; margin-top: 24px; }
 .news__band { position: absolute; inset: 0 0 auto 0; height: 252px; background: var(--uop-light-grey); z-index: -1; }
-.news__blob { position: absolute; top: 0; left: 50%; width: 1400px; height: 651px; transform: translateX(-50%); z-index: -1; pointer-events: none; mix-blend-mode: soft-light; } /* Figma: blend Soft light */
+/* Figma 733:18742: the vector sits in the 1400×651 card-grid frame and spans its full width.
+   Scale it with the band so it always reaches both edges of the screen (it used to stay 1400px
+   wide and stop with hard edges on wider screens). Never narrower than the Figma frame. */
+.news__blob { position: absolute; top: 0; left: 50%; width: max(100%, 1400px); height: auto; aspect-ratio: 1400 / 651; transform: translateX(-50%); z-index: -1; pointer-events: none; mix-blend-mode: soft-light; } /* Figma: blend Soft light */
 .news--b .row { margin-top: -9px; }
 
 .ncard { position: relative; flex: none; width: 333px; height: 421px; overflow: hidden; border: 1px solid var(--uop-light-grey); border-radius: 10px; background: #fff; box-shadow: 0 4px 4px rgba(0,0,0,.25); }

@@ -222,6 +222,15 @@ a { color: inherit; }
 @keyframes lb-in { from { transform: translateY(-100vh); } to { transform: none; } }
 @keyframes fade { from { opacity: 0; } }
 body.no-scroll { overflow: hidden; }
+/* Close button, top-right of the lightbox / full page (added 5 Dec) */
+.lb__x { position: absolute; top: 12px; right: 12px; z-index: 2; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 1px solid #1A1A1A; border-radius: 50%; background: #fff; color: #1A1A1A; cursor: pointer; }
+.lb__x svg { width: 16px; height: 16px; }
+.lb__x:hover { background: #F2F2F2; }
+.lb__x:focus-visible { outline: 3px solid #1A1A1A; outline-offset: 2px; }
+.lb:not(.lb--full) .lb__box { padding-top: 64px; }
+.lb--full .lb__x { position: fixed; top: 16px; right: 16px; }
+@media (max-width: 760px) { .lb:not(.lb--full) .lb__box { padding-top: 60px; } .lb__x { top: 10px; right: 10px; } }
+
 
 /* ---------- Responsive (not in Figma) ---------- */
 @media (max-width: 760px) {
@@ -281,8 +290,6 @@ body.no-scroll { overflow: hidden; }
   </div>
   <div class="wf wf-hero__img" aria-hidden="true"></div>
 </section>
-  <section class="wrap wf-sec" aria-hidden="true"><div style="display:grid;gap:18px"><div class="wf" style="width:36%;height:22px;"></div><div class="wf-row3"><div><div class="wf-ico"><i></i><b></b></div><div class="wf" style="width:55%;height:12px;"></div><div class="wf" style="width:95%;height:8px;"></div><div class="wf" style="width:60%;height:8px;"></div></div><div><div class="wf-ico"><i></i><b></b></div><div class="wf" style="width:55%;height:12px;"></div><div class="wf" style="width:95%;height:8px;"></div><div class="wf" style="width:60%;height:8px;"></div></div><div><div class="wf-ico"><i></i><b></b></div><div class="wf" style="width:55%;height:12px;"></div><div class="wf" style="width:95%;height:8px;"></div><div class="wf" style="width:60%;height:8px;"></div></div></div></div></section>
-  <section class="wrap wf-sec" aria-hidden="true"><div style="display:grid;gap:24px"><div class="wf" style="width:26%;height:14px;"></div><div class="wf-row2"><div class="wf"></div><div class="wf"></div></div></div></section>
   <section class="gal-sec" aria-labelledby="gal-h">
     <div class="wrap">
       <div class="gal-sec__head"><p class="eyebrow">Gallery</p><h2 class="display" id="gal-h">SEE IT FOR YOURSELF!</h2></div>
@@ -296,6 +303,7 @@ body.no-scroll { overflow: hidden; }
 <div class="lb" data-lb hidden role="dialog" aria-modal="true" aria-label="Gallery, full screen">
   <div class="lb__scrim"></div>
   <div class="lb__box">
+    <button type="button" class="lb__x" data-lb-x aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 2 L14 14 M14 2 L2 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg></button>
     <div class="lb__car">
       <div class="lb__win"><ul class="lb__track"><li class="ph-img lb__slide" role="group" aria-roledescription="slide" aria-label="Image 1 of 6"><svg class="ico-gal" aria-hidden="true"><use href="#i-gallery"/></svg></li><li class="ph-img lb__slide" role="group" aria-roledescription="slide" aria-label="Image 2 of 6"><svg class="ico-gal" aria-hidden="true"><use href="#i-gallery"/></svg></li><li class="ph-img lb__slide" role="group" aria-roledescription="slide" aria-label="Image 3 of 6"><svg class="ico-gal" aria-hidden="true"><use href="#i-gallery"/></svg></li><li class="ph-img lb__slide" role="group" aria-roledescription="slide" aria-label="Image 4 of 6"><svg class="ico-gal" aria-hidden="true"><use href="#i-gallery"/></svg></li><li class="ph-img lb__slide" role="group" aria-roledescription="slide" aria-label="Image 5 of 6"><svg class="ico-gal" aria-hidden="true"><use href="#i-gallery"/></svg></li><li class="ph-img lb__slide" role="group" aria-roledescription="slide" aria-label="Image 6 of 6"><svg class="ico-gal" aria-hidden="true"><use href="#i-gallery"/></svg></li></ul></div>
       <p class="visually-hidden" aria-live="polite" data-lb-status></p>
@@ -397,6 +405,7 @@ body.no-scroll { overflow: hidden; }
   lbPrev.addEventListener("click", function () { if (idx > 0) go(idx - 1); });
   lbNext.addEventListener("click", function () { if (idx < N - 1) go(idx + 1); });
   lb.querySelector("[data-lb-close]").addEventListener("click", close);
+  lb.querySelector("[data-lb-x]").addEventListener("click", close);
   var scrim = lb.querySelector(".lb__scrim");
   if (scrim) scrim.addEventListener("click", close); // Figma: close when clicking outside
   lb.addEventListener("keydown", function (e) {

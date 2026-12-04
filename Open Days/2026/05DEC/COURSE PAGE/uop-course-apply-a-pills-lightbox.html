@@ -393,6 +393,49 @@ body.no-scroll { overflow: hidden; }
   .ov__panel .key { padding-top: 44px; }
 }
 
+/* ---------- 5 Dec 2026 changes ---------- */
+/* Sticky anchor menu. .ca used overflow:hidden, which stops position:sticky working; clip keeps the blob cropped. */
+.ca { overflow: clip; }
+.anchors { position: sticky; top: var(--anchors-top, 0px); z-index: 60; background: #FAFAFA; margin-top: 28px; padding-block: 12px; }
+@media (prefers-reduced-motion: no-preference) { .anchors { transition: top .3s linear; } }
+.band { scroll-margin-top: 170px; }
+/* UCAS code / apply-direct states */
+[data-ucas-fact][hidden], [data-direct-note][hidden], [data-show][hidden] { display: none !important; }
+.knote { max-width: 30ch; font-weight: 600; font-size: 14px; line-height: 1.35; }
+.kfb--note span { white-space: normal; font-size: 13px; font-weight: 600; }
+.reqs .req a[target] { color: inherit; }
+/* Key information must stay inside its card */
+.kfact__h { flex-wrap: wrap; }
+.kfb, .kfb span { min-width: 0; }
+@media (max-width: 1100px) {
+  .kfb { flex-wrap: wrap; }
+  .kfb b, .kfb span { white-space: normal; }
+  .kfb span { flex-wrap: wrap; justify-content: flex-end; text-align: right; }
+}
+@media (min-width: 761px) and (max-width: 999px) {
+  .ksel-row { flex-wrap: wrap; justify-content: flex-start; gap: 12px 28px; }
+}
+/* Smaller viewports: smaller eyebrows and headings */
+@media (max-width: 760px) {
+  .eyebrow { font-size: 14px; line-height: 20px; gap: 8px; }
+  .eyebrow::before { width: 32px; }
+  .chero h1 { font-size: 24px; }
+  .display { font-size: 22px; }
+  .band h2 { font-size: 20px; }
+  .key h2, body[data-v="b"] .key h2 { font-size: 16px; }
+  .q__h { font-size: 16px; }
+  .mods h3, .mods h3[style] { font-size: 22px !important; }
+  .mods h4 { font-size: 20px; }
+  .applyc h3 { font-size: 21px; }
+  .stk__t { font-size: 14px; }
+  .anchors { margin-top: 20px; padding-block: 10px; }
+  .anchors ul { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+  .anchors ul::-webkit-scrollbar { display: none; }
+  .anchors li { flex: none; }
+  .kfacts { flex-direction: column; gap: 12px; }
+  .pill { height: auto; min-height: 40px; padding-block: 6px; text-align: left; }
+  .kfb--note span { justify-content: flex-start; text-align: left; }
+}
 </style>
 <!-- Microsoft Clarity -->
 <script type="text/javascript">
@@ -445,11 +488,11 @@ body.no-scroll { overflow: hidden; }
   <div class="krow"><div class="krow__l" id="k-l3">Fee status <button type="button" data-proto="Help: fee status" aria-label="Help with fee status"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-help"/></svg></button></div><div class="pills" role="group" aria-labelledby="k-l3" data-k="fee"><button type="button" class="pill" data-v="UK"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>UK</button><button type="button" class="pill" data-v="EU"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>EU</button><button type="button" class="pill" data-v="International"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>International</button><span class="kcountry">Country for entry requirements: <span data-out="country">United Kingdom</span> · <a href="#" data-proto="Change country">Change</a></span></div></div>
   <hr>
   <div class="kfacts">
-    <div class="kfact"><div class="kfact__h">UCAS code <span class="kchip">NL37</span></div></div>
-    <div class="kfact"><div class="kfact__h">Typical offer <span class="kchip">104–120 points</span></div><a href="#entry" data-go="entry">See full entry requirements</a></div>
+    <div class="kfact" data-ucas-fact><div class="kfact__h">UCAS code <span class="kchip" data-out="ucas">5FAW</span></div></div><div class="kfact" data-direct-note hidden><p class="knote">International students apply directly to us, not through UCAS.</p></div>
+    <div class="kfact"><div class="kfact__h">Typical offer <span class="kchip" data-out="offer">104–120 points</span></div><a href="#entry" data-go="entry">See full entry requirements</a></div>
     <div class="kfact"><div class="kfact__h">Fees <span class="kchip" data-out="fee">£9,535 per year</span></div><a href="#cost" data-go="cost">See cost and funding</a></div>
   </div>
-  <div class="ksign"><span class="ksign__l"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-tune"/></svg>Your choices also update:</span><a href="#entry" data-go="entry">Entry requirements<svg class="ico" aria-hidden="true" focusable="false"><use href="#i-down"/></svg></a><a href="#structure" data-go="structure">Course structure<svg class="ico" aria-hidden="true" focusable="false"><use href="#i-down"/></svg></a><a href="#cost" data-go="cost">Cost and funding<svg class="ico" aria-hidden="true" focusable="false"><use href="#i-down"/></svg></a><a href="#apply" data-go="apply">How to apply<svg class="ico" aria-hidden="true" focusable="false"><use href="#i-down"/></svg></a></div>
+  <div class="ksign"><span class="ksign__l"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-tune"/></svg>Your choice also updates:</span><a href="#entry" data-go="entry">Entry requirements<svg class="ico" aria-hidden="true" focusable="false"><use href="#i-down"/></svg></a><a href="#structure" data-go="structure">Course structure<svg class="ico" aria-hidden="true" focusable="false"><use href="#i-down"/></svg></a><a href="#cost" data-go="cost">Cost and funding<svg class="ico" aria-hidden="true" focusable="false"><use href="#i-down"/></svg></a><a href="#apply" data-go="apply">How to apply<svg class="ico" aria-hidden="true" focusable="false"><use href="#i-down"/></svg></a></div>
 </section></div>
     <nav class="wrap anchors" aria-label="On this page"><ul><li><a href="#overview" data-go="overview">Overview</a></li><li><a href="#entry" data-go="entry">Entry requirements</a></li><li><a href="#structure" data-go="structure">Course structure</a></li><li><a href="#cost" data-go="cost">Cost and funding</a></li><li><a href="#work" data-go="work">Work opportunities</a></li><li><a href="#support" data-go="support">Supporting you</a></li><li><a href="#apply" data-go="apply">How to apply</a></li><li><a href="#faqs" data-go="faqs">FAQs</a></li></ul></nav>
 <header class="band" id="overview"><div class="wrap"><p class="eyebrow">OVERVIEW</p><h2 id="overview-h">WHY DO THIS COURSE?</h2></div></header>
@@ -475,7 +518,7 @@ body.no-scroll { overflow: hidden; }
   </div>
 </div></div></section><section class="wrap wf-sec" aria-hidden="true"><div style="display:grid;gap:18px"><div class="wf" style="width:36%;height:22px;"></div><div class="wf-row3"><div><div class="wf-ico"><i></i><b></b></div><div class="wf" style="width:55%;height:12px;"></div><div class="wf" style="width:95%;height:8px;"></div><div class="wf" style="width:60%;height:8px;"></div></div><div><div class="wf-ico"><i></i><b></b></div><div class="wf" style="width:55%;height:12px;"></div><div class="wf" style="width:95%;height:8px;"></div><div class="wf" style="width:60%;height:8px;"></div></div><div><div class="wf-ico"><i></i><b></b></div><div class="wf" style="width:55%;height:12px;"></div><div class="wf" style="width:95%;height:8px;"></div><div class="wf" style="width:60%;height:8px;"></div></div></div></div></section><section class="wrap wf-sec" aria-hidden="true"><div style="display:grid;gap:24px"><div class="wf" style="width:26%;height:14px;"></div><div class="wf-row2"><div class="wf"></div><div class="wf"></div></div></div></section>
 <header class="band" id="cost"><div class="wrap"><p class="eyebrow">COST AND FUNDING</p><h2 id="cost-h">HOW MUCH WILL UNIVERSITY COST?</h2></div></header>
-<section class="csec" data-sec="cost" aria-labelledby="cost-h"><div class="wrap"><div class="qs"><div><p class="q__h" id="cost-q1"><span class="q__n">1</span>How do you want to study?</p><div class="pills" role="group" aria-labelledby="cost-q1" data-k="study"><button type="button" class="opt" data-v="0"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>3 years full-time</button><button type="button" class="opt" data-v="1"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>4 years with a work placement</button><button type="button" class="opt" data-v="2"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>4 years with a foundation year</button><button type="button" class="opt" data-v="3"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>5 years with a foundation year and work placement</button></div></div><div><p class="q__h" id="cost-q2"><span class="q__n">2</span>What is your start date?</p><div class="pills" role="group" aria-labelledby="cost-q2" data-k="start"><button type="button" class="opt" data-v="0"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>September 2027</button><button type="button" class="opt" data-v="1"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>September 2028</button></div></div><div><p class="q__h" id="cost-q3"><span class="q__n">3</span>Where do you live?</p><div class="pills" role="group" aria-labelledby="cost-q3" data-k="live"><button type="button" class="opt" data-v="uk"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>In the UK</button><button type="button" class="opt" data-v="out"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Outside the UK</button></div></div></div><p aria-live="polite" style="margin:-20px 0 16px"><span class="upd">Updated to your choices</span></p><div class="fees"><div class="fee" data-fee="UK"><h4>UK resident students</h4><div class="fee__v">£XX,XXX/year</div><p><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-info"/></svg>Subject to annual increase</p><p><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-info"/></svg>[add line about LLE new fees system and hyperlink]</p></div><div class="fee" data-fee="EU"><h4>EU students</h4><div class="fee__v">£XX,XXX/year</div><p><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-info"/></svg>Subject to annual increase</p></div><div class="fee" data-fee="International"><h4>International (non-EU) students</h4><div class="fee__v">£XX,XXX/year</div><p><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-info"/></svg>Subject to annual increase</p></div></div></div></section><section class="wrap wf-sec" aria-hidden="true"><div style="display:grid;gap:18px"><div class="wf" style="width:36%;height:22px;"></div><div class="wf-row3"><div><div class="wf-ico"><i></i><b></b></div><div class="wf" style="width:55%;height:12px;"></div><div class="wf" style="width:95%;height:8px;"></div><div class="wf" style="width:60%;height:8px;"></div></div><div><div class="wf-ico"><i></i><b></b></div><div class="wf" style="width:55%;height:12px;"></div><div class="wf" style="width:95%;height:8px;"></div><div class="wf" style="width:60%;height:8px;"></div></div><div><div class="wf-ico"><i></i><b></b></div><div class="wf" style="width:55%;height:12px;"></div><div class="wf" style="width:95%;height:8px;"></div><div class="wf" style="width:60%;height:8px;"></div></div></div></div></section><section class="wrap wf-sec" aria-hidden="true"><div style="display:grid;gap:24px"><div class="wf" style="width:26%;height:14px;"></div><div class="wf-row2"><div class="wf"></div><div class="wf"></div></div></div></section>
+<section class="csec" data-sec="cost" aria-labelledby="cost-h"><div class="wrap"><div class="qs"><div><p class="q__h" id="cost-q1"><span class="q__n">1</span>How do you want to study?</p><div class="pills" role="group" aria-labelledby="cost-q1" data-k="study"><button type="button" class="opt" data-v="0"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>3 years full-time</button><button type="button" class="opt" data-v="1"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>4 years with a work placement</button><button type="button" class="opt" data-v="2"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>4 years with a foundation year</button><button type="button" class="opt" data-v="3"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>5 years with a foundation year and work placement</button></div></div><div><p class="q__h" id="cost-q2"><span class="q__n">2</span>What is your start date?</p><div class="pills" role="group" aria-labelledby="cost-q2" data-k="start"><button type="button" class="opt" data-v="0"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>September 2027</button><button type="button" class="opt" data-v="1"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>September 2028</button></div></div><div><p class="q__h" id="cost-q3"><span class="q__n">3</span>Where do you live?</p><div class="pills" role="group" aria-labelledby="cost-q3" data-k="live3"><button type="button" class="opt" data-v="uk"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>In the UK</button><button type="button" class="opt" data-v="eu"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>In the EU</button><button type="button" class="opt" data-v="out"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Outside the UK and EU</button></div></div></div><p aria-live="polite" style="margin:-20px 0 16px"><span class="upd">Updated to your choices</span></p><div class="fees"><div class="fee" data-fee="UK"><h4>UK resident students</h4><div class="fee__v">£XX,XXX/year</div><p><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-info"/></svg>Subject to annual increase</p><p><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-info"/></svg>[add line about LLE new fees system and hyperlink]</p></div><div class="fee" data-fee="EU"><h4>EU students</h4><div class="fee__v">£XX,XXX/year</div><p><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-info"/></svg>Subject to annual increase</p></div><div class="fee" data-fee="International"><h4>International (non-EU) students</h4><div class="fee__v">£XX,XXX/year</div><p><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-info"/></svg>Subject to annual increase</p></div></div></div></section><section class="wrap wf-sec" aria-hidden="true"><div style="display:grid;gap:18px"><div class="wf" style="width:36%;height:22px;"></div><div class="wf-row3"><div><div class="wf-ico"><i></i><b></b></div><div class="wf" style="width:55%;height:12px;"></div><div class="wf" style="width:95%;height:8px;"></div><div class="wf" style="width:60%;height:8px;"></div></div><div><div class="wf-ico"><i></i><b></b></div><div class="wf" style="width:55%;height:12px;"></div><div class="wf" style="width:95%;height:8px;"></div><div class="wf" style="width:60%;height:8px;"></div></div><div><div class="wf-ico"><i></i><b></b></div><div class="wf" style="width:55%;height:12px;"></div><div class="wf" style="width:95%;height:8px;"></div><div class="wf" style="width:60%;height:8px;"></div></div></div></div></section><section class="wrap wf-sec" aria-hidden="true"><div style="display:grid;gap:24px"><div class="wf" style="width:26%;height:14px;"></div><div class="wf-row2"><div class="wf"></div><div class="wf"></div></div></div></section>
 <header class="band" id="work"><div class="wrap"><p class="eyebrow">WORK OPPORTUNITIES</p><h2 id="work-h">WHAT WORK OPPORTUNITIES CAN THIS COURSE LEAD ME TO</h2></div></header>
 <div data-sec="work"><section class="wrap wf-sec" aria-hidden="true"><div style="display:grid;gap:18px"><div class="wf" style="width:36%;height:22px;"></div><div class="wf-row3"><div><div class="wf-ico"><i></i><b></b></div><div class="wf" style="width:55%;height:12px;"></div><div class="wf" style="width:95%;height:8px;"></div><div class="wf" style="width:60%;height:8px;"></div></div><div><div class="wf-ico"><i></i><b></b></div><div class="wf" style="width:55%;height:12px;"></div><div class="wf" style="width:95%;height:8px;"></div><div class="wf" style="width:60%;height:8px;"></div></div><div><div class="wf-ico"><i></i><b></b></div><div class="wf" style="width:55%;height:12px;"></div><div class="wf" style="width:95%;height:8px;"></div><div class="wf" style="width:60%;height:8px;"></div></div></div></div></section><section class="wrap wf-sec" aria-hidden="true"><div style="display:grid;gap:24px"><div class="wf" style="width:26%;height:14px;"></div><div class="wf-row2"><div class="wf"></div><div class="wf"></div></div></div></section></div>
 <header class="band" id="support"><div class="wrap"><p class="eyebrow">SUPPORTING YOU</p><h2 id="support-h">HERE TO HELP YOU ANYTIME</h2></div></header>
@@ -483,11 +526,12 @@ body.no-scroll { overflow: hidden; }
 <header class="band" id="apply"><div class="wrap"><p class="eyebrow">HOW TO APPLY</p><h2 id="apply-h">APPLY TO [UNDERGRADUATE COURSE TITLE]</h2></div></header>
 <section class="csec" data-sec="apply" aria-labelledby="apply-h"><div class="wrap"><div class="qs"><div><p class="q__h" id="apply-q1"><span class="q__n">1</span>How do you want to study?</p><div class="pills" role="group" aria-labelledby="apply-q1" data-k="study"><button type="button" class="opt" data-v="0"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>3 years full-time</button><button type="button" class="opt" data-v="1"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>4 years with a work placement</button><button type="button" class="opt" data-v="2"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>4 years with a foundation year</button><button type="button" class="opt" data-v="3"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>5 years with a foundation year and work placement</button></div></div><div><p class="q__h" id="apply-q2"><span class="q__n">2</span>What is your start date?</p><div class="pills" role="group" aria-labelledby="apply-q2" data-k="start"><button type="button" class="opt" data-v="0"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>September 2027</button><button type="button" class="opt" data-v="1"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>September 2028</button></div></div><div><p class="q__h" id="apply-q3"><span class="q__n">3</span>Where do you live?</p><div class="pills" role="group" aria-labelledby="apply-q3" data-k="live"><button type="button" class="opt" data-v="uk"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>In the UK</button><button type="button" class="opt" data-v="out"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Outside the UK</button></div></div></div><p aria-live="polite" style="margin:-20px 0 16px"><span class="upd">Updated to your choices</span></p><div class="applyc">
   <p class="applyc__route">Your route · <span data-out="study">3 years full-time</span></p>
-  <h3>Apply through UCAS</h3>
-  <p>Add these codes to your UCAS application. Apply by <b>6pm on Wednesday 13 January 2027</b> to be considered equally with everyone else.</p>
-  <div class="codes"><div class="code"><small>Course code</small><b>M1NA</b><button type="button" data-copy="M1NA"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-copy"/></svg><span>Copy</span></button></div>
+  <h3 data-out="applyh">Apply through UCAS</h3>
+  <p data-show="direct" hidden>International students apply directly to us, not through UCAS. Use our online application form.</p>
+  <p data-show="ucas">Add these codes to your UCAS application. Apply by <b>6pm on Wednesday 13 January 2027</b> to be considered equally with everyone else.</p>
+  <div class="codes" data-show="ucas"><div class="code"><small>Course code</small><b data-out="ucas">5FAW</b><button type="button" data-copy="5FAW" data-copy-ucas><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-copy"/></svg><span>Copy</span></button></div>
     <div class="code"><small>Institution code</small><b>P80</b><button type="button" data-copy="P80"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-copy"/></svg><span>Copy</span></button></div></div>
-  <div class="applyc__acts"><a class="cbtn cbtn--ucas" href="#" data-proto="Apply on UCAS">Apply on UCAS<svg class="ico" aria-hidden="true" focusable="false"><use href="#i-ext"/></svg></a><a class="link" href="#" data-proto="Apply directly">Prefer to apply directly? Use our online form</a></div>
+  <div class="applyc__acts"><a class="cbtn cbtn--ucas" href="#" data-proto="Apply directly" data-show="direct" hidden>Apply directly</a><a class="cbtn cbtn--ucas" href="#" data-proto="Apply on UCAS" data-show="ucas">Apply on UCAS<svg class="ico" aria-hidden="true" focusable="false"><use href="#i-ext"/></svg></a><a class="link" href="#" data-proto="Apply directly" data-show="ucas">Prefer to apply directly? Use our online form</a></div>
 </div></div></section><section class="wrap wf-sec" aria-hidden="true"><div style="display:grid;gap:18px"><div class="wf" style="width:36%;height:22px;"></div><div class="wf-row3"><div><div class="wf-ico"><i></i><b></b></div><div class="wf" style="width:55%;height:12px;"></div><div class="wf" style="width:95%;height:8px;"></div><div class="wf" style="width:60%;height:8px;"></div></div><div><div class="wf-ico"><i></i><b></b></div><div class="wf" style="width:55%;height:12px;"></div><div class="wf" style="width:95%;height:8px;"></div><div class="wf" style="width:60%;height:8px;"></div></div><div><div class="wf-ico"><i></i><b></b></div><div class="wf" style="width:55%;height:12px;"></div><div class="wf" style="width:95%;height:8px;"></div><div class="wf" style="width:60%;height:8px;"></div></div></div></div></section><section class="wrap wf-sec" aria-hidden="true"><div style="display:grid;gap:24px"><div class="wf" style="width:26%;height:14px;"></div><div class="wf-row2"><div class="wf"></div><div class="wf"></div></div></div></section>
 <header class="band" id="faqs"><div class="wrap"><p class="eyebrow">FAQS</p><h2 id="faqs-h">QUESTIONS ABOUT [UNDERGRADUATE COURSE TITLE]</h2></div></header>
 <div data-sec="faqs"><section class="wrap wf-sec" aria-hidden="true"><div style="display:grid;gap:18px"><div class="wf" style="width:36%;height:22px;"></div><div class="wf-row3"><div><div class="wf-ico"><i></i><b></b></div><div class="wf" style="width:55%;height:12px;"></div><div class="wf" style="width:95%;height:8px;"></div><div class="wf" style="width:60%;height:8px;"></div></div><div><div class="wf-ico"><i></i><b></b></div><div class="wf" style="width:55%;height:12px;"></div><div class="wf" style="width:95%;height:8px;"></div><div class="wf" style="width:60%;height:8px;"></div></div><div><div class="wf-ico"><i></i><b></b></div><div class="wf" style="width:55%;height:12px;"></div><div class="wf" style="width:95%;height:8px;"></div><div class="wf" style="width:60%;height:8px;"></div></div></div></div></section><section class="wrap wf-sec" aria-hidden="true"><div style="display:grid;gap:24px"><div class="wf" style="width:26%;height:14px;"></div><div class="wf-row2"><div class="wf"></div><div class="wf"></div></div></div></section></div>
@@ -509,11 +553,10 @@ body.no-scroll { overflow: hidden; }
   <div class="krow"><div class="krow__l" id="o-l3">Fee status <button type="button" data-proto="Help: fee status" aria-label="Help with fee status"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-help"/></svg></button></div><div class="pills" role="group" aria-labelledby="o-l3" data-k="fee"><button type="button" class="pill" data-v="UK"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>UK</button><button type="button" class="pill" data-v="EU"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>EU</button><button type="button" class="pill" data-v="International"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>International</button><span class="kcountry">Country for entry requirements: <span data-out="country">United Kingdom</span> · <a href="#" data-proto="Change country">Change</a></span></div></div>
   <hr>
   <div class="kfacts">
-    <div class="kfact"><div class="kfact__h">UCAS code <span class="kchip">NL37</span></div></div>
-    <div class="kfact"><div class="kfact__h">Typical offer <span class="kchip">104–120 points</span></div><a href="#entry" data-go="entry">See full entry requirements</a></div>
+    <div class="kfact" data-ucas-fact><div class="kfact__h">UCAS code <span class="kchip" data-out="ucas">5FAW</span></div></div><div class="kfact" data-direct-note hidden><p class="knote">International students apply directly to us, not through UCAS.</p></div>
+    <div class="kfact"><div class="kfact__h">Typical offer <span class="kchip" data-out="offer">104–120 points</span></div><a href="#entry" data-go="entry">See full entry requirements</a></div>
     <div class="kfact"><div class="kfact__h">Fees <span class="kchip" data-out="fee">£9,535 per year</span></div><a href="#cost" data-go="cost">See cost and funding</a></div>
   </div>
-  <div class="ksign"><span class="ksign__l"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-tune"/></svg>Your choices also update:</span><a href="#entry" data-go="entry">Entry requirements<svg class="ico" aria-hidden="true" focusable="false"><use href="#i-down"/></svg></a><a href="#structure" data-go="structure">Course structure<svg class="ico" aria-hidden="true" focusable="false"><use href="#i-down"/></svg></a><a href="#cost" data-go="cost">Cost and funding<svg class="ico" aria-hidden="true" focusable="false"><use href="#i-down"/></svg></a><a href="#apply" data-go="apply">How to apply<svg class="ico" aria-hidden="true" focusable="false"><use href="#i-down"/></svg></a></div>
 </section></div></div>
 </div>
 <span hidden><i data-startlabel="0">September 2027</i><i data-startlabel="1">September 2028</i></span>
@@ -565,12 +608,99 @@ body.no-scroll { overflow: hidden; }
 (function () {
   "use strict";
   var V = document.body.getAttribute("data-v");
+
+  /* UCAS course codes, one per study option + start date. Edit here.
+     Key = "<study option index>-<start date index>"
+     study: 0 = 3 years full time, 1 = 4 years with placement, 2 = 4 years with foundation year, 3 = 5 years with foundation and placement
+     start: 0 = September 2027, 1 = September 2028 */
+  var UCAS_CODES = {
+    "0-0": "5FAW", "1-0": "36MG", "2-0": "XQXG", "3-0": "CNTW",
+    "0-1": "H7R4", "1-1": "A4BB", "2-1": "ESKB", "3-1": "N2F8"
+  };
+
+  /* Country entry requirements (drop-down version), from port.ac.uk/study/international-students/your-country/<country>
+     (checked 4 December 2026). quals = undergraduate route; found = foundation-year route where the page gives one;
+     english = English language equivalent where the page gives one. */
+  var COUNTRY_REQS = {
+    "Ireland": {
+      quals: [["Irish Leaving Certificate (Higher Level)", "Usually a minimum of H3 H3 H3 H3 H4, in relevant subjects"]]
+    },
+    "France": {
+      quals: [["Baccalauréat Général", "A score of 12.5/20 or higher, in relevant subjects"], ["Option Internationale du Baccalauréat (OIB)", "A score of 11.5/20 or higher"]],
+      english: [["OIB English", "A grade of 12/20 in English from the OIB (depending on the course)"]]
+    },
+    "Germany": {
+      quals: [["Abitur (Zeugnis der Allgemeinen Hochschulreife)", "A score of 2.4, in relevant subjects"]],
+      english: [["Abitur English (Leistungskurs)", "A minimum of 10 (equivalent to IELTS 6.0) or 11 (equivalent to IELTS 6.5), depending on the course"]]
+    },
+    "Spain": {
+      quals: [["Título de Bachillerato", "A grade of 7 or above, in relevant subjects"]],
+      english: [["Título de Bachillerato English", "A minimum of 9 (equivalent to IELTS 6.0)"]]
+    },
+    "India": {
+      quals: [["12 Standard examinations", "An average of 75% or above (State Board) or 70% (Central Board), in relevant subjects"]],
+      english: [["HSC / Standard 12 English", "75% or above (except Punjab and Haryana boards)"]]
+    },
+    "China": {
+      quals: [["Chinese Senior High School Diploma", "Plus one year at a recognised Chinese university"]],
+      found: [["Chinese Senior High School Diploma", "Senior High School Diploma, Specialised College (zhong zhuan) Diploma or High School Graduation Equivalency"]]
+    },
+    "Nigeria": {
+      quals: [["WAEC / NECO", "With WAEC/NECO results you'll usually need a foundation year first"]],
+      found: [["WAEC / NECO", "5 subjects including mathematics and English language, with minimum grades of 1–6 or A–D"]],
+      english: [["WASSCE English", "Grade C6 or above"]]
+    },
+    "United States": {
+      quals: [["High School Diploma", "GPA of 3.0 or above, plus AP tests (4, 4, 4 to 4, 3, 3), ACT composite (27 to 26) or SAT (1200 to 1160 with SAT Subject Tests)"]]
+    }
+  };
+
   var STUDY = ["3 years full-time", "4 years with a work placement", "4 years with a foundation year", "5 years with a foundation year and work placement"], SHORT = ["3 years full time", "4 years with placement", "4 years with foundation year", "5 years with foundation and placement"];
   var state = { study: 0, start: 0, fee: "UK", country: "United Kingdom" };
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
   function live() { return V === "a" ? (state.fee === "UK" ? "uk" : "out") : (state.country === "United Kingdom" ? "uk" : "out"); }
-  function countryLabel() { return V === "a" ? (state.fee === "UK" ? "United Kingdom" : (state.fee === "EU" ? "European Union" : "Outside the UK")) : state.country; }
+  function live3() { return state.fee === "UK" ? "uk" : (state.fee === "EU" ? "eu" : "out"); } // Cost and funding: UK / EU / outside the UK and EU (A only)
+  function countryLabel() { return V === "a" ? (state.fee === "UK" ? "United Kingdom" : (state.fee === "EU" ? "European Union" : "Outside the UK and EU")) : state.country; }
+  function ukOrIreland() { return state.country === "United Kingdom" || state.country === "Ireland"; }
+  function isFoundation() { return state.study === 2 || state.study === 3; }
+  // International students apply directly, not through UCAS
+  function isIntl() { return V === "a" ? state.fee === "International" : !ukOrIreland(); }
+  // International Baccalaureate only shows for students outside the UK (A: EU or outside; B: not UK or Ireland)
+  function showIB() { return V === "a" ? state.fee !== "UK" : !ukOrIreland(); }
   var feesA = { UK: "£9,535 per year", EU: "£14,450 per year", International: "£20,950 per year" };
+
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+  function fd(name) { return '<a class="whitechip" href="#" data-proto="Further details: ' + esc(name) + '" style="font-family:var(--font-display);font-size:14px">Further details</a>'; }
+  function row(name, val, extra) { return '<div class="req"><b>' + esc(name) + "</b><span>" + val + "</span>" + (extra || "") + "</div>"; }
+  function rows(list) { return (list || []).map(function (r) { return row(r[0], esc(r[1])); }).join(""); }
+
+  function renderReqs() {
+    var F = isFoundation();
+    var C = V === "b" && state.country !== "United Kingdom" ? (COUNTRY_REQS[state.country] || null) : null;
+    var intlCountry = V === "b" && !ukOrIreland();
+    var region = V === "a" ? (state.fee === "UK" ? "UNITED KINGDOM" : (state.fee === "EU" ? "EUROPEAN UNION" : "INTERNATIONAL"))
+                           : (state.country === "Other country" ? "INTERNATIONAL" : state.country.toUpperCase());
+    var h = "";
+    if (!F) h += '<div class="req"><b>UCAS points</b><span class="darkchip">104-120 points from 3 A Levels or equivalent</span><a href="#" data-proto="Calculate your UCAS points">Calculate your UCAS points</a></div>';
+    h += "<h3>" + esc(region) + "</h3>";
+    if (C) h += rows(F && C.found ? C.found : C.quals);
+    if (V === "b" && state.country === "Other country") h += row("Your country", 'Requirements depend on where you studied. <a href="https://www.port.ac.uk/study/international-students" target="_blank" rel="noopener">Find your country on our international students page</a>');
+    if (F) {
+      h += row("A Level", "32 points at A level, or equivalent");
+      if (!intlCountry) h += row("Access to HE Diploma", "Pass the Access to HE Diploma.") + row("T levels", "Pass (D or E in the Core)");
+    } else {
+      h += row("A LEVEL", "BBB-BCC", fd("A LEVEL"));
+      if (!intlCountry) h += row("Access to HE Diploma", "106-122 Tariff points from the Access to HE Diploma") +
+        '<div class="req"><b>BTECs</b><span><a class="whitechip" href="#" data-proto="View all BTEC Qualification types">View all BTEC Qualification types</a></span><a href="#" data-proto="How to work out your BTEC UCAS points">How to work out your BTEC UCAS points</a></div>' +
+        row("T levels", "Merit", fd("T levels"));
+    }
+    if (showIB()) h += row("International Baccalaureate", (F ? "32" : "27") + " UCAS tariff points to include a Higher Level subject", fd("International Baccalaureate"));
+    if (!F && !intlCountry) h += row("GCSE", "GCSE English and mathematics at grade C/4 or above", fd("GCSE"));
+    h += "<h3>English language requirements</h3>";
+    if (intlCountry && C) h += rows(C.english);
+    h += row("IELTS", F ? "5.5 with no component score below 5.5" : "6.0 with no component score below 5.5");
+    document.querySelectorAll(".reqs").forEach(function (el) { el.innerHTML = h; });
+  }
 
   function render(source) {
     // pill groups (key information + section selectors)
@@ -588,6 +718,7 @@ body.no-scroll { overflow: hidden; }
         if (k === "start") on = v === String(state.start);
         if (k === "fee") on = v === state.fee;
         if (k === "live") on = v === live();
+        if (k === "live3") on = v === live3();
         b.setAttribute("aria-pressed", String(on));
         if (on && b.hidden) { b.hidden = false; var more = g.querySelector("[data-more]"); if (more) more.hidden = true; }
       });
@@ -595,10 +726,28 @@ body.no-scroll { overflow: hidden; }
     document.querySelectorAll("[data-out=study]").forEach(function (el) { el.textContent = STUDY[state.study]; });
     document.querySelectorAll("[data-out=start]").forEach(function (el) { el.textContent = document.querySelector("[data-startlabel='" + state.start + "']").textContent; });
     document.querySelectorAll("[data-out=country]").forEach(function (el) { el.textContent = countryLabel(); });
-    document.querySelectorAll("[data-out=region]").forEach(function (el) { el.textContent = live() === "uk" ? "UNITED KINGDOM" : "INTERNATIONAL"; });
     document.querySelectorAll("[data-out=fee]").forEach(function (el) { el.textContent = V === "a" ? feesA[state.fee] : (live() === "uk" ? "£9,275" : "£20,950"); });
     var feeKey = V === "a" ? state.fee : (live() === "uk" ? "UK" : "International");
     document.querySelectorAll(".fee").forEach(function (f) { f.classList.toggle("is-on", f.getAttribute("data-fee") === feeKey); });
+
+    // UCAS code for this study option + start date; none for international students (they apply directly)
+    var code = UCAS_CODES[state.study + "-" + state.start], intl = isIntl();
+    document.querySelectorAll("[data-out=ucas]").forEach(function (el) { el.textContent = code; });
+    document.querySelectorAll("[data-copy-ucas]").forEach(function (el) { el.setAttribute("data-copy", code); });
+    document.querySelectorAll("[data-ucas-fact]").forEach(function (el) { el.hidden = intl; });
+    document.querySelectorAll("[data-direct-note]").forEach(function (el) { el.hidden = !intl; });
+    document.querySelectorAll("[data-show=ucas]").forEach(function (el) { el.hidden = intl; });
+    document.querySelectorAll("[data-show=direct]").forEach(function (el) { el.hidden = !intl; });
+    document.querySelectorAll("[data-out=applyh]").forEach(function (el) { el.textContent = intl ? "Apply directly to us" : "Apply through UCAS"; });
+
+    // Typical offer: foundation options are 32 points
+    document.querySelectorAll("[data-out=offer]").forEach(function (el) {
+      if (el._orig === undefined) el._orig = el.textContent;
+      el.textContent = isFoundation() ? "32 points" : el._orig;
+    });
+    renderReqs();
+    setAnchorsTop();
+
     // brief "Updated" tag on the sections that changed because of a choice made somewhere else
     if (source) document.querySelectorAll(".upd").forEach(function (u) {
       if (u.closest("[data-sec]") === source.closest("[data-sec]")) return;
@@ -615,6 +764,7 @@ body.no-scroll { overflow: hidden; }
       if (k === "start") state.start = +v;
       if (k === "fee") { state.fee = v; }
       if (k === "live") { if (V === "a") state.fee = v === "uk" ? "UK" : (state.fee === "UK" ? "International" : state.fee); else state.country = v === "uk" ? "United Kingdom" : (state.country === "United Kingdom" ? "Other country" : state.country); }
+      if (k === "live3") { state.fee = v === "uk" ? "UK" : (v === "eu" ? "EU" : "International"); }
       render(b);
       return;
     }
@@ -631,10 +781,21 @@ body.no-scroll { overflow: hidden; }
     render(s);
   });
 
+  var stk = document.querySelector(".stk"), hero = document.querySelector(".chero"), nav = document.querySelector(".anchors");
+  function stkBottom() { return stk ? (parseFloat(getComputedStyle(stk).top) || 0) + stk.offsetHeight : 0; }
+  // Sticky anchor menu sits just under the sticky course bar while that bar is showing
+  function setAnchorsTop() {
+    if (!stk) return;
+    var shown = stk && stk.classList.contains("is-shown");
+    document.documentElement.style.setProperty("--anchors-top", (shown ? stkBottom() + 8 : 0) + "px");
+  }
+  window.addEventListener("resize", setAnchorsTop);
+  if (stk && "ResizeObserver" in window) new ResizeObserver(setAnchorsTop).observe(stk);
+
   // Smooth scroll to sections (Figma: Navigate, Smart animate 300ms ease-out)
   function goTo(id) {
     var t = document.getElementById(id); if (!t) return;
-    var stk = document.querySelector(".stk"); var off = stk && window.innerWidth > 760 ? 100 : 70;
+    var off = stkBottom() + 8 + (nav ? nav.offsetHeight : 0) + 8;
     window.scrollTo({ top: t.getBoundingClientRect().top + window.scrollY - off, behavior: reduce.matches ? "auto" : "smooth" });
     t.setAttribute("tabindex", "-1"); setTimeout(function () { t.focus({ preventScroll: true }); }, reduce.matches ? 0 : 500);
   }
@@ -644,25 +805,28 @@ body.no-scroll { overflow: hidden; }
   });
 
   // Sticky top CTA once the hero has scrolled away (Figma annotation)
-  var stk = document.querySelector(".stk"), hero = document.querySelector(".chero");
   if (stk && hero && "IntersectionObserver" in window) {
     new IntersectionObserver(function (es) {
       var show = !es[0].isIntersecting && es[0].boundingClientRect.top < 0;
       stk.classList.toggle("is-shown", show); stk.setAttribute("aria-hidden", String(!show));
       stk.querySelectorAll("a,button").forEach(function (el) { el.tabIndex = show ? 0 : -1; });
+      setAnchorsTop();
     }).observe(hero);
   }
 
-  // "Change your course option" → drawer / lightbox (Figma: Move in from bottom, 300ms linear; close on click outside)
+  // "Change your course option" → drawer / lightbox (close on click outside, close button or Esc)
+  // Drawer: drops down from behind the sticky course bar, which stays on top.
   var ov = document.querySelector(".ov"), opener = null;
   function openOv(btn) {
-    opener = btn; ov.hidden = false; document.body.classList.add("no-scroll");
+    opener = btn;
+    if (ov.classList.contains("ov--drawer")) ov.style.setProperty("--stk-bottom", stkBottom() + "px");
+    ov.hidden = false; document.body.classList.add("no-scroll", "ov-open");
     ov.classList.remove("is-opening"); void ov.offsetWidth; ov.classList.add("is-opening");
     var f = ov.querySelector('[aria-pressed="true"], select'); if (f) f.focus({ preventScroll: true });
   }
   function closeOv(refocus) {
     if (!ov || ov.hidden) return;
-    ov.hidden = true; document.body.classList.remove("no-scroll");
+    ov.hidden = true; document.body.classList.remove("no-scroll", "ov-open");
     if (refocus !== false && opener) opener.focus({ preventScroll: true });
   }
   document.querySelectorAll("[data-open-ov]").forEach(function (b) { b.addEventListener("click", function () { openOv(b); }); });
@@ -698,6 +862,7 @@ body.no-scroll { overflow: hidden; }
     });
   });
   render(null);
+  setAnchorsTop();
 })();
 
 </script>
