@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Course comparison A: facts table | University of Portsmouth</title>
+<!--
+  UoP prototype — Course comparison A: facts table
+  Figma: section 733:23599 "Course comparison_Content" · A_Facts table 733:23601 (frame 780:53044) · Table row component set 781:53179.
+  The comparison opens over a wireframe page (as the Figma frame shows it on a dimmed page).
+  The details area scrolls on its own; the course cards stay fixed above it.
+  Figma has no prototyping here: close, remove, clear, View course and links show the 'not part of this prototype' message.
+  PROTO: Figma's last row is labelled "Next start date" but lists accreditations; it is labelled "Accreditation" here.
+  PROTO: mobile isn't in Figma — the comparison fills the screen and stacks (no sideways scrolling).
+  Open Day 5 December 2026 · usability-testing build, not production code.
+  Figma: https://www.figma.com/design/ZbbPJ4f5Q8jBiqzygKH92l/Open-Days-Research (page "5 Dec 2026 - This or that").
+  Built from the Figma frames only. Anything the frames don't show tells the
+  participant it isn't part of the prototype. Search "PROTO:" for every gap or deviation.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&family=Encode+Sans:wght@700;800&family=Encode+Sans+Expanded:wght@400;500;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+
+:root {
+  /* Colours used on the Figma page (names from the file's colour styles) */
+  --uop-dark-purple: #3C023C;
+  --uop-navy: #1E1B4B;
+  --uop-pink: #FF0F7B;
+  --uop-purple: #6A00F4;
+  --uop-pale-purple: #E9D9FD;
+  --uop-pale-pink: #FFDBEB;
+  --uop-white: #FFFFFF;
+  --uop-black: #000000;
+  --uop-light-grey: #D1D1D1;     /* "UoP Light grey" */
+  --uop-mid-grey: #ABAAAA;       /* "UoP Mid grey" */
+  --uop-dark-grey: #505457;      /* "UoP Dark grey" */
+  --uop-lighter-grey: #F7F7F7;   /* "UoP Lighter grey" */
+  --grey-page: #BEBEBE;          /* frame background = page placeholder */
+  --grey-ui: #E6E6E6;            /* login, site picker, top tab */
+  --grey-slide: #DEE1E4;
+  --ink: #1A1A1A;
+  --ink-2: #444444;
+  --ink-3: #5C5C5C;
+
+  /* Type. PROTO: Calmetta (Figma heading face) isn't a web font we can load here;
+     it is used if installed, otherwise Encode Sans Bold stands in. */
+  --font-ui: "Nunito Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-display: "Calmetta", "Encode Sans", "Nunito Sans", system-ui, sans-serif;
+  --font-card-head: "Encode Sans Expanded", "Encode Sans", system-ui, sans-serif;
+  --font-card-body: "Open Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+
+  --focus: #FF0F7B;
+  --pad: clamp(16px, 4.6vw, 64px);   /* Figma: 64px side padding in a 1400px frame */
+  --max: 1400px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; font-family: var(--font-ui); font-size: 16px; line-height: 1.45;
+  color: var(--ink); background: var(--uop-white);
+  font-variation-settings: "YTLC" 500, "wdth" 100;
+}
+img, svg { display: block; max-width: 100%; }
+h1, h2, h3, h4, p { margin: 0; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+a { color: inherit; }
+[hidden] { display: none !important; }
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
+
+.ico { width: 24px; height: 24px; fill: currentColor; flex: none; }
+.ico--12 { width: 12px; height: 12px; }
+.ico--16 { width: 16px; height: 16px; }
+
+.wrap { width: 100%; max-width: var(--max); margin-inline: auto; padding-inline: var(--pad); }
+
+.skip-link { position: absolute; left: 16px; top: -4rem; z-index: 300; background: var(--uop-navy); color: #fff; padding: 10px 16px; border-radius: 8px; }
+.skip-link:focus { top: 16px; }
+
+/* Heading group (Figma "Heading group" / "Heading with line") */
+.eyebrow { display: flex; align-items: center; gap: 9px; font-weight: 700; font-size: 20px; line-height: 27px; color: #444; opacity: .7; text-transform: uppercase; }
+.eyebrow::before { content: ""; width: 52px; height: 2px; background: currentColor; flex: none; }
+.display { font-family: var(--font-display); font-weight: 700; font-size: clamp(26px, 2.2vw + 12px, 34px); line-height: 1.2; color: #444; }
+
+/* Grey image placeholder with the gallery icon (photography not part of these tests) */
+.ph-img { position: relative; display: grid; place-items: center; background: var(--uop-light-grey); --ico-detail: var(--uop-light-grey); color: #fff; border-radius: 5px; overflow: hidden; }
+.ph-img .ico-gal { width: 48px; height: 48px; }
+
+/* ---------- Prototype toast (same pattern as 15 November) ---------- */
+.toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 150%); z-index: 400; background: var(--uop-navy); color: #fff; padding: 12px 20px; border-radius: 10px; font-weight: 700; font-size: 15px; max-width: calc(100vw - 32px); box-shadow: 0 8px 24px rgba(0,0,0,.2); text-align: center; }
+.toast:not(.is-visible) { visibility: hidden; }
+.toast.is-visible { transform: translate(-50%, 0); visibility: visible; }
+@media (prefers-reduced-motion: no-preference) { .toast { transition: transform .25s ease; } }
+
+/* ---------- Placeholders: keep participants on the part being tested ---------- */
+.ph-note { display: flex; gap: 8px; align-items: center; font-size: 14px; color: var(--ink-3); }
+.ph-note .ico { width: 18px; height: 18px; }
+.ph-page { display: grid; gap: 24px; }
+.ph-blk { background: #ECECF1; border-radius: 12px; min-height: 10rem; }
+.ph-blk--hero { min-height: 18rem; }
+.ph-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 24px; }
+.ph-line { height: .9rem; border-radius: 8px; background: #ECECF1; max-width: 46rem; }
+.ph-line.short { width: 60%; }
+.ph-hdr { background: #fff; border-bottom: 1px solid #E6E6E6; }
+.ph-hdr__in { display: flex; align-items: center; gap: 24px; min-height: 74px; }
+.ph-bars { display: flex; gap: 12px; margin-left: auto; }
+.ph-bars span { width: 5rem; height: .75rem; border-radius: 999px; background: #ECECF1; }
+.ph-bars .w { width: 9rem; height: 2.25rem; }
+.ph-ftr { background: var(--uop-dark-purple); color: #fff; margin-top: 64px; }
+.ph-ftr__in { display: flex; align-items: flex-start; gap: 24px; min-height: 10rem; padding-block: 40px; }
+.ph-ftr .ph-note { color: #fff; }
+@media (max-width: 48rem) { .ph-bars { display: none; } }
+
+.logo { display: inline-flex; color: #000; text-decoration: none; flex: none; }
+.logo .logo-svg { width: 134px; height: 48px; }
+@media (max-width: 40rem) { .logo .logo-svg { width: 112px; height: 40px; } }
+
+
+
+.wf-hdr { margin: 10px; background: #EFF0F0; border-radius: 5px; }
+.wf-hdr__in { display: flex; align-items: center; gap: 24px; min-height: 74px; padding: 8px 24px; }
+.wf-hdr .logo { color: var(--uop-dark-grey); }
+.wf-note { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #000; margin-inline: auto; }
+.wf-note .ico { width: 20px; height: 20px; }
+.wf-bars { display: flex; align-items: center; gap: 16px; }
+.wf-bars span { width: 56px; height: 16px; border-radius: 8px; background: #D1D1D1; }
+.wf-bars span.w { width: 98px; height: 44px; border-radius: 22px; }
+.wf { background: #EDEDED; border-radius: 8px; }
+.wf-sec { padding-block: 40px; }
+.wf-hero { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; padding-block: 64px 48px; }
+.wf-hero__t { display: grid; gap: 14px; padding-top: 20px; }
+.wf-hero__img { aspect-ratio: 16 / 9.6; border-radius: 16px; }
+.wf-row3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.wf-row3 > div { display: grid; gap: 10px; }
+.wf-ico { display: flex; align-items: center; gap: 10px; }
+.wf-ico i { width: 32px; height: 32px; border-radius: 4px; background: #EDEDED; flex: none; }
+.wf-ico b { flex: 1; height: 3px; background: #EDEDED; }
+.wf-row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.wf-row2 .wf { height: 200px; border-radius: 12px; }
+.wf-ftr { background: #D1D1D1; margin-top: 40px; }
+.wf-ftr__in { display: flex; align-items: flex-start; gap: 24px; min-height: 220px; padding-block: 32px; }
+.wf-ftr .logo { color: var(--uop-dark-grey); }
+.wf-ftr .wf-note { margin-top: 6px; }
+.wf-ftr__bars { display: grid; gap: 10px; }
+.wf-ftr__bars span { width: 200px; height: 14px; border-radius: 7px; background: #EFEFEF; }
+@media (max-width: 760px) {
+  .wf-hdr { margin: 8px; }
+  .wf-hdr__in { padding: 8px 14px; gap: 12px; }
+  .wf-hdr .wf-note { display: none; }
+  .wf-bars span:not(.w) { display: none; }
+  .wf-bars span.w { width: 44px; height: 32px; }
+  .wf-hero { grid-template-columns: 1fr; gap: 24px; padding-block: 24px; }
+  .wf-hero__img { order: -1; }
+  .wf-row3, .wf-row2 { grid-template-columns: 1fr; }
+  .wf-row2 .wf { height: 140px; }
+  .wf-ftr__in { flex-direction: column; min-height: 0; }
+  .wf-ftr__bars span { width: 160px; }
+}
+
+body { --cc-font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+body.no-scroll { overflow: hidden; }
+.cc-scrim { position: fixed; inset: 0; z-index: 90; background: rgba(0,0,0,.35); }
+.cc { position: fixed; z-index: 100; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(var(--cc-w), calc(100vw - 48px)); max-height: calc(100dvh - 50px);
+  display: flex; flex-direction: column; background: #fff; border: 1px solid #D6D6D6; border-radius: 10px; font-family: var(--cc-font); color: #1A1A1A; box-shadow: 0 12px 40px rgba(0,0,0,.2); }
+body[data-v="a"] .cc { --cc-w: 1324px; padding: 33px 33px 24px; }
+body[data-v="b"] .cc { --cc-w: 1260px; padding: 20px 32px 24px; }
+.cc:focus { outline: none; }
+body[data-v="b"] .cc__heads { padding-right: 16px; }
+.cc__top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-bottom: 16px; border-bottom: 1px solid #D6D6D6; }
+body[data-v="a"] .cc__top { margin-right: 24px; }
+.cc h2 { font-family: var(--cc-font); font-weight: 700; font-size: 24px; color: #1A1A1A; }
+.cc__acts { display: flex; align-items: center; gap: 16px; }
+.cc__clear { color: #50378C; font-size: 14px; text-decoration: none; }
+.cc__clear:hover { text-decoration: underline; }
+.cc__x { width: 32px; height: 32px; display: grid; place-items: center; color: #6B6B6B; border-radius: 50%; }
+body[data-v="b"] .cc__x { background: #EEEEEE; border: 1px solid #D6D6D6; }
+.cc__x .ico { width: 18px; height: 18px; }
+
+/* Columns: label column + 3 courses (Figma: 314px course columns, 16px apart) */
+.cc__grid { display: grid; grid-template-columns: minmax(140px, 1fr) repeat(3, minmax(0, 314px)); column-gap: 16px; }
+body[data-v="a"] .cc__grid { grid-template-columns: 233px repeat(3, minmax(0, 314px)); column-gap: 16px; margin-right: 24px; }
+.cc__heads { padding-top: 18px; }
+.ccard { display: grid; gap: 18px; align-content: start; }
+.ccard__box { position: relative; background: #FAFAFC; border: 1px solid #D6D6D6; border-radius: 6px; padding: 14px 32px 16px 16px; min-height: 104px; }
+.tagpill { display: inline-block; font-size: 9px; font-weight: 600; letter-spacing: .03em; color: #6B6B6B; background: #EEEEF0; border: 1px solid #C9C9CC; border-radius: 3px; padding: 2px 16px; }
+.ccard__t { margin-top: 8px; font-weight: 600; font-size: 15px; line-height: 1.45; color: #234696; }
+.ccard__rm { position: absolute; top: 8px; right: 8px; width: 28px; height: 28px; display: grid; place-items: center; color: #969696; }
+.ccard__rm .ico { width: 14px; height: 14px; }
+.vbtn { display: flex; align-items: center; justify-content: center; height: 44px; border: 1px solid #1A1A1A; border-radius: 22px; font-weight: 600; font-size: 14px; color: #1A1A1A; text-decoration: none; background: #fff; }
+.vbtn:hover { background: #F5F5F5; }
+
+/* Scrolling details (Figma "Scrollable comparison details", scroll indicator on the right) */
+.cc__scroll { flex: 1 1 auto; min-height: 120px; overflow-y: auto; overscroll-behavior: contain; margin-top: 18px; padding-right: 16px; scrollbar-width: thin; scrollbar-color: #8A8A8A #EEEEEE; }
+.cc__scroll::-webkit-scrollbar { width: 8px; }
+.cc__scroll::-webkit-scrollbar-track { background: #EEEEEE; border-radius: 4px; }
+.cc__scroll::-webkit-scrollbar-thumb { background: #8A8A8A; border-radius: 4px; }
+
+/* A: facts table */
+.facts { width: 100%; border-collapse: collapse; }
+.facts tr { display: grid; grid-template-columns: 233px repeat(3, minmax(0, 314px)); column-gap: 16px; padding: 8px 0; }
+.facts tr:first-child { background: #FBFBFD; padding-block: 10px; }
+.facts th { text-align: left; font-weight: 600; font-size: 14px; color: #6B6B6B; padding-left: 8px; }
+.facts td { font-size: 15px; line-height: 1.47; color: #1A1A1A; padding-right: 8px; }
+.facts td a { color: #1A1A1A; }
+.facts .mlabel { display: none; }
+
+/* B: explanatory summary cards (synchronised scroll: one scroll area for all three) */
+.sums { display: grid; grid-template-columns: minmax(140px, 1fr) repeat(3, minmax(0, 314px)); column-gap: 16px; align-items: start; }
+.sums > .spacer { grid-column: 1; }
+.sum { background: #F4F1FA; border: 1px solid #C9BEE2; border-radius: 8px; padding: 20px 20px 18px; display: grid; gap: 16px; color: #5A506E; font-size: 13px; line-height: 1.45; }
+.sum__lead { font-size: 15px; color: #3C3250; line-height: 1.47; }
+.sum h3 { font-family: var(--cc-font); font-weight: 700; font-size: 13px; color: #553C91; margin-bottom: 8px; }
+.sum ul { display: grid; gap: 10px; }
+.sum li { position: relative; padding-left: 20px; }
+.sum li::before { content: ""; position: absolute; left: 0; top: 5px; width: 9px; height: 9px; border-radius: 50%; background: #C9BEE2; }
+.sum a { color: #5A506E; }
+.sum .mname { display: none; }
+
+/* ---------- Responsive (not in Figma) ----------
+   Phones: the comparison fills the screen and everything stacks, nothing scrolls sideways.
+   A: each fact becomes a short list of the three courses. B: the three summaries stack. */
+@media (max-width: 1000px) {
+  .cc { inset: 0; transform: none; left: 0; top: 0; width: 100%; max-height: none; height: 100dvh; border-radius: 0; border: 0; }
+  body[data-v] .cc { padding: 16px 16px 0; }
+  .cc__top, body[data-v="a"] .cc__top { margin-right: 0; flex-wrap: wrap; }
+  .cc h2 { font-size: 20px; }
+  .cc { overflow-y: auto; overscroll-behavior: contain; }
+  .cc__top { position: sticky; top: -16px; z-index: 2; background: #fff; padding-top: 16px; margin-top: -16px; }
+  .cc__scroll { flex: none; overflow: visible; margin-top: 12px; padding-right: 0; padding-bottom: 24px; }
+  .cc__courses { margin-top: 12px; }
+  .cc__courses .vbtn { height: 38px; font-size: 13px; }
+  .cc__heads { display: none; }
+  .cc__courses { display: grid; gap: 10px; }
+  .facts, .facts tbody, .facts tr, .facts th, .facts td { display: block; }
+  .facts tr, .facts tr:first-child { padding: 14px 0; border-bottom: 1px solid #E6E6E6; background: none; }
+  .facts th { padding: 0 0 8px; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; }
+  .facts td { padding: 6px 0 6px 12px; border-left: 3px solid #E4E8F3; margin-bottom: 6px; }
+  .facts .mlabel { display: block; font-size: 12px; font-weight: 600; color: #234696; margin-bottom: 2px; }
+  .sums { grid-template-columns: 1fr; row-gap: 16px; }
+  .sums > .spacer { display: none; }
+  .sum .mname { display: block; font-weight: 600; font-size: 15px; color: #234696; }
+}
+@media (min-width: 1001px) { .cc__courses { display: none; } }
+.cc__courses .ccard { gap: 8px; }
+.cc__courses .ccard__box { min-height: 0; }
+
+</style>
+<!-- Microsoft Clarity -->
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zcjijuxicg");
+</script>
+</head>
+<body data-v="a" class="no-scroll">
+<a class="skip-link" href="#main">Skip to main content</a>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14"/></symbol>
+<symbol id="i-person" viewBox="0 0 24 24"><path d="M12 6a2 2 0 1 1 0 4 2 2 0 0 1 0-4m0 10c2.7 0 5.8 1.29 6 2H6c.23-.72 3.31-2 6-2m0-12a4 4 0 1 0 0 8 4 4 0 0 0 0-8m0 10c-2.67 0-8 1.34-8 4v3h16v-3c0-2.66-5.33-4-8-4"/></symbol>
+<symbol id="i-ext" viewBox="0 0 24 24"><path d="M19 19H5V5h7V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2v-7h-2zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3z"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20z"/></symbol>
+<symbol id="i-fwd" viewBox="0 0 24 24"><path d="m12 4-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 18h18v-2H3zm0-5h18v-2H3zm0-7v2h18V6z"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><path d="M11 7h2v2h-2zm0 4h2v6h-2zm1-9C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2m0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8"/></symbol>
+<symbol id="i-gallery" viewBox="0 0 24 24"><path fill="currentColor" d="M9 22h6c5 0 7-2 7-7V9c0-5-2-7-7-7H9C4 2 2 4 2 9v6c0 5 2 7 7 7"/><circle cx="9" cy="8.6" r="1.9" fill="var(--ico-detail,#d1d1d1)"/><path d="m2.7 18.9 4.9-3.3c.8-.5 1.9-.5 2.6.2l.3.3c.8.7 2 .7 2.8 0l4.1-3.6c.8-.7 2-.7 2.8 0l1.6 1.4" fill="none" stroke="var(--ico-detail,#d1d1d1)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet"><header class="wf-hdr"><div class="wf-hdr__in"><a class="logo" href="#" data-proto="University of Portsmouth home" aria-label="University of Portsmouth home"><svg class="logo-svg" viewBox="0 0 134 48" fill="currentColor" aria-hidden="true" focusable="false"><path transform="translate(0 0)" d="M24.7211 0 L0 0 L0 24.8238 C0 31.6823 5.53391 37.2369 12.3594 37.2369 L12.3594 12.4108 L24.7211 0 Z"/><path transform="translate(14.048 12.411)" d="M0 35.5431 L0 0 L10.6702 0 C17.498 0 23.0319 5.55923 23.0319 12.4131 C23.0319 19.2669 17.498 24.8262 10.6702 24.8262 L0 35.5408 L0 35.5431 Z"/><path transform="translate(16.438 2.405)" d="M8.27789 0 L0 8.31231 L8.27789 8.31 L8.27789 0 Z"/><path transform="translate(43.472 12.035)" d="M3.94184 9.73933 C1.3467 9.73933 0 8.1736 0 5.89556 L0 0 L1.8291 0 L1.8291 5.86868 C1.8291 7.23282 2.48347 8.1624 3.94407 8.1624 C5.40467 8.1624 6.0568 7.23058 6.0568 5.86868 L6.0568 0 L7.8859 0 L7.8859 5.89556 C7.8859 8.17584 6.5392 9.73933 3.94184 9.73933 Z"/><path transform="translate(52.86 12.033)" d="M6.15507 9.56461 L1.80007 2.99482 L1.80007 9.56461 L0 9.56461 L0 0 L1.943 0 L6.23993 6.47571 L6.23993 0 L8.04224 0 L8.04224 9.56461 L6.15507 9.56461 Z"/><path transform="translate(62.549 12.033)" d="M1.85813 0 L0 0 L0 9.56461 L1.85813 9.56461 L1.85813 0 Z"/><path transform="translate(65.441 12.033)" d="M5.34884 9.56461 L3.33437 9.56461 L0 0 L1.943 0 L4.38181 7.29777 L6.80944 0 L8.65194 0 L5.34884 9.56461 Z"/><path transform="translate(75.129 12.033)" d="M0 9.56461 L0 0 L7.1623 0 L7.1623 1.57917 L1.8291 1.57917 L1.8291 3.80568 L6.5258 3.80568 L6.5258 5.36917 L1.8291 5.36917 L1.8291 7.98768 L7.1623 7.98768 L7.1623 9.56461 L0 9.56461 Z"/><path transform="translate(83.683 12.033)" d="M4.2411 1.52541 L1.83133 1.52541 L1.83133 4.38583 L4.27013 4.38583 C5.3064 4.38583 5.9027 3.87288 5.9027 2.97018 C5.9027 2.19964 5.27736 1.52541 4.2411 1.52541 Z M5.74413 9.56461 L4.07136 5.94932 L1.84473 5.94932 L1.84473 9.56461 L0 9.56461 L0 0 L4.2411 0 C6.63746 0 7.72956 1.42909 7.72956 2.96794 C7.72956 4.2492 6.99256 5.25941 5.88706 5.65141 L7.72956 9.56237 L5.74413 9.56237 L5.74413 9.56461 Z"/><path transform="translate(91.998 11.857)" d="M7.23153 8.89038 C6.4655 9.61837 5.28853 9.91628 4.05573 9.91628 C2.99043 9.91628 1.87154 9.64525 1.04967 8.9307 C0.453369 8.41775 0 7.60913 0 6.70419 L1.87153 6.70419 C1.87153 7.17682 2.0971 7.59345 2.39637 7.87792 C2.82294 8.28335 3.50187 8.39087 4.08477 8.39087 C4.77934 8.39087 5.4471 8.25648 5.829 7.87792 C6.0568 7.64945 6.22653 7.41873 6.22653 6.96178 C6.22653 6.26067 5.65927 5.93588 5.03394 5.82836 C4.35277 5.70741 3.47507 5.68053 2.8073 5.57077 C1.41817 5.35573 0.254603 4.49111 0.254603 2.90074 C0.254603 2.14588 0.609704 1.51197 1.13454 1.01246 C1.80007 0.391992 2.9078 0 4.08477 0 C5.16347 0 6.21313 0.324794 6.8943 0.929582 C7.4906 1.46941 7.90153 2.17052 7.91493 2.9657 L6.0434 2.9657 C6.03 2.62747 5.84463 2.2646 5.60343 2.02268 C5.27737 1.69789 4.6096 1.50973 4.07137 1.50973 C3.5041 1.50973 2.85196 1.63069 2.44103 2.03612 C2.22663 2.25116 2.09933 2.49531 2.09933 2.84474 C2.09933 3.46521 2.5259 3.78776 3.11997 3.88408 C3.7587 3.97816 4.65203 4.04536 5.30417 4.126 C6.8072 4.32983 8.07127 5.25942 8.07127 6.89234 C8.07127 7.78384 7.72957 8.41775 7.23377 8.88814"/><path transform="translate(101.355 12.033)" d="M1.85813 0 L0 0 L0 9.56461 L1.85813 9.56461 L1.85813 0 Z"/><path transform="translate(104.478 12.033)" d="M4.80837 1.61949 L4.80837 9.56461 L2.97704 9.56461 L2.97704 1.61949 L0 1.61949 L0 0 L7.78763 0 L7.78763 1.61949 L4.80837 1.61949 Z"/><path transform="translate(113.058 12.033)" d="M5.33319 5.89556 L5.33319 9.56461 L3.49069 9.56461 L3.49069 5.89556 L0 0 L1.98543 0 L4.4689 4.12824 L6.95013 0 L8.85069 0 L5.33319 5.89556 Z"/><path transform="translate(43.758 24.371)" d="M3.88377 1.52541 L1.82017 1.52541 L1.82017 4.62551 L3.88377 4.62551 C5.10764 4.62551 5.6615 4.0028 5.6615 3.08218 C5.6615 2.16156 5.1054 1.52541 3.88377 1.52541 Z M3.95523 6.1554 L1.82017 6.1554 L1.82017 9.59373 L0 9.59373 L0 0 L3.95523 0 C6.27343 0 7.5107 1.23197 7.5107 3.07322 C7.5107 4.91446 6.27343 6.15764 3.95523 6.15764"/><path transform="translate(51.695 24.191)" d="M5.7754 2.2198 C5.37786 1.81436 4.76593 1.58365 4.18303 1.58365 C3.60013 1.58365 2.9882 1.81436 2.58843 2.2198 C1.89163 2.9097 1.8626 4.10136 1.8626 4.98166 C1.8626 5.86196 1.89163 7.03794 2.58843 7.72785 C2.98597 8.13328 3.5979 8.36399 4.18303 8.36399 C4.76817 8.36399 5.37786 8.13552 5.7754 7.72785 C6.4722 7.03794 6.50123 5.86196 6.50123 4.98166 C6.50123 4.10136 6.47443 2.9097 5.7754 2.2198 Z M7.08413 8.86351 C6.31587 9.59373 5.26397 9.9454 4.18303 9.9454 C3.1021 9.9454 2.04797 9.59373 1.2797 8.86351 C0.183132 7.82193 0 6.54963 0 4.97942 C0 3.40921 0.183132 2.12348 1.2797 1.0819 C2.04797 0.351673 3.09987 0 4.18303 0 C5.2662 0 6.31587 0.351673 7.08413 1.0819 C8.1807 2.12348 8.36384 3.40921 8.36384 4.97942 C8.36384 6.54963 8.17847 7.82193 7.08413 8.86351 Z"/><path transform="translate(61.124 24.369)" d="M4.2545 1.52765 L1.8358 1.52765 L1.8358 4.39703 L4.28353 4.39703 C5.32203 4.39703 5.92057 3.88408 5.92057 2.9769 C5.92057 2.20412 5.29523 1.52765 4.25673 1.52765 M5.762 9.59373 L4.08253 5.96724 L1.8492 5.96724 L1.8492 9.59373 L0 9.59373 L0 0 L4.25227 0 C6.65757 0 7.7519 1.43357 7.7519 2.9769 C7.7519 4.2604 7.01267 5.27734 5.9027 5.66933 L7.7519 9.59373 L5.75977 9.59373 L5.762 9.59373 Z"/><path transform="translate(69.403 24.369)" d="M4.82399 1.62397 L4.82399 9.59373 L2.9882 9.59373 L2.9882 1.62397 L0 1.62397 L0 0 L7.80997 0 L7.80997 1.62397 L4.82399 1.62397 Z"/><path transform="translate(77.483 24.189)" d="M7.25387 8.92174 C6.4856 9.65197 5.30416 9.94988 4.0669 9.94988 C2.99936 9.94988 1.876 9.67885 1.0519 8.95982 C0.453365 8.44687 0 7.63377 0 6.72659 L1.87823 6.72659 C1.87823 7.20146 2.10604 7.61809 2.40307 7.9048 C2.82964 8.31023 3.51303 8.41775 4.09593 8.41775 C4.79273 8.41775 5.46273 8.28335 5.84686 7.9048 C6.07467 7.67633 6.2444 7.44337 6.2444 6.98418 C6.2444 6.28083 5.67713 5.95604 5.04956 5.84628 C4.36616 5.72533 3.48623 5.69621 2.81623 5.58869 C1.42263 5.37365 0.254596 4.50679 0.254596 2.90746 C0.254596 2.15036 0.611933 1.51421 1.13677 1.0147 C1.80453 0.391992 2.9145 0 4.09593 0 C5.17687 0 6.22877 0.324794 6.91217 0.931822 C7.50847 1.47389 7.92164 2.17724 7.93727 2.9769 L6.05903 2.9769 C6.04563 2.63867 5.86027 2.27356 5.61907 2.0294 C5.29077 1.70461 4.623 1.51421 4.08253 1.51421 C3.51303 1.51421 2.85867 1.63741 2.4455 2.04284 C2.2311 2.26012 2.1038 2.50203 2.1038 2.8537 C2.1038 3.47641 2.53037 3.8012 3.1289 3.89528 C3.76764 3.98936 4.66543 4.0588 5.3198 4.13944 C6.8273 4.34327 8.0936 5.27734 8.0936 6.91474 C8.0936 7.80848 7.7519 8.44463 7.25387 8.91726"/><path transform="translate(86.87 24.369)" d="M8.35043 9.59373 L8.35043 2.74619 L5.73297 9.45933 L4.3818 9.45933 L1.77773 2.66555 L1.77773 9.59373 L0 9.59373 L0 0 L2.47453 0 L5.12103 6.8341 L7.78317 0 L10.1282 0 L10.1282 9.59373 L8.35043 9.59373 Z"/><path transform="translate(98.065 24.192)" d="M5.7754 2.2198 C5.37786 1.81436 4.76593 1.58365 4.18303 1.58365 C3.60013 1.58365 2.9882 1.81436 2.59067 2.2198 C1.89387 2.9097 1.86483 4.10136 1.86483 4.98166 C1.86483 5.86196 1.89387 7.03794 2.59067 7.72785 C2.9882 8.13328 3.60013 8.36399 4.18303 8.36399 C4.76593 8.36399 5.37786 8.13552 5.7754 7.72785 C6.4722 7.03794 6.50123 5.86196 6.50123 4.98166 C6.50123 4.10136 6.4722 2.9097 5.7754 2.2198 Z M7.08413 8.86351 C6.31587 9.59373 5.26173 9.9454 4.1808 9.9454 C3.09987 9.9454 2.04573 9.59373 1.2797 8.86351 C0.183129 7.82193 0 6.54963 0 4.97942 C0 3.40921 0.183129 2.12348 1.2797 1.0819 C2.04796 0.351673 3.09987 0 4.1808 0 C5.26173 0 6.31363 0.351673 7.08413 1.0819 C8.17847 2.12348 8.36383 3.40921 8.36383 4.97942 C8.36383 6.54963 8.17847 7.82193 7.08413 8.86351 Z"/><path transform="translate(107.566 24.369)" d="M3.95523 9.77069 C1.3534 9.77069 0 8.20048 0 5.91348 L0 0 L1.83579 0 L1.83579 5.8866 C1.83579 7.25298 2.49016 8.18704 3.95523 8.18704 C5.4203 8.18704 6.07466 7.25298 6.07466 5.8866 L6.07466 0 L7.91046 0 L7.91046 5.91348 C7.91046 8.20048 6.5593 9.77069 3.95523 9.77069 Z"/><path transform="translate(116.457 24.369)" d="M4.82176 1.62397 L4.82176 9.59373 L2.98597 9.59373 L2.98597 1.62397 L0 1.62397 L0 0 L7.80996 0 L7.80996 1.62397 L4.82176 1.62397 Z"/><path transform="translate(125.176 24.369)" d="M5.97417 9.59373 L5.97417 5.41173 L1.83581 5.41173 L1.83581 9.59373 L0 9.59373 L0 0 L1.83581 0 L1.83581 3.74744 L5.97417 3.74744 L5.97417 0 L7.80997 0 L7.80997 9.59373 L5.97417 9.59373 Z"/><path transform="translate(122.144 14.539)" d="M4.17634 1.60157 C3.88824 1.30813 3.44604 1.14238 3.02394 1.14238 C2.60184 1.14238 2.15963 1.30813 1.87153 1.60157 C1.3668 2.10108 1.34671 2.96122 1.34671 3.59737 C1.34671 4.23352 1.3668 5.0847 1.87153 5.58197 C2.15963 5.8754 2.60184 6.04116 3.02394 6.04116 C3.44604 6.04116 3.88824 5.8754 4.17634 5.58197 C4.68107 5.08246 4.70118 4.23352 4.70118 3.59737 C4.70118 2.96122 4.68107 2.10108 4.17634 1.60157 Z M5.12327 6.40403 C4.56717 6.93266 3.80561 7.18578 3.02394 7.18578 C2.24228 7.18578 1.4807 6.93042 0.924603 6.40403 C0.13177 5.65141 0 4.73079 0 3.59737 C0 2.46395 0.134003 1.53437 0.924603 0.781744 C1.4807 0.255354 2.24228 0 3.02394 0 C3.80561 0 4.56717 0.255354 5.12327 0.781744 C5.9161 1.53437 6.04787 2.46395 6.04787 3.59737 C6.04787 4.73079 5.91387 5.65141 5.12327 6.40403 Z"/><path transform="translate(128.959 14.664)" d="M1.3266 1.14238 L1.3266 3.00154 L4.64087 3.00154 L4.64087 4.14616 L1.3266 4.14616 L1.3266 6.93266 L0 6.93266 L0 0 L5.04064 0 L5.04064 1.14238 L1.3266 1.14238 Z"/></svg></a><p class="wf-note"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-info"/></svg><span>Header placeholder - not part of this test</span></p><div class="wf-bars" aria-hidden="true"><span></span><span></span><span></span><span></span><span class="w"></span></div></div></header>
+<main id="main" tabindex="-1" aria-hidden="true">
+  <section class="wrap wf-hero" aria-label="Page introduction placeholder">
+  <div class="wf-hero__t" aria-hidden="true">
+    <div class="wf" style="width:20%;height:12px;"></div><div class="wf" style="width:75%;height:44px;"></div><div class="wf" style="width:68%;height:44px;"></div><div class="wf" style="width:52%;height:44px;"></div>
+    <div style="height:8px"></div><div class="wf" style="width:62%;height:10px;"></div><div class="wf" style="width:55%;height:10px;"></div>
+    <div style="display:flex;gap:16px;margin-top:10px"><div class="wf" style="width:140px;height:48px;border-radius:8px"></div><div class="wf" style="width:120px;height:48px;border-radius:8px"></div></div>
+    
+  </div>
+  <div class="wf wf-hero__img" aria-hidden="true"></div>
+</section>
+  <section class="wrap wf-sec" aria-hidden="true"><div style="display:grid;gap:18px"><div class="wf" style="width:36%;height:22px;"></div><div class="wf-row3"><div><div class="wf-ico"><i></i><b></b></div><div class="wf" style="width:55%;height:12px;"></div><div class="wf" style="width:95%;height:8px;"></div><div class="wf" style="width:60%;height:8px;"></div></div><div><div class="wf-ico"><i></i><b></b></div><div class="wf" style="width:55%;height:12px;"></div><div class="wf" style="width:95%;height:8px;"></div><div class="wf" style="width:60%;height:8px;"></div></div><div><div class="wf-ico"><i></i><b></b></div><div class="wf" style="width:55%;height:12px;"></div><div class="wf" style="width:95%;height:8px;"></div><div class="wf" style="width:60%;height:8px;"></div></div></div></div></section>
+  <section class="wrap wf-sec" aria-hidden="true"><div style="display:grid;gap:24px"><div class="wf" style="width:26%;height:14px;"></div><div class="wf-row2"><div class="wf"></div><div class="wf"></div></div></div></section>
+</main>
+<footer class="wf-ftr"><div class="wrap wf-ftr__in"><a class="logo" href="#" data-proto="University of Portsmouth home" aria-label="University of Portsmouth home"><svg class="logo-svg" viewBox="0 0 134 48" fill="currentColor" aria-hidden="true" focusable="false"><path transform="translate(0 0)" d="M24.7211 0 L0 0 L0 24.8238 C0 31.6823 5.53391 37.2369 12.3594 37.2369 L12.3594 12.4108 L24.7211 0 Z"/><path transform="translate(14.048 12.411)" d="M0 35.5431 L0 0 L10.6702 0 C17.498 0 23.0319 5.55923 23.0319 12.4131 C23.0319 19.2669 17.498 24.8262 10.6702 24.8262 L0 35.5408 L0 35.5431 Z"/><path transform="translate(16.438 2.405)" d="M8.27789 0 L0 8.31231 L8.27789 8.31 L8.27789 0 Z"/><path transform="translate(43.472 12.035)" d="M3.94184 9.73933 C1.3467 9.73933 0 8.1736 0 5.89556 L0 0 L1.8291 0 L1.8291 5.86868 C1.8291 7.23282 2.48347 8.1624 3.94407 8.1624 C5.40467 8.1624 6.0568 7.23058 6.0568 5.86868 L6.0568 0 L7.8859 0 L7.8859 5.89556 C7.8859 8.17584 6.5392 9.73933 3.94184 9.73933 Z"/><path transform="translate(52.86 12.033)" d="M6.15507 9.56461 L1.80007 2.99482 L1.80007 9.56461 L0 9.56461 L0 0 L1.943 0 L6.23993 6.47571 L6.23993 0 L8.04224 0 L8.04224 9.56461 L6.15507 9.56461 Z"/><path transform="translate(62.549 12.033)" d="M1.85813 0 L0 0 L0 9.56461 L1.85813 9.56461 L1.85813 0 Z"/><path transform="translate(65.441 12.033)" d="M5.34884 9.56461 L3.33437 9.56461 L0 0 L1.943 0 L4.38181 7.29777 L6.80944 0 L8.65194 0 L5.34884 9.56461 Z"/><path transform="translate(75.129 12.033)" d="M0 9.56461 L0 0 L7.1623 0 L7.1623 1.57917 L1.8291 1.57917 L1.8291 3.80568 L6.5258 3.80568 L6.5258 5.36917 L1.8291 5.36917 L1.8291 7.98768 L7.1623 7.98768 L7.1623 9.56461 L0 9.56461 Z"/><path transform="translate(83.683 12.033)" d="M4.2411 1.52541 L1.83133 1.52541 L1.83133 4.38583 L4.27013 4.38583 C5.3064 4.38583 5.9027 3.87288 5.9027 2.97018 C5.9027 2.19964 5.27736 1.52541 4.2411 1.52541 Z M5.74413 9.56461 L4.07136 5.94932 L1.84473 5.94932 L1.84473 9.56461 L0 9.56461 L0 0 L4.2411 0 C6.63746 0 7.72956 1.42909 7.72956 2.96794 C7.72956 4.2492 6.99256 5.25941 5.88706 5.65141 L7.72956 9.56237 L5.74413 9.56237 L5.74413 9.56461 Z"/><path transform="translate(91.998 11.857)" d="M7.23153 8.89038 C6.4655 9.61837 5.28853 9.91628 4.05573 9.91628 C2.99043 9.91628 1.87154 9.64525 1.04967 8.9307 C0.453369 8.41775 0 7.60913 0 6.70419 L1.87153 6.70419 C1.87153 7.17682 2.0971 7.59345 2.39637 7.87792 C2.82294 8.28335 3.50187 8.39087 4.08477 8.39087 C4.77934 8.39087 5.4471 8.25648 5.829 7.87792 C6.0568 7.64945 6.22653 7.41873 6.22653 6.96178 C6.22653 6.26067 5.65927 5.93588 5.03394 5.82836 C4.35277 5.70741 3.47507 5.68053 2.8073 5.57077 C1.41817 5.35573 0.254603 4.49111 0.254603 2.90074 C0.254603 2.14588 0.609704 1.51197 1.13454 1.01246 C1.80007 0.391992 2.9078 0 4.08477 0 C5.16347 0 6.21313 0.324794 6.8943 0.929582 C7.4906 1.46941 7.90153 2.17052 7.91493 2.9657 L6.0434 2.9657 C6.03 2.62747 5.84463 2.2646 5.60343 2.02268 C5.27737 1.69789 4.6096 1.50973 4.07137 1.50973 C3.5041 1.50973 2.85196 1.63069 2.44103 2.03612 C2.22663 2.25116 2.09933 2.49531 2.09933 2.84474 C2.09933 3.46521 2.5259 3.78776 3.11997 3.88408 C3.7587 3.97816 4.65203 4.04536 5.30417 4.126 C6.8072 4.32983 8.07127 5.25942 8.07127 6.89234 C8.07127 7.78384 7.72957 8.41775 7.23377 8.88814"/><path transform="translate(101.355 12.033)" d="M1.85813 0 L0 0 L0 9.56461 L1.85813 9.56461 L1.85813 0 Z"/><path transform="translate(104.478 12.033)" d="M4.80837 1.61949 L4.80837 9.56461 L2.97704 9.56461 L2.97704 1.61949 L0 1.61949 L0 0 L7.78763 0 L7.78763 1.61949 L4.80837 1.61949 Z"/><path transform="translate(113.058 12.033)" d="M5.33319 5.89556 L5.33319 9.56461 L3.49069 9.56461 L3.49069 5.89556 L0 0 L1.98543 0 L4.4689 4.12824 L6.95013 0 L8.85069 0 L5.33319 5.89556 Z"/><path transform="translate(43.758 24.371)" d="M3.88377 1.52541 L1.82017 1.52541 L1.82017 4.62551 L3.88377 4.62551 C5.10764 4.62551 5.6615 4.0028 5.6615 3.08218 C5.6615 2.16156 5.1054 1.52541 3.88377 1.52541 Z M3.95523 6.1554 L1.82017 6.1554 L1.82017 9.59373 L0 9.59373 L0 0 L3.95523 0 C6.27343 0 7.5107 1.23197 7.5107 3.07322 C7.5107 4.91446 6.27343 6.15764 3.95523 6.15764"/><path transform="translate(51.695 24.191)" d="M5.7754 2.2198 C5.37786 1.81436 4.76593 1.58365 4.18303 1.58365 C3.60013 1.58365 2.9882 1.81436 2.58843 2.2198 C1.89163 2.9097 1.8626 4.10136 1.8626 4.98166 C1.8626 5.86196 1.89163 7.03794 2.58843 7.72785 C2.98597 8.13328 3.5979 8.36399 4.18303 8.36399 C4.76817 8.36399 5.37786 8.13552 5.7754 7.72785 C6.4722 7.03794 6.50123 5.86196 6.50123 4.98166 C6.50123 4.10136 6.47443 2.9097 5.7754 2.2198 Z M7.08413 8.86351 C6.31587 9.59373 5.26397 9.9454 4.18303 9.9454 C3.1021 9.9454 2.04797 9.59373 1.2797 8.86351 C0.183132 7.82193 0 6.54963 0 4.97942 C0 3.40921 0.183132 2.12348 1.2797 1.0819 C2.04797 0.351673 3.09987 0 4.18303 0 C5.2662 0 6.31587 0.351673 7.08413 1.0819 C8.1807 2.12348 8.36384 3.40921 8.36384 4.97942 C8.36384 6.54963 8.17847 7.82193 7.08413 8.86351 Z"/><path transform="translate(61.124 24.369)" d="M4.2545 1.52765 L1.8358 1.52765 L1.8358 4.39703 L4.28353 4.39703 C5.32203 4.39703 5.92057 3.88408 5.92057 2.9769 C5.92057 2.20412 5.29523 1.52765 4.25673 1.52765 M5.762 9.59373 L4.08253 5.96724 L1.8492 5.96724 L1.8492 9.59373 L0 9.59373 L0 0 L4.25227 0 C6.65757 0 7.7519 1.43357 7.7519 2.9769 C7.7519 4.2604 7.01267 5.27734 5.9027 5.66933 L7.7519 9.59373 L5.75977 9.59373 L5.762 9.59373 Z"/><path transform="translate(69.403 24.369)" d="M4.82399 1.62397 L4.82399 9.59373 L2.9882 9.59373 L2.9882 1.62397 L0 1.62397 L0 0 L7.80997 0 L7.80997 1.62397 L4.82399 1.62397 Z"/><path transform="translate(77.483 24.189)" d="M7.25387 8.92174 C6.4856 9.65197 5.30416 9.94988 4.0669 9.94988 C2.99936 9.94988 1.876 9.67885 1.0519 8.95982 C0.453365 8.44687 0 7.63377 0 6.72659 L1.87823 6.72659 C1.87823 7.20146 2.10604 7.61809 2.40307 7.9048 C2.82964 8.31023 3.51303 8.41775 4.09593 8.41775 C4.79273 8.41775 5.46273 8.28335 5.84686 7.9048 C6.07467 7.67633 6.2444 7.44337 6.2444 6.98418 C6.2444 6.28083 5.67713 5.95604 5.04956 5.84628 C4.36616 5.72533 3.48623 5.69621 2.81623 5.58869 C1.42263 5.37365 0.254596 4.50679 0.254596 2.90746 C0.254596 2.15036 0.611933 1.51421 1.13677 1.0147 C1.80453 0.391992 2.9145 0 4.09593 0 C5.17687 0 6.22877 0.324794 6.91217 0.931822 C7.50847 1.47389 7.92164 2.17724 7.93727 2.9769 L6.05903 2.9769 C6.04563 2.63867 5.86027 2.27356 5.61907 2.0294 C5.29077 1.70461 4.623 1.51421 4.08253 1.51421 C3.51303 1.51421 2.85867 1.63741 2.4455 2.04284 C2.2311 2.26012 2.1038 2.50203 2.1038 2.8537 C2.1038 3.47641 2.53037 3.8012 3.1289 3.89528 C3.76764 3.98936 4.66543 4.0588 5.3198 4.13944 C6.8273 4.34327 8.0936 5.27734 8.0936 6.91474 C8.0936 7.80848 7.7519 8.44463 7.25387 8.91726"/><path transform="translate(86.87 24.369)" d="M8.35043 9.59373 L8.35043 2.74619 L5.73297 9.45933 L4.3818 9.45933 L1.77773 2.66555 L1.77773 9.59373 L0 9.59373 L0 0 L2.47453 0 L5.12103 6.8341 L7.78317 0 L10.1282 0 L10.1282 9.59373 L8.35043 9.59373 Z"/><path transform="translate(98.065 24.192)" d="M5.7754 2.2198 C5.37786 1.81436 4.76593 1.58365 4.18303 1.58365 C3.60013 1.58365 2.9882 1.81436 2.59067 2.2198 C1.89387 2.9097 1.86483 4.10136 1.86483 4.98166 C1.86483 5.86196 1.89387 7.03794 2.59067 7.72785 C2.9882 8.13328 3.60013 8.36399 4.18303 8.36399 C4.76593 8.36399 5.37786 8.13552 5.7754 7.72785 C6.4722 7.03794 6.50123 5.86196 6.50123 4.98166 C6.50123 4.10136 6.4722 2.9097 5.7754 2.2198 Z M7.08413 8.86351 C6.31587 9.59373 5.26173 9.9454 4.1808 9.9454 C3.09987 9.9454 2.04573 9.59373 1.2797 8.86351 C0.183129 7.82193 0 6.54963 0 4.97942 C0 3.40921 0.183129 2.12348 1.2797 1.0819 C2.04796 0.351673 3.09987 0 4.1808 0 C5.26173 0 6.31363 0.351673 7.08413 1.0819 C8.17847 2.12348 8.36383 3.40921 8.36383 4.97942 C8.36383 6.54963 8.17847 7.82193 7.08413 8.86351 Z"/><path transform="translate(107.566 24.369)" d="M3.95523 9.77069 C1.3534 9.77069 0 8.20048 0 5.91348 L0 0 L1.83579 0 L1.83579 5.8866 C1.83579 7.25298 2.49016 8.18704 3.95523 8.18704 C5.4203 8.18704 6.07466 7.25298 6.07466 5.8866 L6.07466 0 L7.91046 0 L7.91046 5.91348 C7.91046 8.20048 6.5593 9.77069 3.95523 9.77069 Z"/><path transform="translate(116.457 24.369)" d="M4.82176 1.62397 L4.82176 9.59373 L2.98597 9.59373 L2.98597 1.62397 L0 1.62397 L0 0 L7.80996 0 L7.80996 1.62397 L4.82176 1.62397 Z"/><path transform="translate(125.176 24.369)" d="M5.97417 9.59373 L5.97417 5.41173 L1.83581 5.41173 L1.83581 9.59373 L0 9.59373 L0 0 L1.83581 0 L1.83581 3.74744 L5.97417 3.74744 L5.97417 0 L7.80997 0 L7.80997 9.59373 L5.97417 9.59373 Z"/><path transform="translate(122.144 14.539)" d="M4.17634 1.60157 C3.88824 1.30813 3.44604 1.14238 3.02394 1.14238 C2.60184 1.14238 2.15963 1.30813 1.87153 1.60157 C1.3668 2.10108 1.34671 2.96122 1.34671 3.59737 C1.34671 4.23352 1.3668 5.0847 1.87153 5.58197 C2.15963 5.8754 2.60184 6.04116 3.02394 6.04116 C3.44604 6.04116 3.88824 5.8754 4.17634 5.58197 C4.68107 5.08246 4.70118 4.23352 4.70118 3.59737 C4.70118 2.96122 4.68107 2.10108 4.17634 1.60157 Z M5.12327 6.40403 C4.56717 6.93266 3.80561 7.18578 3.02394 7.18578 C2.24228 7.18578 1.4807 6.93042 0.924603 6.40403 C0.13177 5.65141 0 4.73079 0 3.59737 C0 2.46395 0.134003 1.53437 0.924603 0.781744 C1.4807 0.255354 2.24228 0 3.02394 0 C3.80561 0 4.56717 0.255354 5.12327 0.781744 C5.9161 1.53437 6.04787 2.46395 6.04787 3.59737 C6.04787 4.73079 5.91387 5.65141 5.12327 6.40403 Z"/><path transform="translate(128.959 14.664)" d="M1.3266 1.14238 L1.3266 3.00154 L4.64087 3.00154 L4.64087 4.14616 L1.3266 4.14616 L1.3266 6.93266 L0 6.93266 L0 0 L5.04064 0 L5.04064 1.14238 L1.3266 1.14238 Z"/></svg></a><p class="wf-note"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-info"/></svg><span>Footer placeholder - not part of this test</span></p><div class="wf-ftr__bars" aria-hidden="true"><span></span><span></span><span></span><span></span></div></div></footer>
+<div class="cc-scrim"></div>
+<section class="cc" role="dialog" aria-modal="true" aria-labelledby="cc-h" tabindex="-1">
+  <div class="cc__top">
+    <h2 id="cc-h">Comparing 3 courses</h2>
+    <div class="cc__acts"><a class="cc__clear" href="#" data-proto="Clear all and start over">Clear all and start over</a>
+      <button type="button" class="cc__x" data-proto="Close comparison" aria-label="Close comparison"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button></div>
+  </div>
+  <div class="cc__grid cc__heads"><div aria-hidden="true"></div><div class="ccard">
+  <div class="ccard__box"><span class="tagpill">UNDERGRAD</span><p class="ccard__t">BSc (Hons) Computer Science</p>
+    <button type="button" class="ccard__rm" data-proto="Remove Computer Science" aria-label="Remove BSc (Hons) Computer Science from comparison"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button></div>
+  <a class="vbtn" href="#" data-proto="View course">View course<span class="visually-hidden">: BSc (Hons) Computer Science</span></a>
+</div><div class="ccard">
+  <div class="ccard__box"><span class="tagpill">UNDERGRAD</span><p class="ccard__t">BSc (Hons) Software Engineering</p>
+    <button type="button" class="ccard__rm" data-proto="Remove Software Engineering" aria-label="Remove BSc (Hons) Software Engineering from comparison"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button></div>
+  <a class="vbtn" href="#" data-proto="View course">View course<span class="visually-hidden">: BSc (Hons) Software Engineering</span></a>
+</div><div class="ccard">
+  <div class="ccard__box"><span class="tagpill">UNDERGRAD</span><p class="ccard__t">BSc (Hons) Cyber Security and Forensic Computing</p>
+    <button type="button" class="ccard__rm" data-proto="Remove Cyber Security and Forensic Computing" aria-label="Remove BSc (Hons) Cyber Security and Forensic Computing from comparison"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button></div>
+  <a class="vbtn" href="#" data-proto="View course">View course<span class="visually-hidden">: BSc (Hons) Cyber Security and Forensic Computing</span></a>
+</div></div><div class="cc__courses" aria-label="Courses being compared"><div class="ccard">
+  <div class="ccard__box"><span class="tagpill">UNDERGRAD</span><p class="ccard__t">BSc (Hons) Computer Science</p>
+    <button type="button" class="ccard__rm" data-proto="Remove Computer Science" aria-label="Remove BSc (Hons) Computer Science from comparison"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button></div>
+  <a class="vbtn" href="#" data-proto="View course">View course<span class="visually-hidden">: BSc (Hons) Computer Science</span></a>
+</div><div class="ccard">
+  <div class="ccard__box"><span class="tagpill">UNDERGRAD</span><p class="ccard__t">BSc (Hons) Software Engineering</p>
+    <button type="button" class="ccard__rm" data-proto="Remove Software Engineering" aria-label="Remove BSc (Hons) Software Engineering from comparison"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button></div>
+  <a class="vbtn" href="#" data-proto="View course">View course<span class="visually-hidden">: BSc (Hons) Software Engineering</span></a>
+</div><div class="ccard">
+  <div class="ccard__box"><span class="tagpill">UNDERGRAD</span><p class="ccard__t">BSc (Hons) Cyber Security and Forensic Computing</p>
+    <button type="button" class="ccard__rm" data-proto="Remove Cyber Security and Forensic Computing" aria-label="Remove BSc (Hons) Cyber Security and Forensic Computing from comparison"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button></div>
+  <a class="vbtn" href="#" data-proto="View course">View course<span class="visually-hidden">: BSc (Hons) Cyber Security and Forensic Computing</span></a>
+</div></div>
+  <div class="cc__scroll" tabindex="0" aria-label="Comparison details, scrollable"><table class="facts"><caption class="visually-hidden">Course facts compared</caption><thead class="visually-hidden"><tr><td></td><th scope="col">BSc (Hons) Computer Science</th><th scope="col">BSc (Hons) Software Engineering</th><th scope="col">BSc (Hons) Cyber Security and Forensic Computing</th></tr></thead><tbody><tr><th scope="row">Overview</th><td><span class="mlabel">Computer Science</span>Build a solid foundation of core computer science concepts – everything from program design, data structures and algorithms, networking and operating systems to cyber security</td><td><span class="mlabel">Software Engineering</span>Master software development, from inception to maintenance, so you can play an key role in the future of society. Specialise in topics such as data science, AI, robotics and ethical hacking.</td><td><span class="mlabel">Cyber Security and Forensic Computing</span>Join the fight against cybercrime. Investigate cyberattacks, expose flaws in security systems and become an expert in malware forensics and cryptography.</td></tr><tr><th scope="row">Typical offer</th><td><span class="mlabel">Computer Science</span>112–120 UCAS pts<br><a href="#" data-proto="See full entry requirements">See full entry requirements</a></td><td><span class="mlabel">Software Engineering</span>112–120 UCAS pts<br><a href="#" data-proto="See full entry requirements">See full entry requirements</a></td><td><span class="mlabel">Cyber Security and Forensic Computing</span>104–112 UCAS pts<br><a href="#" data-proto="See full entry requirements">See full entry requirements</a></td></tr><tr><th scope="row">Fees</th><td><span class="mlabel">Computer Science</span>UK: £10,050/year<br>EU: £14,450/year<br>International: £20,950/year</td><td><span class="mlabel">Software Engineering</span>UK: £10,050/year<br>EU: £14,450/year<br>International: £20,950/year</td><td><span class="mlabel">Cyber Security and Forensic Computing</span>UK: £10,050/year<br>EU: £14,450/year<br>International: £20,950/year</td></tr><tr><th scope="row">Study mode</th><td><span class="mlabel">Computer Science</span>On campus</td><td><span class="mlabel">Software Engineering</span>On campus</td><td><span class="mlabel">Cyber Security and Forensic Computing</span>On campus</td></tr><tr><th scope="row">Study duration</th><td><span class="mlabel">Computer Science</span>3 years full-time<br>4 years full-time<br>4 years sandwich with work placement<br>5 years sandwich with work placement</td><td><span class="mlabel">Software Engineering</span>3 years full time<br>4 years sandwich with work placement</td><td><span class="mlabel">Cyber Security and Forensic Computing</span>3 years full time<br>4 years sandwich with work placement</td></tr><tr><th scope="row">Masters included?</th><td><span class="mlabel">Computer Science</span>Yes, optional</td><td><span class="mlabel">Software Engineering</span>No</td><td><span class="mlabel">Cyber Security and Forensic Computing</span>No</td></tr><tr><th scope="row">Placement year offered?</th><td><span class="mlabel">Computer Science</span>Yes, optional</td><td><span class="mlabel">Software Engineering</span>Yes, optional</td><td><span class="mlabel">Cyber Security and Forensic Computing</span>Yes, optional</td></tr><tr><th scope="row">Foundation year offered?</th><td><span class="mlabel">Computer Science</span><a href="#" data-proto="Yes, see here">Yes, see here</a></td><td><span class="mlabel">Software Engineering</span><a href="#" data-proto="Yes, see here">Yes, see here</a></td><td><span class="mlabel">Cyber Security and Forensic Computing</span><a href="#" data-proto="Yes, see here">Yes, see here</a></td></tr><tr><th scope="row">Year abroad offered?</th><td><span class="mlabel">Computer Science</span>Yes, optional</td><td><span class="mlabel">Software Engineering</span>Yes, optional</td><td><span class="mlabel">Cyber Security and Forensic Computing</span>Yes, optional</td></tr><tr><th scope="row">Location</th><td><span class="mlabel">Computer Science</span>Portsmouth</td><td><span class="mlabel">Software Engineering</span>Portsmouth</td><td><span class="mlabel">Cyber Security and Forensic Computing</span>Portsmouth</td></tr><tr><th scope="row">Next start date</th><td><span class="mlabel">Computer Science</span>September 2027</td><td><span class="mlabel">Software Engineering</span>September 2027</td><td><span class="mlabel">Cyber Security and Forensic Computing</span>September 2027</td></tr><tr><th scope="row">Accreditation</th><td><span class="mlabel">Computer Science</span>BCS</td><td><span class="mlabel">Software Engineering</span>BCS</td><td><span class="mlabel">Cyber Security and Forensic Computing</span>BCS · NCSC</td></tr></tbody></table></div>
+</section>
+<div class="toast" role="status" aria-live="polite"></div>
+<script>
+
+(function () {
+  "use strict";
+  var toastEl = document.querySelector(".toast");
+  var toastTimer;
+  function toast(msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add("is-visible");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove("is-visible"); }, 3200);
+  }
+  window.uopToast = toast;
+
+  // Anything not prototyped in Figma: tell the participant instead of 404ing.
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest('a[href="#"], [data-proto]');
+    if (!a) return;
+    e.preventDefault();
+    var label = (a.getAttribute("data-proto") || a.textContent || "").trim().replace(/\s+/g, " ");
+    toast("“" + label + "” isn’t part of this prototype");
+  });
+
+  // Search field word cycle (Figma: After delay 800ms -> Smart animate 300ms ease-out, loops)
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+  document.querySelectorAll("[data-search-list]").forEach(function (list) {
+    var n = list.children.length, i = 0;
+    setInterval(function () {
+      if (document.hidden) return;
+      i++;
+      list.classList.add("is-anim");
+      list.style.transform = "translateY(" + (-18 * i) + "px)";
+      if (i === n - 1) {
+        // last word duplicates the first: jump back without animating
+        setTimeout(function () { list.classList.remove("is-anim"); list.style.transform = "translateY(0)"; i = 0; }, reduce.matches ? 0 : 320);
+      }
+    }, 1100);
+  });
+})();
+
+</script>
+<script>
+
+(function () {
+  "use strict";
+  // Focus the comparison when the page opens, keep keyboard focus inside it
+  var dlg = document.querySelector(".cc");
+  dlg.focus({ preventScroll: true });
+  dlg.addEventListener("keydown", function (e) {
+    if (e.key !== "Tab") return;
+    var f = Array.prototype.slice.call(dlg.querySelectorAll("a[href], button, [tabindex='0']")).filter(function (el) { return el.offsetParent !== null; });
+    if (!f.length) return;
+    if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+    else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+  });
+})();
+
+</script>
+</body>
+</html>

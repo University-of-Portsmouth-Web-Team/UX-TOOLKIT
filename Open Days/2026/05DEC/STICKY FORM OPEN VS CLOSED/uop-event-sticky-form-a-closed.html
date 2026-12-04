@@ -1,0 +1,703 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Event page A: sticky booking card, form open in the page | University of Portsmouth</title>
+<!--
+  UoP prototype — Event page A: sticky booking card, form open in the page
+  Figma: section 733:19027 "Sticky form open vs closed" · A page 799:68854 (Sticky CTA 799:69178, D / Book now open 799:69253) · A_mobile 739:33393 · mobile Sticky CTA 739:33346.
+  Built from the 4 Dec frame: the booking form is open in the page (D / Book now, open state) and the side card
+  ("Book now" scrolls to the form, 500ms ease-out) and "On this page" panel stay in view (sticky).
+  "On this page" collapses when its heading is clicked; its first three links scroll to their sections.
+  Mobile: no side card; Figma's dark Sticky CTA (739:33346) sits at the bottom of the screen once the hero
+  has scrolled away and hides while the form is on screen; "On this page" becomes a select (A_mobile).
+  Everything else on the page is the Figma wireframe placeholder.
+  PROTO: if the side panel is taller than the window, "On this page" starts collapsed so the panel fits.
+  PROTO: drop-down options aren't in Figma; sample ones are added. Submitting shows a message.
+  Open Day 5 December 2026 · usability-testing build, not production code.
+  Figma: https://www.figma.com/design/ZbbPJ4f5Q8jBiqzygKH92l/Open-Days-Research (page "5 Dec 2026 - This or that").
+  Built from the Figma frames only. Anything the frames don't show tells the
+  participant it isn't part of the prototype. Search "PROTO:" for every gap or deviation.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&family=Encode+Sans:wght@700;800&family=Encode+Sans+Expanded:wght@400;500;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+
+:root {
+  /* Colours used on the Figma page (names from the file's colour styles) */
+  --uop-dark-purple: #3C023C;
+  --uop-navy: #1E1B4B;
+  --uop-pink: #FF0F7B;
+  --uop-purple: #6A00F4;
+  --uop-pale-purple: #E9D9FD;
+  --uop-pale-pink: #FFDBEB;
+  --uop-white: #FFFFFF;
+  --uop-black: #000000;
+  --uop-light-grey: #D1D1D1;     /* "UoP Light grey" */
+  --uop-mid-grey: #ABAAAA;       /* "UoP Mid grey" */
+  --uop-dark-grey: #505457;      /* "UoP Dark grey" */
+  --uop-lighter-grey: #F7F7F7;   /* "UoP Lighter grey" */
+  --grey-page: #BEBEBE;          /* frame background = page placeholder */
+  --grey-ui: #E6E6E6;            /* login, site picker, top tab */
+  --grey-slide: #DEE1E4;
+  --ink: #1A1A1A;
+  --ink-2: #444444;
+  --ink-3: #5C5C5C;
+
+  /* Type. PROTO: Calmetta (Figma heading face) isn't a web font we can load here;
+     it is used if installed, otherwise Encode Sans Bold stands in. */
+  --font-ui: "Nunito Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-display: "Calmetta", "Encode Sans", "Nunito Sans", system-ui, sans-serif;
+  --font-card-head: "Encode Sans Expanded", "Encode Sans", system-ui, sans-serif;
+  --font-card-body: "Open Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+
+  --focus: #FF0F7B;
+  --pad: clamp(16px, 4.6vw, 64px);   /* Figma: 64px side padding in a 1400px frame */
+  --max: 1400px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; font-family: var(--font-ui); font-size: 16px; line-height: 1.45;
+  color: var(--ink); background: var(--uop-white);
+  font-variation-settings: "YTLC" 500, "wdth" 100;
+}
+img, svg { display: block; max-width: 100%; }
+h1, h2, h3, h4, p { margin: 0; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+a { color: inherit; }
+[hidden] { display: none !important; }
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
+
+.ico { width: 24px; height: 24px; fill: currentColor; flex: none; }
+.ico--12 { width: 12px; height: 12px; }
+.ico--16 { width: 16px; height: 16px; }
+
+.wrap { width: 100%; max-width: var(--max); margin-inline: auto; padding-inline: var(--pad); }
+
+.skip-link { position: absolute; left: 16px; top: -4rem; z-index: 300; background: var(--uop-navy); color: #fff; padding: 10px 16px; border-radius: 8px; }
+.skip-link:focus { top: 16px; }
+
+/* Heading group (Figma "Heading group" / "Heading with line") */
+.eyebrow { display: flex; align-items: center; gap: 9px; font-weight: 700; font-size: 20px; line-height: 27px; color: #444; opacity: .7; text-transform: uppercase; }
+.eyebrow::before { content: ""; width: 52px; height: 2px; background: currentColor; flex: none; }
+.display { font-family: var(--font-display); font-weight: 700; font-size: clamp(26px, 2.2vw + 12px, 34px); line-height: 1.2; color: #444; }
+
+/* Grey image placeholder with the gallery icon (photography not part of these tests) */
+.ph-img { position: relative; display: grid; place-items: center; background: var(--uop-light-grey); --ico-detail: var(--uop-light-grey); color: #fff; border-radius: 5px; overflow: hidden; }
+.ph-img .ico-gal { width: 48px; height: 48px; }
+
+/* ---------- Prototype toast (same pattern as 15 November) ---------- */
+.toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 150%); z-index: 400; background: var(--uop-navy); color: #fff; padding: 12px 20px; border-radius: 10px; font-weight: 700; font-size: 15px; max-width: calc(100vw - 32px); box-shadow: 0 8px 24px rgba(0,0,0,.2); text-align: center; }
+.toast:not(.is-visible) { visibility: hidden; }
+.toast.is-visible { transform: translate(-50%, 0); visibility: visible; }
+@media (prefers-reduced-motion: no-preference) { .toast { transition: transform .25s ease; } }
+
+/* ---------- Placeholders: keep participants on the part being tested ---------- */
+.ph-note { display: flex; gap: 8px; align-items: center; font-size: 14px; color: var(--ink-3); }
+.ph-note .ico { width: 18px; height: 18px; }
+.ph-page { display: grid; gap: 24px; }
+.ph-blk { background: #ECECF1; border-radius: 12px; min-height: 10rem; }
+.ph-blk--hero { min-height: 18rem; }
+.ph-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 24px; }
+.ph-line { height: .9rem; border-radius: 8px; background: #ECECF1; max-width: 46rem; }
+.ph-line.short { width: 60%; }
+.ph-hdr { background: #fff; border-bottom: 1px solid #E6E6E6; }
+.ph-hdr__in { display: flex; align-items: center; gap: 24px; min-height: 74px; }
+.ph-bars { display: flex; gap: 12px; margin-left: auto; }
+.ph-bars span { width: 5rem; height: .75rem; border-radius: 999px; background: #ECECF1; }
+.ph-bars .w { width: 9rem; height: 2.25rem; }
+.ph-ftr { background: var(--uop-dark-purple); color: #fff; margin-top: 64px; }
+.ph-ftr__in { display: flex; align-items: flex-start; gap: 24px; min-height: 10rem; padding-block: 40px; }
+.ph-ftr .ph-note { color: #fff; }
+@media (max-width: 48rem) { .ph-bars { display: none; } }
+
+.logo { display: inline-flex; color: #000; text-decoration: none; flex: none; }
+.logo .logo-svg { width: 134px; height: 48px; }
+@media (max-width: 40rem) { .logo .logo-svg { width: 112px; height: 40px; } }
+
+
+
+.wf-hdr { margin: 10px; background: #EFF0F0; border-radius: 5px; }
+.wf-hdr__in { display: flex; align-items: center; gap: 24px; min-height: 74px; padding: 8px 24px; }
+.wf-hdr .logo { color: var(--uop-dark-grey); }
+.wf-note { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #000; margin-inline: auto; }
+.wf-note .ico { width: 20px; height: 20px; }
+.wf-bars { display: flex; align-items: center; gap: 16px; }
+.wf-bars span { width: 56px; height: 16px; border-radius: 8px; background: #D1D1D1; }
+.wf-bars span.w { width: 98px; height: 44px; border-radius: 22px; }
+.wf { background: #EDEDED; border-radius: 8px; }
+.wf-sec { padding-block: 40px; }
+.wf-hero { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; padding-block: 64px 48px; }
+.wf-hero__t { display: grid; gap: 14px; padding-top: 20px; }
+.wf-hero__img { aspect-ratio: 16 / 9.6; border-radius: 16px; }
+.wf-row3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.wf-row3 > div { display: grid; gap: 10px; }
+.wf-ico { display: flex; align-items: center; gap: 10px; }
+.wf-ico i { width: 32px; height: 32px; border-radius: 4px; background: #EDEDED; flex: none; }
+.wf-ico b { flex: 1; height: 3px; background: #EDEDED; }
+.wf-row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.wf-row2 .wf { height: 200px; border-radius: 12px; }
+.wf-ftr { background: #D1D1D1; margin-top: 40px; }
+.wf-ftr__in { display: flex; align-items: flex-start; gap: 24px; min-height: 220px; padding-block: 32px; }
+.wf-ftr .logo { color: var(--uop-dark-grey); }
+.wf-ftr .wf-note { margin-top: 6px; }
+.wf-ftr__bars { display: grid; gap: 10px; }
+.wf-ftr__bars span { width: 200px; height: 14px; border-radius: 7px; background: #EFEFEF; }
+@media (max-width: 760px) {
+  .wf-hdr { margin: 8px; }
+  .wf-hdr__in { padding: 8px 14px; gap: 12px; }
+  .wf-hdr .wf-note { display: none; }
+  .wf-bars span:not(.w) { display: none; }
+  .wf-bars span.w { width: 44px; height: 32px; }
+  .wf-hero { grid-template-columns: 1fr; gap: 24px; padding-block: 24px; }
+  .wf-hero__img { order: -1; }
+  .wf-row3, .wf-row2 { grid-template-columns: 1fr; }
+  .wf-row2 .wf { height: 140px; }
+  .wf-ftr__in { flex-direction: column; min-height: 0; }
+  .wf-ftr__bars span { width: 160px; }
+}
+
+body { background: #fff; }
+:root { --form-purple: #621360; --ev-grey: #DEE1E4; --rail-top: 23px; }
+
+/* ---------- Event-page header (Figma "Header" instance, e.g. 739:34661) ---------- */
+.evh { position: relative; z-index: 60; background: #fff; }
+.evh__in { max-width: 1440px; margin-inline: auto; }
+.evh__top { display: flex; justify-content: flex-end; }
+.evh__tab { display: flex; align-items: center; gap: 16px; background: var(--grey-ui); padding: 4px 16px; border-radius: 10px 10px 0 0; font-size: 13px; line-height: 13px; }
+.evh__tab a { color: #000; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; }
+.evh__tab .ico { width: 13px; height: 13px; }
+.evh__sep { width: 1px; height: 13px; background: #000; }
+.evh__bar { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 74px; padding: 8px 24px; }
+.evh__nav ul { display: flex; align-items: center; gap: 20px; }
+.evh__nav a { display: inline-flex; align-items: center; gap: 6px; color: #000; text-decoration: none; font-weight: 700; font-size: 13px; line-height: 13px; white-space: nowrap; padding-block: 8px; }
+.evh__nav a .ico { width: 12px; height: 12px; }
+.evh__nav a.pill { background: #D5D5D5; border-radius: 15px; padding: 8px 10px; }
+.evh .search { border: 0; background: rgba(0,0,0,.1); border-radius: 10px; height: 40px; color: #000; --hdr-fg: #000; }
+.evh__icon { display: none; place-items: center; width: 44px; height: 44px; color: #000; }
+.evh__right { display: flex; align-items: center; gap: 32px; }
+
+/* ---------- Hero (Figma "Hero" 739:33764) ---------- */
+.ev-hero { display: grid; grid-template-columns: minmax(0, 1fr) 50.6%; background: var(--uop-dark-grey); color: #fff; min-height: 560px; }
+.ev-hero__text { padding: 28px 40px 110px 67px; display: flex; flex-direction: column; gap: 48px; }
+.crumbs ol { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; list-style: none; padding: 0; margin: 0; font-size: 13px; font-weight: 700; }
+.crumbs a { color: #fff; text-decoration: none; display: inline-flex; }
+.crumbs li + li::before { content: "/"; margin-right: 6px; }
+.crumbs .ico { width: 16px; height: 16px; }
+.ev-hero__copy { display: grid; gap: 16px; max-width: 550px; }
+.ev-hero .eyebrow { color: #fff; opacity: 1; }
+.ev-hero h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(36px, 3.4vw + 8px, 64px); line-height: 1.05; text-transform: uppercase; }
+.ev-hero p.lead { font-size: 13px; line-height: 1.36; }
+.ev-hero__btns { display: flex; flex-wrap: wrap; gap: 16px; padding-top: 8px; }
+.ev-btn { display: inline-flex; align-items: center; justify-content: center; height: 40px; padding: 0 16px; border-radius: 20px; font-weight: 700; font-size: 13px; line-height: 13px; text-decoration: none; white-space: nowrap; border: 1px solid transparent; }
+.ev-btn--light { background: #fff; color: var(--uop-dark-grey); }
+.ev-btn--ghost { border-color: #fff; color: #fff; }
+.ev-btn--dark { background: var(--uop-dark-grey); color: #fff; }
+.ev-hero__img { position: relative; min-height: 100%; }
+.ev-hero__img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; }
+
+/* ---------- Key details (Figma 739:33783) ---------- */
+.kd { position: relative; z-index: 2; margin-top: -55px; padding: 0 var(--pad) 59px; }
+.kd__grid { display: grid; grid-template-columns: minmax(262px, auto) minmax(230px, auto) minmax(230px, auto); grid-template-rows: auto auto; gap: 4px; width: fit-content; max-width: 100%; margin-inline: auto; }
+.kd__big, .kd__mid { white-space: nowrap; }
+.kd__card { background: #fff; border-radius: 10px; padding: 16px; filter: drop-shadow(0 4px 5px rgba(0,0,0,.25)); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; color: #000; text-align: center; }
+.kd__big { font-family: var(--font-display); font-weight: 700; font-size: 24px; line-height: 32px; }
+.kd__mid { font-family: var(--font-display); font-weight: 700; font-size: 16px; line-height: 32px; }
+.kd__small { font-size: 13px; line-height: 1.36; }
+.kd__count { display: flex; gap: 10px; }
+.kd__count > div { width: 50px; display: grid; justify-items: center; }
+.kd__next { grid-column: 2; grid-row: 1; }
+.kd__next .row, .kd__loc .row, .kd__free { display: flex; align-items: center; gap: 10px; }
+.kd__next .ico { width: 48px; height: 48px; }
+.kd__loc { grid-column: 3; grid-row: 1 / 3; }
+.kd__loc .ico { width: 24px; height: 24px; color: #0078B4; }
+.kd__loc a { font-size: 13px; color: #000; }
+.kd__free { grid-column: 2; grid-row: 2; flex-direction: row; height: 62px; }
+.kd__free .ico { width: 20px; height: 20px; }
+.kd__booked { grid-column: 1; grid-row: 2; flex-direction: row; gap: 24px; }
+.kd__booked .txt { display: grid; justify-items: start; }
+.avatars { display: flex; }
+.avatars span { width: 32px; height: 32px; border-radius: 16px; background: #E4E4E4; box-shadow: 2px 0 5px rgba(0,0,0,.25); margin-left: -13px; display: grid; place-items: center; }
+.avatars span:first-child { margin-left: 0; }
+.avatars svg { width: 14px; height: 14px; color: #BDBDBD; }
+
+/* ---------- Content sections ---------- */
+.ev-flow { position: relative; }
+.ev-sec { padding: 50px 0 40px; }
+.ev-sec--grey { background: var(--ev-grey); }
+.ev-main { max-width: 1400px; margin-inline: auto; padding-left: var(--pad); padding-right: calc(var(--rail-w) + 24px + 40px); }
+.ev-col { max-width: 950px; display: grid; gap: 24px; }
+.ev-head { display: grid; gap: 8px; }
+.ev-sec .display { font-size: clamp(26px, 2.2vw + 12px, 34px); text-transform: uppercase; }
+.ev-sec p.body { font-size: 13px; line-height: 1.36; color: #222; }
+.why { display: grid; gap: 12px; padding: 8px 0 8px 20px; max-width: 640px; }
+.why li { display: flex; align-items: center; gap: 12px; background: #fff; border-radius: 6px; padding: 9px 14px; font-size: 13px; color: #222; }
+.why .ico { width: 20px; height: 20px; color: #222; }
+.video { display: grid; border: 1px solid #E5E5E5; max-width: 951px; background: #fff; }
+.video__play { display: block; padding: 0; position: relative; }
+.video__play img { width: 100%; height: auto; display: block; }
+.video__cap { background: #FAFAFA; padding: 14px 16px; font-size: 13px; color: #444; border-top: 1px solid #EEE; }
+.video__tx { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; color: #0078B4; font-weight: 700; font-size: 13px; border-top: 1px solid #EEE; text-decoration: none; }
+.video__tx .ico { width: 18px; height: 18px; }
+
+/* ---------- A: Book now card (Figma "D / Book now" 739:32906) ---------- */
+.book { background: #fff; border-radius: 24px; padding: 32px 48px; max-width: 950px; overflow: hidden; }
+.book .eyebrow { color: #000; opacity: 1; }
+.book .display { color: #000; }
+.book__intro { display: grid; gap: 24px; }
+.book__open { overflow: hidden; }
+.book__open[hidden] { display: block !important; height: 0; visibility: hidden; }
+@media (prefers-reduced-motion: no-preference) { .book__open { transition: height var(--expand, .3s) ease-out; } }
+
+/* ---------- Forms ---------- */
+.f { font-family: var(--font-card-body); color: #222; }
+.f fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.f h3 { font-family: var(--font-card-head); font-weight: 400; font-size: 18px; color: var(--form-purple); margin: 0 0 20px; }
+.f .lbl, .f legend { display: block; font-family: var(--font-card-head); font-weight: 500; font-size: 13px; color: var(--form-purple); margin-bottom: 12px; padding: 0; }
+.f .hint { font-size: 15px; color: var(--uop-dark-grey); margin: -4px 0 10px; }
+.f .field { margin-bottom: 18px; }
+.f input[type=text], .f input[type=email], .f input[type=tel], .f select { width: 100%; height: 48px; border: 1px solid #000; border-radius: 0; padding: 0 15px; font: 15px var(--font-card-body); color: #222; background: #fff; appearance: none; }
+.f input::placeholder { color: #757575; }
+.f select { background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6z'/%3E%3C/svg%3E") no-repeat right 14px center / 22px; padding-right: 44px; color: #757575; }
+.f select.has-value { color: #222; }
+.f .tel { display: flex; align-items: center; border: 1px solid #000; height: 48px; background: #fff; }
+.f .tel__cc { display: flex; align-items: center; gap: 6px; padding: 0 12px 0 18px; height: 100%; }
+.f .tel__cc svg.flag { width: 48px; height: 24px; }
+.f .tel__cc .ico { width: 22px; height: 22px; color: #555; }
+.f .tel input { border: 0 !important; height: 100%; }
+.f .two { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.f .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px 32px; align-items: start; }
+.f .chk, .f .rad { display: flex; align-items: center; gap: 10px; font-size: 15px; color: #505457; margin-bottom: 12px; cursor: pointer; }
+.f .chk input, .f .rad input { appearance: none; margin: 0; width: 20px; height: 20px; border: 1px solid #222; background: #fff; flex: none; display: grid; place-items: center; cursor: pointer; }
+.f .rad input { border-radius: 50%; }
+.f .chk input:checked { background: var(--form-purple); border-color: var(--form-purple); }
+.f .chk input:checked::after { content: ""; width: 10px; height: 6px; border: 2px solid #fff; border-top: 0; border-right: 0; transform: translate(0, -1px) rotate(-45deg); }
+.f .rad input:checked::after { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--form-purple); }
+.f hr { border: 0; border-top: 1px solid #BDBDBD; margin: 28px 24px 32px; }
+.f .other-txt { height: 48px; border: 1px solid #000; }
+.f .submit { display: flex; justify-content: flex-end; margin-top: 16px; }
+.f .note { font-size: 15px; color: #505457; margin-bottom: 18px; line-height: 1.36; }
+
+/* ---------- Right rail ---------- */
+:root { --rail-w: 300px; }
+body[data-v="b"] { --rail-w: 330px; }
+.rail-track { position: absolute; top: var(--rail-top); bottom: 40px; right: max(24px, calc((100% - 1400px) / 2 + 24px)); width: var(--rail-w); pointer-events: none; z-index: 5; }
+.rail { position: sticky; top: 24px; display: grid; gap: 24px; pointer-events: auto; }
+.rcard { background: #fff; border-radius: 10px; filter: drop-shadow(0 4px 5px rgba(0,0,0,.25)); padding: 16px; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.rcard__h { font-family: var(--font-display); font-weight: 700; font-size: 24px; line-height: 32px; color: #000; }
+.rcard p:not(.rcard__h) { font-size: 13px; color: #000; }
+.rcard .ev-btn { width: 100%; }
+.share { display: flex; align-items: center; gap: 18px; color: var(--uop-dark-grey); font-weight: 700; font-size: 13px; }
+.share a { color: #222; display: inline-flex; }
+.share .ico { width: 18px; height: 18px; }
+
+/* In-page navigation (Figma "D / In-page navigtaion" — click the heading to collapse, Smart animate 300ms) */
+.ipn { background: #fff; border-radius: 10px; filter: drop-shadow(0 4px 5px rgba(0,0,0,.25)); padding: 16px; width: 300px; }
+.ipn__btn { display: flex; align-items: center; justify-content: space-between; width: 100%; font-family: var(--font-display); font-weight: 700; font-size: 20px; line-height: 32px; color: #000; text-align: left; }
+.ipn__btn .ico { width: 18px; height: 18px; }
+@media (prefers-reduced-motion: no-preference) { .ipn__btn .ico { transition: transform .3s ease-out; } .ipn__list { transition: height .3s ease-out, margin .3s ease-out; } }
+.ipn__btn[aria-expanded="true"] .ico { transform: rotate(180deg); }
+.ipn__list { overflow: hidden; margin-top: 16px; }
+.ipn__btn[aria-expanded="false"] + .ipn__list { margin-top: 0; }
+.ipn__list a { display: flex; align-items: center; height: 45px; padding: 0 8px; color: #444; font-weight: 700; font-size: 13px; text-decoration: none; width: fit-content; box-shadow: inset 1px 0 0 transparent; }
+.ipn__list a[aria-current="true"] { background: var(--uop-lighter-grey); box-shadow: inset 1px 0 0 #000; padding-left: 11px; }
+.ipn__list a:hover { text-decoration: underline; }
+
+/* B: booking form in the rail (Figma 739:30540 — max-height 560, scrolls, pinned footer) */
+.bcard { background: #fff; border-radius: 10px; filter: drop-shadow(0 4px 5px rgba(0,0,0,.25)); }
+.bcard__scroll { max-height: calc(100dvh - 48px - 76px); overflow-y: auto; overscroll-behavior: contain; border-radius: 10px; }
+.bcard__body { padding: 24px 24px 8px; }
+.bcard h2 { font-family: var(--font-ui); font-weight: 700; font-size: 24px; color: #000; margin-bottom: 6px; }
+.bcard__intro { font-size: 13px; color: #000; margin-bottom: 16px; }
+.bcard .f .lbl { margin-bottom: 8px; }
+.bcard .f .field { margin-bottom: 14px; }
+.bcard .f .two { gap: 12px; }
+.bcard .f .chk { font-size: 13px; align-items: flex-start; line-height: 1.4; }
+.bcard .f .chk input { border-color: var(--form-purple); margin-top: 1px; }
+.bcard .f .chk a { color: var(--form-purple); }
+.bcard__foot { position: sticky; bottom: 0; background: #fff; border-top: 1px solid #D9D9D9; padding: 16px 24px 14px; display: grid; gap: 10px; text-align: center; font-size: 13px; color: #333; border-radius: 0 0 10px 10px; }
+.bcard__foot .ev-btn { width: 100%; height: 40px; border-radius: 20px; }
+.bcard__foot a { color: #333; }
+
+/* Open Days Assistant (Figma 739:34662) */
+.assist { position: fixed; right: 10px; bottom: 14px; z-index: 50; width: 75px; height: 75px; border-radius: 50%; background: #EBEBEB; display: grid; place-items: center; color: #222; box-shadow: 0 2px 8px rgba(0,0,0,.15); }
+.assist .ico { width: 32px; height: 32px; }
+
+/* Mobile in-page navigation (Figma A_mobile 739:33749) */
+.mnav { display: none; background: #EBEBEB; padding: 27px 16px 16px; }
+.mnav label { display: block; font-family: var(--font-display); font-weight: 700; font-size: 20px; color: #000; margin-bottom: 8px; }
+.mnav select { width: 100%; height: 43px; border: 0; border-radius: 8px; padding: 0 40px 0 12px; font: 500 13px var(--font-ui); appearance: none; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6z'/%3E%3C/svg%3E") no-repeat right 10px center / 22px; }
+.inline-form-slot { display: none; }
+
+/* ---------- Responsive: below 1100px the page follows Figma's mobile frames ---------- */
+@media (max-width: 1240px) { .evh__nav { display: none; } .evh__icon.menu { display: inline-grid; } }
+@media (max-width: 1100px) {
+  .rail-track { display: none; }
+  .ev-main { padding-right: var(--pad); }
+  .mnav { display: block; }
+  .inline-form-slot { display: block; padding: 24px 16px; }
+  .inline-form-slot .bcard__scroll { max-height: none; overflow: visible; }
+  .inline-form-slot .bcard__foot { position: static; border-top: 0; }
+}
+@media (max-width: 760px) {
+  .evh__top { display: none; }
+  .evh__bar { min-height: 64px; padding: 8px 12px 8px 16px; }
+  .evh .search { display: none; }
+  .evh__icon { display: inline-grid; }
+  .evh__right { gap: 0; }
+  .ev-hero { grid-template-columns: 1fr; min-height: 0; }
+  .ev-hero__text { padding: 16px 16px 24px; gap: 16px; }
+  .ev-hero h1 { font-size: 26px; }
+  .ev-hero .eyebrow { font-size: 14px; }
+  .ev-hero__img { aspect-ratio: 320 / 299; min-height: 0; }
+  .kd { margin-top: -24px; padding: 0 26px 24px; }
+  .kd__grid { grid-template-columns: 1fr; width: 100%; gap: 7px; }
+  .kd__big, .kd__mid { white-space: normal; }
+  .kd__grid > * { grid-column: 1 !important; grid-row: auto !important; }
+  .kd__next { order: 1; } .kd__countc { order: 2; } .kd__loc { order: 3; } .kd__free { order: 4; } .kd__booked { order: 5; }
+  .kd__next .row .kd__big { font-size: 24px; }
+  .ev-sec { padding: 36px 0 28px; }
+  .ev-sec .display { font-size: 24px; }
+  .why { padding-left: 0; }
+  .book { padding: 16px; border-radius: 16px; --expand: .5s; }
+  .book .display { font-size: 24px; color: var(--uop-dark-grey); }
+  .book .eyebrow { font-size: 16px; color: var(--uop-dark-grey); }
+  .f .two, .f .three { grid-template-columns: 1fr; gap: 0 12px; }
+  .bcard .f .two { grid-template-columns: 1fr 1fr; }
+  .f hr { margin-inline: 0; }
+  .assist { width: 56px; height: 56px; right: 11px; }
+  .assist .ico { width: 24px; height: 24px; }
+}
+
+/* ---------- 4 Dec update: wireframe page (Figma Frame 17488) ---------- */
+body { background: #fff; }
+.ev-flow { position: relative; }
+.ev-main { padding-right: calc(var(--rail-w) + 24px + 40px); }
+.ev-flow .wf-sec .wrap, .ev-flow > section.wrap { max-width: 1400px; }
+.ev-flow > .wf-sec { padding-right: calc(var(--rail-w) + 24px + 40px + var(--pad)); }
+.ev-flow { --rail-top: 0px; }
+.book-sec { padding: 24px 0 40px; }
+.book-open { max-width: 950px; padding: 0 0 0 48px; }
+.book-open .eyebrow { color: #000; opacity: 1; }
+.book-open .display { color: #000; text-transform: uppercase; }
+.book-open p.body { font-size: 13px; line-height: 1.36; color: #222; margin: 24px 0 8px; }
+/* Greyed gallery placeholder (Figma shows it faded: not part of this test) */
+.gph { padding-block: 40px; opacity: .45; pointer-events: none; }
+.gph .ev-col, .gph .ev-col > * { min-width: 0; }
+.gph__row { display: flex; gap: 8px; overflow: hidden; }
+.gph__row .ph-img { flex: 0 0 345px; height: 217px; background: #EDEDED; --ico-detail: #EDEDED; }
+.gph__ctrl { display: flex; justify-content: space-between; align-items: center; margin-top: 24px; }
+.gph__ctrl span { display: inline-block; }
+/* Mobile sticky CTA (Figma 739:33346) */
+.mcta { display: none; }
+.hero-anchor { display: none; }
+@media (max-width: 1100px) {
+  .ev-main, .ev-flow > .wf-sec { padding-right: var(--pad); }
+  .book-open { padding-left: 0; }
+}
+@media (max-width: 760px) {
+  body[data-v="a"] { padding-bottom: 76px; }
+  .mcta { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 70; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 16px calc(8px + env(safe-area-inset-bottom)); background: var(--uop-dark-grey); color: #fff; transform: translateY(110%); visibility: hidden; }
+  .mcta.is-shown { transform: none; visibility: visible; }
+  .mcta b { display: block; font-family: var(--font-display); font-weight: 700; font-size: 14px; }
+  .mcta span { font-size: 13px; }
+  .mcta .ev-btn { flex: none; }
+  .hero-anchor { display: inline-flex; margin-top: 12px; width: 100%; height: 44px; border-radius: 22px; }
+  .gph__row .ph-img { flex-basis: 100%; height: auto; aspect-ratio: 345 / 217; }
+  .gph__row .ph-img + .ph-img { display: none; }
+}
+@media (prefers-reduced-motion: no-preference) { .mcta { transition: transform .25s ease-out, visibility .25s; } }
+
+</style>
+<!-- Microsoft Clarity -->
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zcjijuxicg");
+</script>
+</head>
+<body data-v="a">
+<a class="skip-link" href="#main">Skip to main content</a>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14"/></symbol>
+<symbol id="i-person" viewBox="0 0 24 24"><path d="M12 6a2 2 0 1 1 0 4 2 2 0 0 1 0-4m0 10c2.7 0 5.8 1.29 6 2H6c.23-.72 3.31-2 6-2m0-12a4 4 0 1 0 0 8 4 4 0 0 0 0-8m0 10c-2.67 0-8 1.34-8 4v3h16v-3c0-2.66-5.33-4-8-4"/></symbol>
+<symbol id="i-ext" viewBox="0 0 24 24"><path d="M19 19H5V5h7V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2v-7h-2zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3z"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20z"/></symbol>
+<symbol id="i-fwd" viewBox="0 0 24 24"><path d="m12 4-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 18h18v-2H3zm0-5h18v-2H3zm0-7v2h18V6z"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><path d="M11 7h2v2h-2zm0 4h2v6h-2zm1-9C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2m0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8"/></symbol>
+<symbol id="i-gallery" viewBox="0 0 24 24"><path fill="currentColor" d="M9 22h6c5 0 7-2 7-7V9c0-5-2-7-7-7H9C4 2 2 4 2 9v6c0 5 2 7 7 7"/><circle cx="9" cy="8.6" r="1.9" fill="var(--ico-detail,#d1d1d1)"/><path d="m2.7 18.9 4.9-3.3c.8-.5 1.9-.5 2.6.2l.3.3c.8.7 2 .7 2.8 0l4.1-3.6c.8-.7 2-.7 2.8 0l1.6 1.4" fill="none" stroke="var(--ico-detail,#d1d1d1)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><path d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2m0 16H5V10h14zM5 8V6h14v2zm2 4h2v2H7zm4 0h2v2h-2zm4 0h2v2h-2zm-8 4h2v2H7zm4 0h2v2h-2zm4 0h2v2h-2z"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7m0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5"/></symbol>
+<symbol id="i-pound" viewBox="0 0 24 24"><path d="M14 21q-.8 0-1.6-.25T11 20.3q-.4-.25-.9-.37T9 19.8q-.7 0-1.5.25T6 20.8l-1-1.9q.9-.55 1.5-1.2T7.3 16H5v-2h2.75q-.25-.65-.5-1.35T7 11q0-2.1 1.45-3.55T12 6q1.4 0 2.6.75T16.4 8.7l-1.8.9q-.4-.75-1.08-1.18T12 8q-1.25 0-2.12.88T9 11q0 .9.3 1.58T9.9 14H13v2H9.65q-.2.65-.55 1.23T8.3 18.3q.3-.05.6-.08T9.5 18.2q.6 0 1.18.15t1.07.38q.6.3 1.13.43T14 19.3q.5 0 1.1-.18t1.3-.57l1.1 1.75q-1 .45-1.87.68T14 21"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></symbol>
+<symbol id="i-comment" viewBox="0 0 24 24"><path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2m-2 12H6v-2h12zm0-3H6V9h12zm0-3H6V6h12z"/></symbol>
+<symbol id="i-plus-circle" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20m5 11h-4v4h-2v-4H7v-2h4V7h2v4h4z"/></symbol>
+<symbol id="i-fb" viewBox="0 0 24 24"><path d="M14 8V6.5c0-.7.3-1 1-1h2V2h-3c-3 0-4 1.8-4 4.4V8H8v3.5h2V22h4V11.5h2.7L17 8z"/></symbol>
+<symbol id="i-wa" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M4 20l1.2-3.8A8.5 8.5 0 1 1 8 19z"/><path d="M9 8.5c.3-.6.7-.6 1-.5l.7 1.6c.1.3-.4.8-.5 1 .5 1 1.3 1.8 2.3 2.3.2-.2.7-.7 1-.6l1.6.7c.1.3.1.8-.5 1.1-1.3.7-5.8-1.8-5.6-5.6"/></symbol>
+<symbol id="i-ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.3" cy="6.7" r="1.1"/></symbol>
+<symbol id="i-li" viewBox="0 0 24 24"><path d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2M8.3 18H5.7V9.8h2.6zM7 8.7a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3M18.3 18h-2.6v-4c0-1-.1-2.2-1.4-2.2s-1.6 1-1.6 2.1V18h-2.6V9.8h2.5v1.1c.4-.7 1.2-1.3 2.4-1.3 2.6 0 3.1 1.7 3.1 3.9z"/></symbol>
+<symbol id="i-uk" viewBox="0 0 60 30"><clipPath id="uk-t"><path d="M30 15h30v15zv15H0zH0V0zV0h30z"/></clipPath><path d="M0 0v30h60V0z" fill="#012169"/><path d="m0 0 60 30m0-30L0 30" stroke="#fff" stroke-width="6"/><path d="m0 0 60 30m0-30L0 30" clip-path="url(#uk-t)" stroke="#C8102E" stroke-width="4"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"/></symbol>
+<symbol id="i-caret" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5z"/></symbol>
+</svg>
+<header class="wf-hdr"><div class="wf-hdr__in"><a class="logo" href="#" data-proto="University of Portsmouth home" aria-label="University of Portsmouth home"><svg class="logo-svg" viewBox="0 0 134 48" fill="currentColor" aria-hidden="true" focusable="false"><path transform="translate(0 0)" d="M24.7211 0 L0 0 L0 24.8238 C0 31.6823 5.53391 37.2369 12.3594 37.2369 L12.3594 12.4108 L24.7211 0 Z"/><path transform="translate(14.048 12.411)" d="M0 35.5431 L0 0 L10.6702 0 C17.498 0 23.0319 5.55923 23.0319 12.4131 C23.0319 19.2669 17.498 24.8262 10.6702 24.8262 L0 35.5408 L0 35.5431 Z"/><path transform="translate(16.438 2.405)" d="M8.27789 0 L0 8.31231 L8.27789 8.31 L8.27789 0 Z"/><path transform="translate(43.472 12.035)" d="M3.94184 9.73933 C1.3467 9.73933 0 8.1736 0 5.89556 L0 0 L1.8291 0 L1.8291 5.86868 C1.8291 7.23282 2.48347 8.1624 3.94407 8.1624 C5.40467 8.1624 6.0568 7.23058 6.0568 5.86868 L6.0568 0 L7.8859 0 L7.8859 5.89556 C7.8859 8.17584 6.5392 9.73933 3.94184 9.73933 Z"/><path transform="translate(52.86 12.033)" d="M6.15507 9.56461 L1.80007 2.99482 L1.80007 9.56461 L0 9.56461 L0 0 L1.943 0 L6.23993 6.47571 L6.23993 0 L8.04224 0 L8.04224 9.56461 L6.15507 9.56461 Z"/><path transform="translate(62.549 12.033)" d="M1.85813 0 L0 0 L0 9.56461 L1.85813 9.56461 L1.85813 0 Z"/><path transform="translate(65.441 12.033)" d="M5.34884 9.56461 L3.33437 9.56461 L0 0 L1.943 0 L4.38181 7.29777 L6.80944 0 L8.65194 0 L5.34884 9.56461 Z"/><path transform="translate(75.129 12.033)" d="M0 9.56461 L0 0 L7.1623 0 L7.1623 1.57917 L1.8291 1.57917 L1.8291 3.80568 L6.5258 3.80568 L6.5258 5.36917 L1.8291 5.36917 L1.8291 7.98768 L7.1623 7.98768 L7.1623 9.56461 L0 9.56461 Z"/><path transform="translate(83.683 12.033)" d="M4.2411 1.52541 L1.83133 1.52541 L1.83133 4.38583 L4.27013 4.38583 C5.3064 4.38583 5.9027 3.87288 5.9027 2.97018 C5.9027 2.19964 5.27736 1.52541 4.2411 1.52541 Z M5.74413 9.56461 L4.07136 5.94932 L1.84473 5.94932 L1.84473 9.56461 L0 9.56461 L0 0 L4.2411 0 C6.63746 0 7.72956 1.42909 7.72956 2.96794 C7.72956 4.2492 6.99256 5.25941 5.88706 5.65141 L7.72956 9.56237 L5.74413 9.56237 L5.74413 9.56461 Z"/><path transform="translate(91.998 11.857)" d="M7.23153 8.89038 C6.4655 9.61837 5.28853 9.91628 4.05573 9.91628 C2.99043 9.91628 1.87154 9.64525 1.04967 8.9307 C0.453369 8.41775 0 7.60913 0 6.70419 L1.87153 6.70419 C1.87153 7.17682 2.0971 7.59345 2.39637 7.87792 C2.82294 8.28335 3.50187 8.39087 4.08477 8.39087 C4.77934 8.39087 5.4471 8.25648 5.829 7.87792 C6.0568 7.64945 6.22653 7.41873 6.22653 6.96178 C6.22653 6.26067 5.65927 5.93588 5.03394 5.82836 C4.35277 5.70741 3.47507 5.68053 2.8073 5.57077 C1.41817 5.35573 0.254603 4.49111 0.254603 2.90074 C0.254603 2.14588 0.609704 1.51197 1.13454 1.01246 C1.80007 0.391992 2.9078 0 4.08477 0 C5.16347 0 6.21313 0.324794 6.8943 0.929582 C7.4906 1.46941 7.90153 2.17052 7.91493 2.9657 L6.0434 2.9657 C6.03 2.62747 5.84463 2.2646 5.60343 2.02268 C5.27737 1.69789 4.6096 1.50973 4.07137 1.50973 C3.5041 1.50973 2.85196 1.63069 2.44103 2.03612 C2.22663 2.25116 2.09933 2.49531 2.09933 2.84474 C2.09933 3.46521 2.5259 3.78776 3.11997 3.88408 C3.7587 3.97816 4.65203 4.04536 5.30417 4.126 C6.8072 4.32983 8.07127 5.25942 8.07127 6.89234 C8.07127 7.78384 7.72957 8.41775 7.23377 8.88814"/><path transform="translate(101.355 12.033)" d="M1.85813 0 L0 0 L0 9.56461 L1.85813 9.56461 L1.85813 0 Z"/><path transform="translate(104.478 12.033)" d="M4.80837 1.61949 L4.80837 9.56461 L2.97704 9.56461 L2.97704 1.61949 L0 1.61949 L0 0 L7.78763 0 L7.78763 1.61949 L4.80837 1.61949 Z"/><path transform="translate(113.058 12.033)" d="M5.33319 5.89556 L5.33319 9.56461 L3.49069 9.56461 L3.49069 5.89556 L0 0 L1.98543 0 L4.4689 4.12824 L6.95013 0 L8.85069 0 L5.33319 5.89556 Z"/><path transform="translate(43.758 24.371)" d="M3.88377 1.52541 L1.82017 1.52541 L1.82017 4.62551 L3.88377 4.62551 C5.10764 4.62551 5.6615 4.0028 5.6615 3.08218 C5.6615 2.16156 5.1054 1.52541 3.88377 1.52541 Z M3.95523 6.1554 L1.82017 6.1554 L1.82017 9.59373 L0 9.59373 L0 0 L3.95523 0 C6.27343 0 7.5107 1.23197 7.5107 3.07322 C7.5107 4.91446 6.27343 6.15764 3.95523 6.15764"/><path transform="translate(51.695 24.191)" d="M5.7754 2.2198 C5.37786 1.81436 4.76593 1.58365 4.18303 1.58365 C3.60013 1.58365 2.9882 1.81436 2.58843 2.2198 C1.89163 2.9097 1.8626 4.10136 1.8626 4.98166 C1.8626 5.86196 1.89163 7.03794 2.58843 7.72785 C2.98597 8.13328 3.5979 8.36399 4.18303 8.36399 C4.76817 8.36399 5.37786 8.13552 5.7754 7.72785 C6.4722 7.03794 6.50123 5.86196 6.50123 4.98166 C6.50123 4.10136 6.47443 2.9097 5.7754 2.2198 Z M7.08413 8.86351 C6.31587 9.59373 5.26397 9.9454 4.18303 9.9454 C3.1021 9.9454 2.04797 9.59373 1.2797 8.86351 C0.183132 7.82193 0 6.54963 0 4.97942 C0 3.40921 0.183132 2.12348 1.2797 1.0819 C2.04797 0.351673 3.09987 0 4.18303 0 C5.2662 0 6.31587 0.351673 7.08413 1.0819 C8.1807 2.12348 8.36384 3.40921 8.36384 4.97942 C8.36384 6.54963 8.17847 7.82193 7.08413 8.86351 Z"/><path transform="translate(61.124 24.369)" d="M4.2545 1.52765 L1.8358 1.52765 L1.8358 4.39703 L4.28353 4.39703 C5.32203 4.39703 5.92057 3.88408 5.92057 2.9769 C5.92057 2.20412 5.29523 1.52765 4.25673 1.52765 M5.762 9.59373 L4.08253 5.96724 L1.8492 5.96724 L1.8492 9.59373 L0 9.59373 L0 0 L4.25227 0 C6.65757 0 7.7519 1.43357 7.7519 2.9769 C7.7519 4.2604 7.01267 5.27734 5.9027 5.66933 L7.7519 9.59373 L5.75977 9.59373 L5.762 9.59373 Z"/><path transform="translate(69.403 24.369)" d="M4.82399 1.62397 L4.82399 9.59373 L2.9882 9.59373 L2.9882 1.62397 L0 1.62397 L0 0 L7.80997 0 L7.80997 1.62397 L4.82399 1.62397 Z"/><path transform="translate(77.483 24.189)" d="M7.25387 8.92174 C6.4856 9.65197 5.30416 9.94988 4.0669 9.94988 C2.99936 9.94988 1.876 9.67885 1.0519 8.95982 C0.453365 8.44687 0 7.63377 0 6.72659 L1.87823 6.72659 C1.87823 7.20146 2.10604 7.61809 2.40307 7.9048 C2.82964 8.31023 3.51303 8.41775 4.09593 8.41775 C4.79273 8.41775 5.46273 8.28335 5.84686 7.9048 C6.07467 7.67633 6.2444 7.44337 6.2444 6.98418 C6.2444 6.28083 5.67713 5.95604 5.04956 5.84628 C4.36616 5.72533 3.48623 5.69621 2.81623 5.58869 C1.42263 5.37365 0.254596 4.50679 0.254596 2.90746 C0.254596 2.15036 0.611933 1.51421 1.13677 1.0147 C1.80453 0.391992 2.9145 0 4.09593 0 C5.17687 0 6.22877 0.324794 6.91217 0.931822 C7.50847 1.47389 7.92164 2.17724 7.93727 2.9769 L6.05903 2.9769 C6.04563 2.63867 5.86027 2.27356 5.61907 2.0294 C5.29077 1.70461 4.623 1.51421 4.08253 1.51421 C3.51303 1.51421 2.85867 1.63741 2.4455 2.04284 C2.2311 2.26012 2.1038 2.50203 2.1038 2.8537 C2.1038 3.47641 2.53037 3.8012 3.1289 3.89528 C3.76764 3.98936 4.66543 4.0588 5.3198 4.13944 C6.8273 4.34327 8.0936 5.27734 8.0936 6.91474 C8.0936 7.80848 7.7519 8.44463 7.25387 8.91726"/><path transform="translate(86.87 24.369)" d="M8.35043 9.59373 L8.35043 2.74619 L5.73297 9.45933 L4.3818 9.45933 L1.77773 2.66555 L1.77773 9.59373 L0 9.59373 L0 0 L2.47453 0 L5.12103 6.8341 L7.78317 0 L10.1282 0 L10.1282 9.59373 L8.35043 9.59373 Z"/><path transform="translate(98.065 24.192)" d="M5.7754 2.2198 C5.37786 1.81436 4.76593 1.58365 4.18303 1.58365 C3.60013 1.58365 2.9882 1.81436 2.59067 2.2198 C1.89387 2.9097 1.86483 4.10136 1.86483 4.98166 C1.86483 5.86196 1.89387 7.03794 2.59067 7.72785 C2.9882 8.13328 3.60013 8.36399 4.18303 8.36399 C4.76593 8.36399 5.37786 8.13552 5.7754 7.72785 C6.4722 7.03794 6.50123 5.86196 6.50123 4.98166 C6.50123 4.10136 6.4722 2.9097 5.7754 2.2198 Z M7.08413 8.86351 C6.31587 9.59373 5.26173 9.9454 4.1808 9.9454 C3.09987 9.9454 2.04573 9.59373 1.2797 8.86351 C0.183129 7.82193 0 6.54963 0 4.97942 C0 3.40921 0.183129 2.12348 1.2797 1.0819 C2.04796 0.351673 3.09987 0 4.1808 0 C5.26173 0 6.31363 0.351673 7.08413 1.0819 C8.17847 2.12348 8.36383 3.40921 8.36383 4.97942 C8.36383 6.54963 8.17847 7.82193 7.08413 8.86351 Z"/><path transform="translate(107.566 24.369)" d="M3.95523 9.77069 C1.3534 9.77069 0 8.20048 0 5.91348 L0 0 L1.83579 0 L1.83579 5.8866 C1.83579 7.25298 2.49016 8.18704 3.95523 8.18704 C5.4203 8.18704 6.07466 7.25298 6.07466 5.8866 L6.07466 0 L7.91046 0 L7.91046 5.91348 C7.91046 8.20048 6.5593 9.77069 3.95523 9.77069 Z"/><path transform="translate(116.457 24.369)" d="M4.82176 1.62397 L4.82176 9.59373 L2.98597 9.59373 L2.98597 1.62397 L0 1.62397 L0 0 L7.80996 0 L7.80996 1.62397 L4.82176 1.62397 Z"/><path transform="translate(125.176 24.369)" d="M5.97417 9.59373 L5.97417 5.41173 L1.83581 5.41173 L1.83581 9.59373 L0 9.59373 L0 0 L1.83581 0 L1.83581 3.74744 L5.97417 3.74744 L5.97417 0 L7.80997 0 L7.80997 9.59373 L5.97417 9.59373 Z"/><path transform="translate(122.144 14.539)" d="M4.17634 1.60157 C3.88824 1.30813 3.44604 1.14238 3.02394 1.14238 C2.60184 1.14238 2.15963 1.30813 1.87153 1.60157 C1.3668 2.10108 1.34671 2.96122 1.34671 3.59737 C1.34671 4.23352 1.3668 5.0847 1.87153 5.58197 C2.15963 5.8754 2.60184 6.04116 3.02394 6.04116 C3.44604 6.04116 3.88824 5.8754 4.17634 5.58197 C4.68107 5.08246 4.70118 4.23352 4.70118 3.59737 C4.70118 2.96122 4.68107 2.10108 4.17634 1.60157 Z M5.12327 6.40403 C4.56717 6.93266 3.80561 7.18578 3.02394 7.18578 C2.24228 7.18578 1.4807 6.93042 0.924603 6.40403 C0.13177 5.65141 0 4.73079 0 3.59737 C0 2.46395 0.134003 1.53437 0.924603 0.781744 C1.4807 0.255354 2.24228 0 3.02394 0 C3.80561 0 4.56717 0.255354 5.12327 0.781744 C5.9161 1.53437 6.04787 2.46395 6.04787 3.59737 C6.04787 4.73079 5.91387 5.65141 5.12327 6.40403 Z"/><path transform="translate(128.959 14.664)" d="M1.3266 1.14238 L1.3266 3.00154 L4.64087 3.00154 L4.64087 4.14616 L1.3266 4.14616 L1.3266 6.93266 L0 6.93266 L0 0 L5.04064 0 L5.04064 1.14238 L1.3266 1.14238 Z"/></svg></a><p class="wf-note"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-info"/></svg><span>Header placeholder - not part of this test</span></p><div class="wf-bars" aria-hidden="true"><span></span><span></span><span></span><span></span><span class="w"></span></div></div></header>
+<main id="main" tabindex="-1">
+  <section class="wrap wf-hero" aria-label="Page introduction placeholder">
+  <div class="wf-hero__t" aria-hidden="true">
+    <div class="wf" style="width:20%;height:12px;"></div><div class="wf" style="width:75%;height:44px;"></div><div class="wf" style="width:68%;height:44px;"></div><div class="wf" style="width:52%;height:44px;"></div>
+    <div style="height:8px"></div><div class="wf" style="width:62%;height:10px;"></div><div class="wf" style="width:55%;height:10px;"></div>
+    <div style="display:flex;gap:16px;margin-top:10px"><div class="wf" style="width:140px;height:48px;border-radius:8px"></div><div class="wf" style="width:120px;height:48px;border-radius:8px"></div></div>
+    
+  </div>
+  <div class="wf wf-hero__img" aria-hidden="true"></div>
+</section>
+  <div class="ev-flow">
+  <section class="wrap wf-sec" id="key-details" tabindex="-1" aria-hidden="true"><div style="display:grid;gap:18px"><div class="wf" style="width:36%;height:22px;"></div><div class="wf-row3"><div><div class="wf-ico"><i></i><b></b></div><div class="wf" style="width:55%;height:12px;"></div><div class="wf" style="width:95%;height:8px;"></div><div class="wf" style="width:60%;height:8px;"></div></div><div><div class="wf-ico"><i></i><b></b></div><div class="wf" style="width:55%;height:12px;"></div><div class="wf" style="width:95%;height:8px;"></div><div class="wf" style="width:60%;height:8px;"></div></div><div><div class="wf-ico"><i></i><b></b></div><div class="wf" style="width:55%;height:12px;"></div><div class="wf" style="width:95%;height:8px;"></div><div class="wf" style="width:60%;height:8px;"></div></div></div></div></section>
+  <div class="mnav"><label for="mnav-s">On this page</label><select id="mnav-s" data-mnav><option value="">Select a section of the page</option><option value="key-details">Key details</option><option value="why">Why attend our Open Days?</option><option value="expect">What to expect on the day</option><option value="!Plan your schedule">Plan your schedule</option><option value="!Previous open days gallery">Previous open days gallery</option><option value="!What previous attendees said">What previous attendees said</option><option value="!FAQs">FAQs</option><option value="!Contact">Contact</option></select></div>
+  <section class="book-sec" id="book" tabindex="-1" aria-labelledby="book-h"><div class="ev-main"><div class="book-open">
+    <div class="ev-head"><p class="eyebrow">Book now</p><h2 class="display" id="book-h">Book your place!</h2></div>
+    <p class="body">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+    <form class="f" novalidate>
+  <fieldset><h3>Your Open Day</h3>
+    <div class="field"><label class="lbl" for="af-day">Which Open Day are you attending?</label><select id="af-day"><option value="">Select the Open Day you’re attending</option><option>Sunday 11 October 2026</option><option>Saturday 24 October 2026</option><option>Saturday 5 December 2026</option></select></div>
+  </fieldset>
+  <hr>
+  <fieldset><h3>Your Details</h3>
+    <fieldset class="field"><legend>I’m a…</legend><p class="hint">Select all that apply.</p>
+      <div class="three">
+        <div><label class="chk"><input type="checkbox" name="who"> Student</label><label class="chk"><input type="checkbox" name="who"> Mature student</label><label class="chk"><input type="checkbox" name="who"> Parent / Guardian of a student</label></div>
+        <div><label class="chk"><input type="checkbox" name="who"> Relative of a student</label><label class="chk"><input type="checkbox" name="who"> Friend of a student</label><label class="chk"><input type="checkbox" name="who"> Tutor / Advisor of a student</label></div>
+        <div><label class="chk"><input type="checkbox" name="who"> Other</label><input type="text" class="other-txt" aria-label="Other, please specify"></div>
+      </div>
+    </fieldset>
+    <div class="two"><div class="field"><label class="lbl" for="af-fn">First name</label><input type="text" id="af-fn" autocomplete="given-name" placeholder="e.g. John"></div>
+      <div class="field"><label class="lbl" for="af-ln">Last name</label><input type="text" id="af-ln" autocomplete="family-name" placeholder="e.g. Smith"></div></div>
+    <div class="two"><div class="field"><label class="lbl" for="af-em">Email</label><input type="email" id="af-em" autocomplete="email" placeholder="yourname@company.com"></div>
+      <div class="field"><label class="lbl" for="af-tel">Telephone number</label><div class="tel"><span class="tel__cc"><svg class="flag" viewBox="0 0 60 30" aria-hidden="true"><use href="#i-uk"/></svg><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-caret"/></svg><span class="visually-hidden">United Kingdom (+44)</span></span><input type="tel" id="af-tel" autocomplete="tel" placeholder="0123456789"></div></div></div>
+    <div class="field"><label class="lbl" for="af-sub">Subject of interest</label><p class="hint">Enter keywords to narrow down the list of options</p><select id="af-sub"><option value="">Select your subject of interest</option><option>Art, design and media</option><option>Business and management</option><option>Computing</option><option>Engineering</option><option>Health and care</option><option>Humanities</option><option>Law and criminology</option><option>Science</option><option>Sport and exercise</option></select></div>
+    <fieldset class="field"><legend>When do you want to start studying?</legend><label class="rad"><input type="radio" name="start" value="2027"> 2027</label><label class="rad"><input type="radio" name="start" value="2028"> 2028</label><label class="rad"><input type="radio" name="start" value="2029"> 2029</label><label class="rad"><input type="radio" name="start" value="2030"> 2030</label></fieldset>
+  </fieldset>
+  <hr>
+  <fieldset><h3>Accessibility</h3>
+    <fieldset class="field"><legend>Select any accessibility needs you require at the event.</legend><p class="hint">Select all that apply.</p><label class="chk"><input type="checkbox" name="acc"> None</label><label class="chk"><input type="checkbox" name="acc"> Mobility and physical access</label><label class="chk"><input type="checkbox" name="acc"> Other</label></fieldset>
+  </fieldset>
+  <hr style="max-width:390px">
+  <fieldset><h3>Communication preferences</h3>
+    <p class="note">We'd love to share useful course information via email, text or post. We'll keep your data safe and you can opt out any time by emailing myport@port.ac.uk. Read our <a href="#" data-proto="e-privacy statement">e-privacy statement</a> here.</p>
+    <fieldset class="field"><legend>I would like to hear more from the University of Portsmouth.</legend><label class="rad"><input type="radio" name="hear" value="Yes"> Yes</label><label class="rad"><input type="radio" name="hear" value="No"> No</label></fieldset>
+  </fieldset>
+  <div class="submit"><button type="submit" class="ev-btn ev-btn--dark" style="padding:0 42px">Submit</button></div>
+</form>
+  </div></div></section>
+  <section class="gph" id="why" tabindex="-1" aria-label="Gallery placeholder">
+  <div class="ev-main"><div class="ev-col" style="max-width:none">
+    <div class="ev-head" aria-hidden="true"><p class="eyebrow">Gallery</p><p class="display">SEE IT FOR YOURSELF!</p></div>
+    <div aria-hidden="true"><div class="gph__row"><div class="ph-img"><svg class="ico-gal" aria-hidden="true"><use href="#i-gallery"/></svg></div><div class="ph-img"><svg class="ico-gal" aria-hidden="true"><use href="#i-gallery"/></svg></div><div class="ph-img"><svg class="ico-gal" aria-hidden="true"><use href="#i-gallery"/></svg></div></div><div class="gph__ctrl"><span class="ph-line" style="width:110px;height:8px"></span><span class="ph-line" style="width:190px;height:40px;border-radius:20px"></span></div></div>
+  </div></div>
+</section>
+  <section class="wrap wf-sec" id="expect" tabindex="-1" aria-hidden="true"><div style="display:grid;gap:24px"><div class="wf" style="width:26%;height:14px;"></div><div class="wf-row2"><div class="wf"></div><div class="wf"></div></div></div></section>
+  <aside class="rail-track" aria-label="Book and page contents"><div class="rail">
+      <div class="rcard"><p class="rcard__h">Undergraduate Open Day</p><p>Next Open Day: Saturday 24 October 2026</p>
+        <a class="ev-btn ev-btn--dark" href="#book" data-scroll="book" data-focus="af-day">Book now</a>
+        <div class="share"><span>Share</span><a href="#" data-proto="Share on Facebook" aria-label="Share on Facebook"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-fb"/></svg></a><a href="#" data-proto="Share on WhatsApp" aria-label="Share on WhatsApp"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-wa"/></svg></a><a href="#" data-proto="Share on Instagram" aria-label="Share on Instagram"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-ig"/></svg></a><a href="#" data-proto="Share on LinkedIn" aria-label="Share on LinkedIn"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-li"/></svg></a></div>
+      </div>
+      <nav class="ipn" aria-labelledby="ipn-h">
+  <button type="button" class="ipn__btn" id="ipn-h" data-ipn aria-expanded="true" aria-controls="ipn-list">On this page<svg class="ico" aria-hidden="true" focusable="false"><use href="#i-chev"/></svg></button>
+  <ul class="ipn__list" id="ipn-list"><li><a href="#key-details" data-scroll="key-details" aria-current="true">Key details</a></li><li><a href="#why" data-scroll="why" aria-current="false">Why attend our Open Days?</a></li><li><a href="#expect" data-scroll="expect" aria-current="false">What to expect on the day</a></li><li><a href="#" data-proto="Plan your schedule">Plan your schedule</a></li><li><a href="#" data-proto="Previous open days gallery">Previous open days gallery</a></li><li><a href="#" data-proto="What previous attendees said">What previous attendees said</a></li><li><a href="#" data-proto="FAQs">FAQs</a></li><li><a href="#" data-proto="Contact">Contact</a></li></ul>
+</nav>
+    </div></aside>
+  </div>
+  <section class="wrap wf-sec" aria-hidden="true"><div style="display:grid;gap:24px"><div class="wf" style="width:26%;height:14px;"></div><div class="wf-row2"><div class="wf"></div><div class="wf"></div></div></div></section>
+</main>
+<footer class="wf-ftr"><div class="wrap wf-ftr__in"><a class="logo" href="#" data-proto="University of Portsmouth home" aria-label="University of Portsmouth home"><svg class="logo-svg" viewBox="0 0 134 48" fill="currentColor" aria-hidden="true" focusable="false"><path transform="translate(0 0)" d="M24.7211 0 L0 0 L0 24.8238 C0 31.6823 5.53391 37.2369 12.3594 37.2369 L12.3594 12.4108 L24.7211 0 Z"/><path transform="translate(14.048 12.411)" d="M0 35.5431 L0 0 L10.6702 0 C17.498 0 23.0319 5.55923 23.0319 12.4131 C23.0319 19.2669 17.498 24.8262 10.6702 24.8262 L0 35.5408 L0 35.5431 Z"/><path transform="translate(16.438 2.405)" d="M8.27789 0 L0 8.31231 L8.27789 8.31 L8.27789 0 Z"/><path transform="translate(43.472 12.035)" d="M3.94184 9.73933 C1.3467 9.73933 0 8.1736 0 5.89556 L0 0 L1.8291 0 L1.8291 5.86868 C1.8291 7.23282 2.48347 8.1624 3.94407 8.1624 C5.40467 8.1624 6.0568 7.23058 6.0568 5.86868 L6.0568 0 L7.8859 0 L7.8859 5.89556 C7.8859 8.17584 6.5392 9.73933 3.94184 9.73933 Z"/><path transform="translate(52.86 12.033)" d="M6.15507 9.56461 L1.80007 2.99482 L1.80007 9.56461 L0 9.56461 L0 0 L1.943 0 L6.23993 6.47571 L6.23993 0 L8.04224 0 L8.04224 9.56461 L6.15507 9.56461 Z"/><path transform="translate(62.549 12.033)" d="M1.85813 0 L0 0 L0 9.56461 L1.85813 9.56461 L1.85813 0 Z"/><path transform="translate(65.441 12.033)" d="M5.34884 9.56461 L3.33437 9.56461 L0 0 L1.943 0 L4.38181 7.29777 L6.80944 0 L8.65194 0 L5.34884 9.56461 Z"/><path transform="translate(75.129 12.033)" d="M0 9.56461 L0 0 L7.1623 0 L7.1623 1.57917 L1.8291 1.57917 L1.8291 3.80568 L6.5258 3.80568 L6.5258 5.36917 L1.8291 5.36917 L1.8291 7.98768 L7.1623 7.98768 L7.1623 9.56461 L0 9.56461 Z"/><path transform="translate(83.683 12.033)" d="M4.2411 1.52541 L1.83133 1.52541 L1.83133 4.38583 L4.27013 4.38583 C5.3064 4.38583 5.9027 3.87288 5.9027 2.97018 C5.9027 2.19964 5.27736 1.52541 4.2411 1.52541 Z M5.74413 9.56461 L4.07136 5.94932 L1.84473 5.94932 L1.84473 9.56461 L0 9.56461 L0 0 L4.2411 0 C6.63746 0 7.72956 1.42909 7.72956 2.96794 C7.72956 4.2492 6.99256 5.25941 5.88706 5.65141 L7.72956 9.56237 L5.74413 9.56237 L5.74413 9.56461 Z"/><path transform="translate(91.998 11.857)" d="M7.23153 8.89038 C6.4655 9.61837 5.28853 9.91628 4.05573 9.91628 C2.99043 9.91628 1.87154 9.64525 1.04967 8.9307 C0.453369 8.41775 0 7.60913 0 6.70419 L1.87153 6.70419 C1.87153 7.17682 2.0971 7.59345 2.39637 7.87792 C2.82294 8.28335 3.50187 8.39087 4.08477 8.39087 C4.77934 8.39087 5.4471 8.25648 5.829 7.87792 C6.0568 7.64945 6.22653 7.41873 6.22653 6.96178 C6.22653 6.26067 5.65927 5.93588 5.03394 5.82836 C4.35277 5.70741 3.47507 5.68053 2.8073 5.57077 C1.41817 5.35573 0.254603 4.49111 0.254603 2.90074 C0.254603 2.14588 0.609704 1.51197 1.13454 1.01246 C1.80007 0.391992 2.9078 0 4.08477 0 C5.16347 0 6.21313 0.324794 6.8943 0.929582 C7.4906 1.46941 7.90153 2.17052 7.91493 2.9657 L6.0434 2.9657 C6.03 2.62747 5.84463 2.2646 5.60343 2.02268 C5.27737 1.69789 4.6096 1.50973 4.07137 1.50973 C3.5041 1.50973 2.85196 1.63069 2.44103 2.03612 C2.22663 2.25116 2.09933 2.49531 2.09933 2.84474 C2.09933 3.46521 2.5259 3.78776 3.11997 3.88408 C3.7587 3.97816 4.65203 4.04536 5.30417 4.126 C6.8072 4.32983 8.07127 5.25942 8.07127 6.89234 C8.07127 7.78384 7.72957 8.41775 7.23377 8.88814"/><path transform="translate(101.355 12.033)" d="M1.85813 0 L0 0 L0 9.56461 L1.85813 9.56461 L1.85813 0 Z"/><path transform="translate(104.478 12.033)" d="M4.80837 1.61949 L4.80837 9.56461 L2.97704 9.56461 L2.97704 1.61949 L0 1.61949 L0 0 L7.78763 0 L7.78763 1.61949 L4.80837 1.61949 Z"/><path transform="translate(113.058 12.033)" d="M5.33319 5.89556 L5.33319 9.56461 L3.49069 9.56461 L3.49069 5.89556 L0 0 L1.98543 0 L4.4689 4.12824 L6.95013 0 L8.85069 0 L5.33319 5.89556 Z"/><path transform="translate(43.758 24.371)" d="M3.88377 1.52541 L1.82017 1.52541 L1.82017 4.62551 L3.88377 4.62551 C5.10764 4.62551 5.6615 4.0028 5.6615 3.08218 C5.6615 2.16156 5.1054 1.52541 3.88377 1.52541 Z M3.95523 6.1554 L1.82017 6.1554 L1.82017 9.59373 L0 9.59373 L0 0 L3.95523 0 C6.27343 0 7.5107 1.23197 7.5107 3.07322 C7.5107 4.91446 6.27343 6.15764 3.95523 6.15764"/><path transform="translate(51.695 24.191)" d="M5.7754 2.2198 C5.37786 1.81436 4.76593 1.58365 4.18303 1.58365 C3.60013 1.58365 2.9882 1.81436 2.58843 2.2198 C1.89163 2.9097 1.8626 4.10136 1.8626 4.98166 C1.8626 5.86196 1.89163 7.03794 2.58843 7.72785 C2.98597 8.13328 3.5979 8.36399 4.18303 8.36399 C4.76817 8.36399 5.37786 8.13552 5.7754 7.72785 C6.4722 7.03794 6.50123 5.86196 6.50123 4.98166 C6.50123 4.10136 6.47443 2.9097 5.7754 2.2198 Z M7.08413 8.86351 C6.31587 9.59373 5.26397 9.9454 4.18303 9.9454 C3.1021 9.9454 2.04797 9.59373 1.2797 8.86351 C0.183132 7.82193 0 6.54963 0 4.97942 C0 3.40921 0.183132 2.12348 1.2797 1.0819 C2.04797 0.351673 3.09987 0 4.18303 0 C5.2662 0 6.31587 0.351673 7.08413 1.0819 C8.1807 2.12348 8.36384 3.40921 8.36384 4.97942 C8.36384 6.54963 8.17847 7.82193 7.08413 8.86351 Z"/><path transform="translate(61.124 24.369)" d="M4.2545 1.52765 L1.8358 1.52765 L1.8358 4.39703 L4.28353 4.39703 C5.32203 4.39703 5.92057 3.88408 5.92057 2.9769 C5.92057 2.20412 5.29523 1.52765 4.25673 1.52765 M5.762 9.59373 L4.08253 5.96724 L1.8492 5.96724 L1.8492 9.59373 L0 9.59373 L0 0 L4.25227 0 C6.65757 0 7.7519 1.43357 7.7519 2.9769 C7.7519 4.2604 7.01267 5.27734 5.9027 5.66933 L7.7519 9.59373 L5.75977 9.59373 L5.762 9.59373 Z"/><path transform="translate(69.403 24.369)" d="M4.82399 1.62397 L4.82399 9.59373 L2.9882 9.59373 L2.9882 1.62397 L0 1.62397 L0 0 L7.80997 0 L7.80997 1.62397 L4.82399 1.62397 Z"/><path transform="translate(77.483 24.189)" d="M7.25387 8.92174 C6.4856 9.65197 5.30416 9.94988 4.0669 9.94988 C2.99936 9.94988 1.876 9.67885 1.0519 8.95982 C0.453365 8.44687 0 7.63377 0 6.72659 L1.87823 6.72659 C1.87823 7.20146 2.10604 7.61809 2.40307 7.9048 C2.82964 8.31023 3.51303 8.41775 4.09593 8.41775 C4.79273 8.41775 5.46273 8.28335 5.84686 7.9048 C6.07467 7.67633 6.2444 7.44337 6.2444 6.98418 C6.2444 6.28083 5.67713 5.95604 5.04956 5.84628 C4.36616 5.72533 3.48623 5.69621 2.81623 5.58869 C1.42263 5.37365 0.254596 4.50679 0.254596 2.90746 C0.254596 2.15036 0.611933 1.51421 1.13677 1.0147 C1.80453 0.391992 2.9145 0 4.09593 0 C5.17687 0 6.22877 0.324794 6.91217 0.931822 C7.50847 1.47389 7.92164 2.17724 7.93727 2.9769 L6.05903 2.9769 C6.04563 2.63867 5.86027 2.27356 5.61907 2.0294 C5.29077 1.70461 4.623 1.51421 4.08253 1.51421 C3.51303 1.51421 2.85867 1.63741 2.4455 2.04284 C2.2311 2.26012 2.1038 2.50203 2.1038 2.8537 C2.1038 3.47641 2.53037 3.8012 3.1289 3.89528 C3.76764 3.98936 4.66543 4.0588 5.3198 4.13944 C6.8273 4.34327 8.0936 5.27734 8.0936 6.91474 C8.0936 7.80848 7.7519 8.44463 7.25387 8.91726"/><path transform="translate(86.87 24.369)" d="M8.35043 9.59373 L8.35043 2.74619 L5.73297 9.45933 L4.3818 9.45933 L1.77773 2.66555 L1.77773 9.59373 L0 9.59373 L0 0 L2.47453 0 L5.12103 6.8341 L7.78317 0 L10.1282 0 L10.1282 9.59373 L8.35043 9.59373 Z"/><path transform="translate(98.065 24.192)" d="M5.7754 2.2198 C5.37786 1.81436 4.76593 1.58365 4.18303 1.58365 C3.60013 1.58365 2.9882 1.81436 2.59067 2.2198 C1.89387 2.9097 1.86483 4.10136 1.86483 4.98166 C1.86483 5.86196 1.89387 7.03794 2.59067 7.72785 C2.9882 8.13328 3.60013 8.36399 4.18303 8.36399 C4.76593 8.36399 5.37786 8.13552 5.7754 7.72785 C6.4722 7.03794 6.50123 5.86196 6.50123 4.98166 C6.50123 4.10136 6.4722 2.9097 5.7754 2.2198 Z M7.08413 8.86351 C6.31587 9.59373 5.26173 9.9454 4.1808 9.9454 C3.09987 9.9454 2.04573 9.59373 1.2797 8.86351 C0.183129 7.82193 0 6.54963 0 4.97942 C0 3.40921 0.183129 2.12348 1.2797 1.0819 C2.04796 0.351673 3.09987 0 4.1808 0 C5.26173 0 6.31363 0.351673 7.08413 1.0819 C8.17847 2.12348 8.36383 3.40921 8.36383 4.97942 C8.36383 6.54963 8.17847 7.82193 7.08413 8.86351 Z"/><path transform="translate(107.566 24.369)" d="M3.95523 9.77069 C1.3534 9.77069 0 8.20048 0 5.91348 L0 0 L1.83579 0 L1.83579 5.8866 C1.83579 7.25298 2.49016 8.18704 3.95523 8.18704 C5.4203 8.18704 6.07466 7.25298 6.07466 5.8866 L6.07466 0 L7.91046 0 L7.91046 5.91348 C7.91046 8.20048 6.5593 9.77069 3.95523 9.77069 Z"/><path transform="translate(116.457 24.369)" d="M4.82176 1.62397 L4.82176 9.59373 L2.98597 9.59373 L2.98597 1.62397 L0 1.62397 L0 0 L7.80996 0 L7.80996 1.62397 L4.82176 1.62397 Z"/><path transform="translate(125.176 24.369)" d="M5.97417 9.59373 L5.97417 5.41173 L1.83581 5.41173 L1.83581 9.59373 L0 9.59373 L0 0 L1.83581 0 L1.83581 3.74744 L5.97417 3.74744 L5.97417 0 L7.80997 0 L7.80997 9.59373 L5.97417 9.59373 Z"/><path transform="translate(122.144 14.539)" d="M4.17634 1.60157 C3.88824 1.30813 3.44604 1.14238 3.02394 1.14238 C2.60184 1.14238 2.15963 1.30813 1.87153 1.60157 C1.3668 2.10108 1.34671 2.96122 1.34671 3.59737 C1.34671 4.23352 1.3668 5.0847 1.87153 5.58197 C2.15963 5.8754 2.60184 6.04116 3.02394 6.04116 C3.44604 6.04116 3.88824 5.8754 4.17634 5.58197 C4.68107 5.08246 4.70118 4.23352 4.70118 3.59737 C4.70118 2.96122 4.68107 2.10108 4.17634 1.60157 Z M5.12327 6.40403 C4.56717 6.93266 3.80561 7.18578 3.02394 7.18578 C2.24228 7.18578 1.4807 6.93042 0.924603 6.40403 C0.13177 5.65141 0 4.73079 0 3.59737 C0 2.46395 0.134003 1.53437 0.924603 0.781744 C1.4807 0.255354 2.24228 0 3.02394 0 C3.80561 0 4.56717 0.255354 5.12327 0.781744 C5.9161 1.53437 6.04787 2.46395 6.04787 3.59737 C6.04787 4.73079 5.91387 5.65141 5.12327 6.40403 Z"/><path transform="translate(128.959 14.664)" d="M1.3266 1.14238 L1.3266 3.00154 L4.64087 3.00154 L4.64087 4.14616 L1.3266 4.14616 L1.3266 6.93266 L0 6.93266 L0 0 L5.04064 0 L5.04064 1.14238 L1.3266 1.14238 Z"/></svg></a><p class="wf-note"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-info"/></svg><span>Footer placeholder - not part of this test</span></p><div class="wf-ftr__bars" aria-hidden="true"><span></span><span></span><span></span><span></span></div></div></footer>
+<div class="mcta" aria-hidden="true" role="region" aria-label="Book this Open Day"><div><b>Undergraduate Open Day</b><span>Next date: 24 October 2026</span></div><a class="ev-btn ev-btn--light" href="#book" data-scroll="book" data-focus="af-day">Book now</a></div>
+<div class="toast" role="status" aria-live="polite"></div>
+<script>
+
+(function () {
+  "use strict";
+  var toastEl = document.querySelector(".toast");
+  var toastTimer;
+  function toast(msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add("is-visible");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove("is-visible"); }, 3200);
+  }
+  window.uopToast = toast;
+
+  // Anything not prototyped in Figma: tell the participant instead of 404ing.
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest('a[href="#"], [data-proto]');
+    if (!a) return;
+    e.preventDefault();
+    var label = (a.getAttribute("data-proto") || a.textContent || "").trim().replace(/\s+/g, " ");
+    toast("“" + label + "” isn’t part of this prototype");
+  });
+
+  // Search field word cycle (Figma: After delay 800ms -> Smart animate 300ms ease-out, loops)
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+  document.querySelectorAll("[data-search-list]").forEach(function (list) {
+    var n = list.children.length, i = 0;
+    setInterval(function () {
+      if (document.hidden) return;
+      i++;
+      list.classList.add("is-anim");
+      list.style.transform = "translateY(" + (-18 * i) + "px)";
+      if (i === n - 1) {
+        // last word duplicates the first: jump back without animating
+        setTimeout(function () { list.classList.remove("is-anim"); list.style.transform = "translateY(0)"; i = 0; }, reduce.matches ? 0 : 320);
+      }
+    }, 1100);
+  });
+})();
+
+</script>
+<script>
+
+(function () {
+  "use strict";
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  // Figma: Scroll to (Smart animate 500ms ease-out)
+  function scrollToEl(el, focusEl) {
+    var top = el.getBoundingClientRect().top + window.scrollY - 16;
+    window.scrollTo({ top: top, behavior: reduce.matches ? "auto" : "smooth" });
+    if (focusEl) setTimeout(function () { focusEl.focus({ preventScroll: true }); }, reduce.matches ? 0 : 550);
+  }
+  document.querySelectorAll("[data-scroll]").forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      e.preventDefault();
+      var t = document.getElementById(a.getAttribute("data-scroll"));
+      var f = a.getAttribute("data-focus") ? document.getElementById(a.getAttribute("data-focus")) : t;
+      if (t) { if (!t.hasAttribute("tabindex")) t.setAttribute("tabindex", "-1"); scrollToEl(t, f); }
+    });
+  });
+
+  // Mobile sticky CTA: shows after the hero, hides while the form is on screen
+  var mcta = document.querySelector(".mcta"), heroEl = document.querySelector(".wf-hero"), bookEl = document.getElementById("book");
+  if (mcta && heroEl && bookEl && "IntersectionObserver" in window) {
+    var pastHero = false, onForm = false;
+    var upd = function () { var show = pastHero && !onForm; mcta.classList.toggle("is-shown", show); mcta.setAttribute("aria-hidden", String(!show)); };
+    new IntersectionObserver(function (e) { pastHero = !e[0].isIntersecting && e[0].boundingClientRect.top < 0; upd(); }).observe(heroEl);
+    new IntersectionObserver(function (e) { onForm = e[0].isIntersecting; upd(); }, { threshold: 0.05 }).observe(bookEl);
+  }
+
+  // Countdown (Figma shows 6 days 3 hours 17 minutes 4 seconds; it ticks from there)
+  var cd = document.querySelector("[data-countdown]");
+  if (cd) {
+    var left = ((6 * 24 + 3) * 60 + 17) * 60 + 4;
+    var parts = cd.querySelectorAll("[data-u]");
+    setInterval(function () {
+      left = Math.max(0, left - 1);
+      var v = [Math.floor(left / 86400), Math.floor(left / 3600) % 24, Math.floor(left / 60) % 60, left % 60];
+      parts.forEach(function (p, i) { p.textContent = v[i]; });
+    }, 1000);
+  }
+
+  // Height animation helper (Figma Smart animate between component states)
+  function animateHeight(el, open, done) {
+    if (reduce.matches) { el.hidden = !open; el.style.height = ""; if (done) done(); return; }
+    if (open) {
+      el.hidden = false; el.style.height = "0px"; void el.offsetHeight;
+      el.style.height = el.scrollHeight + "px";
+    } else {
+      el.style.height = el.scrollHeight + "px"; void el.offsetHeight; el.style.height = "0px";
+    }
+    var end = function (e) {
+      if (e && e.target !== el) return;
+      el.removeEventListener("transitionend", end);
+      if (open) el.style.height = ""; else el.hidden = true;
+      if (done) done();
+    };
+    el.addEventListener("transitionend", end);
+  }
+
+  // In-page navigation collapse / expand
+  document.querySelectorAll("[data-ipn]").forEach(function (btn) {
+    var list = document.getElementById(btn.getAttribute("aria-controls"));
+    btn.addEventListener("click", function () {
+      var open = btn.getAttribute("aria-expanded") !== "true";
+      btn.setAttribute("aria-expanded", String(open));
+      animateHeight(list, open);
+    });
+  });
+  // Keep the sticky rail inside the window: collapse the list if the rail is taller than the screen
+  var rail = document.querySelector(".rail");
+  function fitRail() {
+    if (!rail || !rail.offsetParent) return;
+    var btn = rail.querySelector("[data-ipn]");
+    if (btn && btn.getAttribute("aria-expanded") === "true" && rail.offsetHeight > window.innerHeight - 48) btn.click();
+  }
+  window.addEventListener("load", fitRail);
+
+  // Highlight the section in view (only the three sections Figma links)
+  var links = Array.prototype.slice.call(document.querySelectorAll(".ipn__list a[data-scroll]"));
+  if (links.length && "IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        links.forEach(function (l) { l.setAttribute("aria-current", String(l.getAttribute("data-scroll") === en.target.id)); });
+      });
+    }, { rootMargin: "-30% 0px -60% 0px" });
+    links.forEach(function (l) { var s = document.getElementById(l.getAttribute("data-scroll")); if (s) io.observe(s); });
+  }
+
+  // Mobile "On this page" select
+  var ms = document.querySelector("[data-mnav]");
+  if (ms) ms.addEventListener("change", function () {
+    var v = ms.value; if (!v) return;
+    if (v.charAt(0) === "!") { window.uopToast("“" + v.slice(1) + "” isn’t part of this prototype"); ms.value = ""; return; }
+    var t = document.getElementById(v); if (t) { if (!t.hasAttribute("tabindex")) t.setAttribute("tabindex", "-1"); scrollToEl(t, t); }
+    ms.value = "";
+  });
+
+  // A: Book now expands the form (Figma: Book now → Property 1=2, Smart animate 300ms; mobile 500ms)
+  var openBtn = document.querySelector("[data-book-open]");
+  if (openBtn) {
+    var panel = document.getElementById("book-form");
+    openBtn.addEventListener("click", function () {
+      openBtn.setAttribute("aria-expanded", "true");
+      animateHeight(panel, true, function () { var f = panel.querySelector("select, input"); if (f) f.focus({ preventScroll: true }); });
+      openBtn.hidden = true;
+    });
+  }
+
+  // Selects show their chosen value in full colour
+  document.querySelectorAll(".f select").forEach(function (s) {
+    s.addEventListener("change", function () { s.classList.toggle("has-value", !!s.value); });
+  });
+
+  // Submitting isn't part of the prototype
+  document.querySelectorAll("form.f").forEach(function (f) {
+    f.addEventListener("submit", function (e) { e.preventDefault(); window.uopToast("Booking isn’t part of this prototype"); });
+  });
+
+  // B: the rail form moves into the page on small screens (Figma B_mobile)
+  var form = document.querySelector("[data-move-form]");
+  var slotRail = document.querySelector("[data-slot=rail]"), slotInline = document.querySelector("[data-slot=inline]");
+  if (form && slotRail && slotInline) {
+    var mq = window.matchMedia("(max-width: 1100px)");
+    var place = function () { (mq.matches ? slotInline : slotRail).appendChild(form); };
+    place(); mq.addEventListener("change", place);
+  }
+})();
+
+</script>
+</body>
+</html>

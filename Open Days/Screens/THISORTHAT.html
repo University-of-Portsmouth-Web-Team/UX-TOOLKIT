@@ -337,7 +337,7 @@ h2, p { margin: 0; font-weight: inherit; }
   align-items: center;
   gap: 10px;
 }
-.pause {
+.ctrl {
   width: 44px; height: 44px;
   display: grid;
   place-items: center;
@@ -350,9 +350,13 @@ h2, p { margin: 0; font-weight: inherit; }
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
-.pause:hover, .pause:focus-visible, .is-paused .pause { opacity: 1; background: var(--black); }
-.pause:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
-.pause svg { width: 18px; height: 18px; }
+.ctrl:hover, .ctrl:focus-visible, .is-paused .pause { opacity: 1; background: var(--black); }
+.ctrl:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+.ctrl svg { width: 18px; height: 18px; }
+.ctrl[hidden] { display: none; }
+.fullscreen .icon-exit { display: none; }
+.is-fullscreen .fullscreen .icon-exit { display: block; }
+.is-fullscreen .fullscreen .icon-enter { display: none; }
 .pause .icon-play { display: none; }
 .is-paused .pause .icon-play { display: block; }
 .is-paused .pause .icon-pause { display: none; }
@@ -414,19 +418,19 @@ h2, p { margin: 0; font-weight: inherit; }
   </div>
 
   <!-- 1. Prize -->
-  <section class="scene scene--prize" data-name="prize" data-duration="5200" aria-label="Want to win up to a £100 voucher?">
+  <section class="scene scene--prize" data-name="prize" data-duration="8500" aria-label="Want to win up to a £100 voucher?">
     <div class="burst" style="--d: 650ms">
       <p class="burst__text"><span>WIN UP TO</span><span class="burst__big">£100</span><span>IN VOUCHERS</span></p>
     </div>
     <div class="prize impact" style="--shake: 520ms">
       <h2 class="box box--s wipe">WANT TO WIN UP TO</h2>
       <h2 class="box box--m wipe" style="--d: 160ms">A £100 VOUCHER?</h2>
-      <p class="strip rise" style="--d: 1100ms">Online survey: each survey is one prize draw entry. 18 or over, terms apply.</p>
+      <p class="strip rise" style="--d: 1100ms">Online survey: each survey is one prize draw entry. 18 or over. Terms apply.</p>
     </div>
   </section>
 
   <!-- 2. Help us decide -->
-  <section class="scene" data-name="decide" data-duration="3200" aria-label="Help us decide">
+  <section class="scene" data-name="decide" data-duration="5000" aria-label="Help us decide">
     <div class="lockup impact" style="--shake: 380ms">
       <h2 class="box box--l wipe">HELP US DECIDE</h2>
       <p class="tag slap" style="--d: 700ms">Your views matter</p>
@@ -464,10 +468,14 @@ h2, p { margin: 0; font-weight: inherit; }
     </div>
   </section>
 
-  <!-- Facilitator control: tap to pause on the current screen. Space bar also works; arrow keys step through. -->
+  <!-- Facilitator controls: full screen and pause. Keyboard: F = full screen, space = pause, arrow keys step through. -->
   <div class="controls">
     <span class="status" aria-live="polite"></span>
-    <button class="pause" type="button" aria-pressed="false" aria-label="Pause">
+    <button class="ctrl fullscreen" type="button" aria-pressed="false" aria-label="Go full screen" hidden>
+      <svg class="icon-enter" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 7V2h5M11 2h5v5M16 11v5h-5M7 16H2v-5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>
+      <svg class="icon-exit" viewBox="0 0 18 18" aria-hidden="true"><path d="M7 2v5H2M16 7h-5V2M11 16v-5h5M2 11h5v5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>
+    </button>
+    <button class="ctrl pause" type="button" aria-pressed="false" aria-label="Pause">
       <svg class="icon-pause" viewBox="0 0 18 18" aria-hidden="true"><rect x="3" y="2" width="4" height="14" fill="currentColor"/><rect x="11" y="2" width="4" height="14" fill="currentColor"/></svg>
       <svg class="icon-play" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2l12 7-12 7z" fill="currentColor"/></svg>
     </button>
@@ -552,6 +560,45 @@ h2, p { margin: 0; font-weight: inherit; }
   scenes[current].classList.add('is-active');
   setHidden();
   schedule(duration(current));
+})();
+
+/* Full screen toggle. iPad Safari uses the webkit-prefixed API; iPhones and
+   pages already launched from the home screen can't (or don't need to), so
+   the button stays hidden there. */
+(function () {
+  var btn = document.querySelector('.fullscreen');
+  var root = document.documentElement;
+  var request = root.requestFullscreen || root.webkitRequestFullscreen;
+  var standalone = window.navigator.standalone ||
+    (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+  if (!request || standalone) return;
+  btn.hidden = false;
+
+  function current() { return document.fullscreenElement || document.webkitFullscreenElement; }
+
+  function sync() {
+    var on = !!current();
+    document.body.classList.toggle('is-fullscreen', on);
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    btn.setAttribute('aria-label', on ? 'Exit full screen' : 'Go full screen');
+  }
+
+  function toggle() {
+    if (current()) {
+      (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+    } else {
+      var p = request.call(root);
+      if (p && p.catch) p.catch(function () {});
+    }
+  }
+
+  btn.addEventListener('click', toggle);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'f' || e.key === 'F') { e.preventDefault(); toggle(); }
+  });
+  document.addEventListener('fullscreenchange', sync);
+  document.addEventListener('webkitfullscreenchange', sync);
+  sync();
 })();
 
 /* Ask the iPad to keep the screen on while this page is showing.
