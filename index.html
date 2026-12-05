@@ -545,6 +545,17 @@ body.viewing { overflow: hidden; }
     "WHEEL.html": "Spin the wheel to pick a topic. Used at Open Days and in other research sessions."
   };
 
+  /* Links to pages that live outside this repository, shown with the session
+     tools. Add an entry here to list another one. */
+  var EXTERNAL_LINKS = [
+    {
+      title: "In-person consent form",
+      note: "Consent form for Open Day website feedback sessions. Ask each participant to complete it before you start.",
+      url: "https://www.port.ac.uk/open-day-website-feedback-consent-form",
+      button: "Open the consent form"
+    }
+  ];
+
   /* Words kept in capitals when turning file names into titles. */
   var ACRONYMS = { uop: "UoP", ug: "UG", pgt: "PGT", od: "OD", cta: "CTA", ucas: "UCAS", ux: "UX", ui: "UI", ai: "AI", faq: "FAQ" };
 
@@ -721,18 +732,33 @@ body.viewing { overflow: hidden; }
     board.textContent = ""; areasRoot.textContent = ""; searchable = []; viewIndex = {};
     var total = model.tools.length;
 
-    // Tools
-    if (model.tools.length) {
+    // Tools and outside links
+    var toolCount = model.tools.length + EXTERNAL_LINKS.length;
+    if (toolCount) {
       board.appendChild(el("li", null, [
         el("a", { href: "#tools" }, [
           el("span", { className: "swatch", style: "background:" + TOOL_SWATCH }),
           el("span", { className: "dest", text: "Session tools" }),
-          el("span", { className: "count", text: plural(model.tools.length, "tool", "tools") }),
+          el("span", { className: "count", text: plural(toolCount, "item", "items") }),
           svgArrow()
         ])
       ]));
 
       var toolsWrap = el("div", { className: "tools" });
+      EXTERNAL_LINKS.forEach(function (x) {
+        var tile = el("article", { className: "tool" }, [
+          el("div", null, [
+            el("h3", { text: x.title }),
+            x.note ? el("p", { text: x.note }) : null
+          ]),
+          el("a", { className: "btn", href: x.url, target: "_blank", rel: "noopener" }, [
+            document.createTextNode(x.button || ("Open " + x.title)),
+            el("span", { className: "visually-hidden", text: " (opens in a new tab)" })
+          ])
+        ]);
+        toolsWrap.appendChild(tile);
+        searchable.push({ node: tile, text: (x.title + " " + x.note + " " + x.url + " tool link").toLowerCase(), section: "tools" });
+      });
       model.tools.forEach(function (t) {
         var isWheel = /^wheel\.html?$/i.test(t.file);
         var tile = el("article", { className: "tool" }, [
