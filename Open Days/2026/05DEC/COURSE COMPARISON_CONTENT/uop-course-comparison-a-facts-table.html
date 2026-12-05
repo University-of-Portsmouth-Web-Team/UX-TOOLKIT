@@ -248,6 +248,49 @@ body[data-v="a"] .cc__grid { grid-template-columns: 233px repeat(3, minmax(0, 31
 .cc__courses .ccard { gap: 8px; }
 .cc__courses .ccard__box { min-height: 0; }
 
+/* ---------- 5 Dec 2026 changes ---------- */
+/* Clear all + Close buttons */
+.cc__acts { gap: 8px; flex: none; }
+.cc__btn { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 14px; border: 1px solid #1A1A1A; border-radius: 17px; background: #fff; color: #1A1A1A; font-family: var(--cc-font); font-weight: 600; font-size: 14px; cursor: pointer; text-decoration: none; }
+.cc__btn:hover { background: #F2F2F2; }
+.cc__btn:focus-visible { outline: 3px solid #234696; outline-offset: 2px; }
+.cc__btn .ico { width: 14px; height: 14px; }
+.cc-reopen { position: fixed; right: 24px; bottom: 24px; z-index: 100; display: inline-flex; align-items: center; height: 44px; padding: 0 20px; border-radius: 22px; background: #1A1A1A; color: #fff; font-family: var(--cc-font); font-weight: 600; font-size: 14px; box-shadow: 0 6px 20px rgba(0,0,0,.25); cursor: pointer; }
+.cc-reopen[hidden], .cc[hidden], .cc-scrim[hidden] { display: none !important; }
+/* Desktop: keep everything inside the lightbox and give the scrolling area more height */
+.cc { overflow: hidden; }
+.cc__scroll { min-height: 0; }
+body[data-v="a"] .cc { padding: 20px 28px 20px; }
+body[data-v="b"] .cc { padding: 16px 28px 20px; }
+.cc h2 { font-size: 18px; line-height: 1.3; }
+.cc__top { padding-bottom: 8px; }
+.cc__heads { padding-top: 10px; }
+.ccard { gap: 8px; }
+.ccard__box { min-height: 0; padding: 8px 28px 8px 12px; }
+.ccard__t { margin-top: 4px; font-size: 14px; line-height: 1.35; }
+.ccard__rm { top: 4px; right: 4px; }
+.vbtn { height: 34px; font-size: 13px; }
+.cc__scroll { margin-top: 10px; }
+/* Use all the width inside the lightbox */
+body[data-v="a"] .cc__top { margin-right: 0; }
+body[data-v="a"] .cc__grid { grid-template-columns: 180px repeat(3, minmax(0, 1fr)); margin-right: 16px; }
+.facts tr { grid-template-columns: 180px repeat(3, minmax(0, 1fr)); }
+body[data-v="b"] .cc__grid, .sums { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+body[data-v="b"] .cc__heads > div[aria-hidden="true"], .sums > .spacer { display: none; }
+body[data-v="b"] .cc__heads { padding-right: 16px; }
+@media (max-width: 1000px) {
+  /* Mobile: title and buttons on one row */
+  .cc__top, body[data-v="a"] .cc__top { flex-wrap: nowrap; align-items: center; gap: 10px; }
+  .cc h2 { font-size: 16px; min-width: 0; }
+  .cc__acts { gap: 6px; }
+  .cc__btn { height: 30px; padding: 0 10px; font-size: 12px; gap: 4px; }
+  .cc__btn .ico { width: 12px; height: 12px; }
+  .facts tr { grid-template-columns: none; }
+  .sums { grid-template-columns: 1fr; }
+}
+@media (max-width: 360px) { .cc__btn { padding: 0 8px; } .cc h2 { font-size: 15px; } }
+/* 5 Dec (round 3): the desktop rule .cc { overflow: hidden } stopped the full-screen comparison scrolling on mobile */
+@media (max-width: 1000px) { .cc { overflow-x: hidden; overflow-y: auto; -webkit-overflow-scrolling: touch; } }
 </style>
 <!-- Microsoft Clarity -->
 <script type="text/javascript">
@@ -291,8 +334,7 @@ body[data-v="a"] .cc__grid { grid-template-columns: 233px repeat(3, minmax(0, 31
 <section class="cc" role="dialog" aria-modal="true" aria-labelledby="cc-h" tabindex="-1">
   <div class="cc__top">
     <h2 id="cc-h">Comparing 3 courses</h2>
-    <div class="cc__acts"><a class="cc__clear" href="#" data-proto="Clear all and start over">Clear all and start over</a>
-      <button type="button" class="cc__x" data-proto="Close comparison" aria-label="Close comparison"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button></div>
+    <div class="cc__acts"><button type="button" class="cc__btn" data-proto="Clear all">Clear all</button><button type="button" class="cc__btn" data-cc-close aria-label="Close comparison"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-close"/></svg>Close</button></div>
   </div>
   <div class="cc__grid cc__heads"><div aria-hidden="true"></div><div class="ccard">
   <div class="ccard__box"><span class="tagpill">UNDERGRAD</span><p class="ccard__t">BSc (Hons) Computer Science</p>
@@ -378,6 +420,17 @@ body[data-v="a"] .cc__grid { grid-template-columns: 233px repeat(3, minmax(0, 31
     if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
     else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
   });
+
+  // Close / reopen the comparison (Close button or Esc). A button brings it back so the session can carry on.
+  var scrim = document.querySelector(".cc-scrim");
+  var reopen = document.createElement("button");
+  reopen.type = "button"; reopen.className = "cc-reopen"; reopen.hidden = true; reopen.textContent = "Compare 3 courses";
+  document.body.appendChild(reopen);
+  function closeCc() { dlg.hidden = true; scrim.hidden = true; document.body.classList.remove("no-scroll"); reopen.hidden = false; reopen.focus(); }
+  function openCc() { dlg.hidden = false; scrim.hidden = false; document.body.classList.add("no-scroll"); reopen.hidden = true; dlg.focus({ preventScroll: true }); }
+  dlg.querySelector("[data-cc-close]").addEventListener("click", closeCc);
+  reopen.addEventListener("click", openCc);
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !dlg.hidden) closeCc(); });
 })();
 
 </script>

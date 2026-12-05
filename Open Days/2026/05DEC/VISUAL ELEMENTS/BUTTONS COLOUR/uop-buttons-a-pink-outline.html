@@ -248,6 +248,12 @@ body[data-sec="filled"] .cta-bar .btn--sec { background: var(--sec-fill); border
   body { padding-bottom: 72px; }
 }
 
+/* ---------- 5 Dec 2026: dark mode secondary button in the course bar ----------
+   In dark mode the course bar turns white, but the general dark-mode rule made its secondary button white too
+   (white on white). Give it a dark outline and dark text there, with readable hover and focus states. */
+body[data-mode="dark"] .cta-bar .btn--sec { border-color: var(--uop-navy); color: var(--uop-navy); background: transparent; }
+body[data-mode="dark"] .cta-bar .btn--sec:hover { background: rgba(30, 27, 75, .08); }
+body[data-mode="dark"] .cta-bar .btn--sec:focus-visible { outline: 3px solid var(--uop-navy); outline-offset: 2px; }
 </style>
 <!-- Microsoft Clarity -->
 <script type="text/javascript">

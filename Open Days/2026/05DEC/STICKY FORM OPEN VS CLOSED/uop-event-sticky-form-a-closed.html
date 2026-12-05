@@ -415,6 +415,25 @@ body { background: #fff; }
 }
 @media (prefers-reduced-motion: no-preference) { .mcta { transition: transform .25s ease-out, visibility .25s; } }
 
+/* ---------- 5 Dec 2026: mobile sticky "Book now" bar at the top of the screen ---------- */
+@media (max-width: 760px) {
+  body[data-v="a"] { padding-bottom: 0; }
+  .mcta { top: 0; bottom: auto; transform: translateY(-110%); padding: 6px 16px; min-height: 52px; box-shadow: 0 4px 12px rgba(0,0,0,.18); }
+  .mcta b { font-size: 13px; }
+  .mcta span { font-size: 12px; }
+  .mcta .ev-btn { height: 36px; }
+  body[data-v="b"] .mcta { display: block; padding: 0; }
+  .mcta__bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 16px; min-height: 52px; }
+  .mcta__panel { background: #fff; color: #000; max-height: calc(100dvh - 52px); overflow-y: auto; overscroll-behavior: contain; border-top: 1px solid rgba(255,255,255,.2); }
+  .mcta__panel[hidden] { display: none; }
+  .mcta__panel .bcard { margin: 0; border-radius: 0; box-shadow: none; }
+  .mcta.is-open { transform: none; visibility: visible; }
+  body.mcta-lock { overflow: hidden; }
+}
+@media (prefers-reduced-motion: no-preference) and (max-width: 760px) {
+  .mcta__panel:not([hidden]) { animation: mcta-drop .3s ease-out; }
+}
+@keyframes mcta-drop { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
 </style>
 <!-- Microsoft Clarity -->
 <script type="text/javascript">
@@ -510,6 +529,14 @@ body { background: #fff; }
   </div></div>
 </section>
   <section class="wrap wf-sec" id="expect" tabindex="-1" aria-hidden="true"><div style="display:grid;gap:24px"><div class="wf" style="width:26%;height:14px;"></div><div class="wf-row2"><div class="wf"></div><div class="wf"></div></div></div></section>
+
+  <!-- 5 Dec: more placeholder content so the page is longer and the side panel stays sticky for longer -->
+  <section class="wrap wf-sec" aria-hidden="true"><div style="display:grid;gap:18px"><div class="wf" style="width:36%;height:22px;"></div><div class="wf-row3"><div><div class="wf-ico"><i></i><b></b></div><div class="wf" style="width:55%;height:12px;"></div><div class="wf" style="width:95%;height:8px;"></div><div class="wf" style="width:60%;height:8px;"></div></div><div><div class="wf-ico"><i></i><b></b></div><div class="wf" style="width:55%;height:12px;"></div><div class="wf" style="width:95%;height:8px;"></div><div class="wf" style="width:60%;height:8px;"></div></div><div><div class="wf-ico"><i></i><b></b></div><div class="wf" style="width:55%;height:12px;"></div><div class="wf" style="width:95%;height:8px;"></div><div class="wf" style="width:60%;height:8px;"></div></div></div></div></section>
+  <section class="wrap wf-sec" aria-hidden="true"><div style="display:grid;gap:14px"><div class="wf" style="width:30%;height:22px;"></div><div class="wf" style="width:92%;height:10px;"></div><div class="wf" style="width:88%;height:10px;"></div><div class="wf" style="width:95%;height:10px;"></div><div class="wf" style="width:60%;height:10px;"></div></div></section>
+  <section class="wrap wf-sec" aria-hidden="true"><div style="display:grid;gap:24px"><div class="wf" style="width:26%;height:14px;"></div><div class="wf-row2"><div class="wf"></div><div class="wf"></div></div></div></section>
+  <section class="wrap wf-sec" aria-hidden="true"><div style="display:grid;gap:18px"><div class="wf" style="width:36%;height:22px;"></div><div class="wf-row3"><div><div class="wf-ico"><i></i><b></b></div><div class="wf" style="width:55%;height:12px;"></div><div class="wf" style="width:95%;height:8px;"></div><div class="wf" style="width:60%;height:8px;"></div></div><div><div class="wf-ico"><i></i><b></b></div><div class="wf" style="width:55%;height:12px;"></div><div class="wf" style="width:95%;height:8px;"></div><div class="wf" style="width:60%;height:8px;"></div></div><div><div class="wf-ico"><i></i><b></b></div><div class="wf" style="width:55%;height:12px;"></div><div class="wf" style="width:95%;height:8px;"></div><div class="wf" style="width:60%;height:8px;"></div></div></div></div></section>
+  <section class="wrap wf-sec" aria-hidden="true"><div style="display:grid;gap:14px"><div class="wf" style="width:30%;height:22px;"></div><div class="wf" style="width:92%;height:10px;"></div><div class="wf" style="width:88%;height:10px;"></div><div class="wf" style="width:95%;height:10px;"></div><div class="wf" style="width:60%;height:10px;"></div></div></section>
+  <section class="wrap wf-sec" aria-hidden="true"><div style="display:grid;gap:24px"><div class="wf" style="width:26%;height:14px;"></div><div class="wf-row2"><div class="wf"></div><div class="wf"></div></div></div></section>
   <aside class="rail-track" aria-label="Book and page contents"><div class="rail">
       <div class="rcard"><p class="rcard__h">Undergraduate Open Day</p><p>Next Open Day: Saturday 24 October 2026</p>
         <a class="ev-btn ev-btn--dark" href="#book" data-scroll="book" data-focus="af-day">Book now</a>

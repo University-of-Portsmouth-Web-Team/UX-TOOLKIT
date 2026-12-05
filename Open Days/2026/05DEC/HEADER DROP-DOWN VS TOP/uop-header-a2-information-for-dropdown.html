@@ -217,6 +217,28 @@ a { color: inherit; }
   .htop__tab a { padding-block: 6px; display: inline-block; }
 }
 
+/* ---------- 5 Dec 2026: mobile menu ----------
+   On mobile the "Information for" and website switcher move into the menu (hamburger) panel,
+   in the same order and with the same choices as on desktop. */
+.mmenu { position: fixed; left: 0; right: 0; top: var(--mm-top, 64px); bottom: 0; z-index: 95; overflow-y: auto; overscroll-behavior: contain; background: #fff; border-top: 1px solid #E0E0E0; padding: 8px 16px 32px; }
+.mmenu[hidden] { display: none; }
+.mmenu__sec { padding: 14px 0; border-bottom: 1px solid #E6E6E6; }
+.mmenu__h { font-weight: 700; font-size: 13px; color: var(--ink-3, #555); padding: 0 0 6px 12px; }
+.mmenu__acc { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; padding: 10px 12px; border-radius: 8px; font-weight: 700; font-size: 16px; color: var(--ink, #1A1A1A); text-align: left; background: var(--grey-ui, #EEE); }
+.mmenu__acc .ico { width: 12px; height: 12px; flex: none; }
+@media (prefers-reduced-motion: no-preference) { .mmenu__acc .ico { transition: transform .2s; } }
+.mmenu__acc[aria-expanded="true"] .ico { transform: rotate(180deg); }
+.mmenu__acc small { display: block; font-weight: 600; font-size: 13px; color: var(--ink-3, #555); }
+.mmenu__panel { padding-top: 6px; }
+.mmenu__panel[hidden] { display: none; }
+.mmenu .dd__item { font-size: 16px; }
+.mmenu__links a { display: block; padding: 10px 12px; border-radius: 8px; font-weight: 700; font-size: 16px; color: var(--ink, #1A1A1A); text-decoration: none; }
+.mmenu__links a:hover { background: #F2F2F2; }
+.mmenu__links .ico { width: 12px; height: 12px; }
+body.mm-open { overflow: hidden; }
+@media (max-width: 760px) {
+  .htop, .picker { display: none !important; }
+}
 </style>
 <!-- Microsoft Clarity -->
 <script type="text/javascript">
@@ -367,6 +389,54 @@ a { color: inherit; }
   });
 })();
 
+</script>
+
+<script>
+(function () {
+  "use strict";
+  // Mobile menu (hamburger): holds the main menu plus "Information for" and the website switcher, in desktop order.
+  var hdr = document.querySelector("[data-hdr]"), btn = hdr.querySelector(".hdr-menu-btn");
+  if (!btn) return;
+  btn.removeAttribute("data-proto");
+  btn.setAttribute("aria-expanded", "false"); btn.setAttribute("aria-controls", "mmenu");
+  var mm = document.createElement("div");
+  mm.className = "mmenu"; mm.id = "mmenu"; mm.hidden = true; mm.setAttribute("role", "dialog"); mm.setAttribute("aria-label", "Menu");
+  var n = 0;
+  function sec(html) { var s = document.createElement("div"); s.className = "mmenu__sec"; s.innerHTML = html; mm.appendChild(s); return s; }
+  // Desktop order: the strip above the bar, then the drop-down by the logo
+  hdr.querySelectorAll(".htop nav.htop__tab, [data-dd]").forEach(function (el) {
+    if (el.matches("nav")) {
+      var links = Array.prototype.map.call(el.querySelectorAll("a"), function (a) { return a.outerHTML; }).join("");
+      sec('<p class="mmenu__h">' + el.getAttribute("aria-label") + '</p><div class="mmenu__links">' + links + "</div>");
+      return;
+    }
+    var dd = document.getElementById(el.getAttribute("aria-controls")); n++;
+    var label = el.querySelector("b, span:not(.chip)") ? (el.querySelector("b, span:not(.chip)").textContent.replace(/:\s*$/, "")) : el.textContent.trim();
+    var current = el.querySelector(".chip") ? el.querySelector(".chip").textContent.trim() : "";
+    var s = sec('<button type="button" class="mmenu__acc" aria-expanded="false" aria-controls="mm-p' + n + '"><span>' + label + (current ? "<small>" + current + "</small>" : "") +
+      '</span><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-chev"/></svg></button><div class="mmenu__panel" id="mm-p' + n + '" hidden>' +
+      '<p class="mmenu__h">' + dd.querySelector(".dd__h").textContent + "</p>" + dd.querySelector("ul").outerHTML + "</div>");
+    var acc = s.querySelector(".mmenu__acc"), panel = s.querySelector(".mmenu__panel");
+    acc.addEventListener("click", function () { var o = acc.getAttribute("aria-expanded") === "true"; acc.setAttribute("aria-expanded", String(!o)); panel.hidden = o; });
+    // As on desktop: choosing the current option just closes the list
+    panel.querySelectorAll('.dd__item[aria-current="true"]').forEach(function (it) {
+      it.addEventListener("click", function () { acc.setAttribute("aria-expanded", "false"); panel.hidden = true; acc.focus(); });
+    });
+  });
+  var main = hdr.querySelector(".hdr__nav ul");
+  // Main menu items first, then "Information for" and the website switcher
+  if (main) { var ms = sec('<p class="mmenu__h">Menu</p><div class="mmenu__links">' + Array.prototype.map.call(main.querySelectorAll("a"), function (a) { return a.outerHTML; }).join("") + "</div>"); mm.insertBefore(ms, mm.firstChild); }
+  hdr.insertAdjacentElement("afterend", mm);
+  function open() {
+    mm.style.setProperty("--mm-top", Math.max(0, hdr.getBoundingClientRect().bottom) + "px");
+    mm.hidden = false; btn.setAttribute("aria-expanded", "true"); document.body.classList.add("mm-open");
+    var f = mm.querySelector("button, a"); if (f) f.focus({ preventScroll: true });
+  }
+  function close(refocus) { if (mm.hidden) return; mm.hidden = true; btn.setAttribute("aria-expanded", "false"); document.body.classList.remove("mm-open"); if (refocus) btn.focus(); }
+  btn.addEventListener("click", function () { if (mm.hidden) open(); else close(true); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(true); });
+  window.addEventListener("resize", function () { if (window.innerWidth > 760) close(false); else if (!mm.hidden) mm.style.setProperty("--mm-top", hdr.getBoundingClientRect().bottom + "px"); });
+})();
 </script>
 </body>
 </html>

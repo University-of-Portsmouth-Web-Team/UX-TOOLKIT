@@ -451,6 +451,23 @@ body.ov-open .stk { z-index: 130; transform: translate(-50%, 0); visibility: vis
   .ov--drawer .ov__panel > .wrap { padding: 8px 10px 14px !important; }
   .ov--drawer .ov__x { top: 26px; right: 20px; }
 }
+/* ---------- 5 Dec 2026 (round 2) ---------- */
+/* Hero contained to 1400px */
+.chero { max-width: var(--max); margin-inline: auto; }
+/* Sticky bookmark menu: solid page-colour fill across the full screen width */
+.anchors { background: #FAFAFA; box-shadow: 0 0 0 100vmax #FAFAFA; clip-path: inset(-12px -100vmax 0); }
+.knote a, .kfb--note a { color: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+.kfb--note span { display: block; }
+.kfb--note a { margin-left: 4px; }
+/* Key information fills the drawer / lightbox width (as in A pills drawer) */
+body[data-v="b"] .ov .key { max-width: none; width: 100%; }
+body[data-v="b"] .ov--lightbox { --lbw: 1032px; }
+.years { flex-wrap: wrap; }
+/* 5 Dec (round 3): solid page-colour fill around the sticky course banner (gap above, both sides, and the join
+   with the sticky section menu) so no content shows through while scrolling */
+.stk::before { content: ""; position: absolute; z-index: -1; top: -10px; bottom: -8px; left: 50%; width: 100vw; transform: translateX(-50%); background: #FAFAFA; pointer-events: none; }
+body.ov-open .stk::before { bottom: 0; }
+.stk::after { content: ""; position: absolute; z-index: -1; inset: 0; background: inherit; border-radius: inherit; pointer-events: none; } /* repaints the banner's own colour above the fill */
 </style>
 <!-- Microsoft Clarity -->
 <script type="text/javascript">
@@ -503,7 +520,7 @@ body.ov-open .stk { z-index: 130; transform: translate(-50%, 0); visibility: vis
   <div class="krow"><div class="krow__l" id="k-l3">Fee status <button type="button" data-proto="Help: fee status" aria-label="Help with fee status"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-help"/></svg></button></div><div class="pills" role="group" aria-labelledby="k-l3" data-k="fee"><button type="button" class="pill" data-v="UK"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>UK</button><button type="button" class="pill" data-v="EU"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>EU</button><button type="button" class="pill" data-v="International"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>International</button><span class="kcountry">Country for entry requirements: <span data-out="country">United Kingdom</span> · <a href="#" data-proto="Change country">Change</a></span></div></div>
   <hr>
   <div class="kfacts">
-    <div class="kfact" data-ucas-fact><div class="kfact__h">UCAS code <span class="kchip" data-out="ucas">5FAW</span></div></div><div class="kfact" data-direct-note hidden><p class="knote">International students apply directly to us, not through UCAS.</p></div>
+    <div class="kfact" data-ucas-fact><div class="kfact__h">UCAS code <span class="kchip" data-out="ucas">5FAW</span></div></div><div class="kfact" data-direct-note hidden><p class="knote">International students apply directly to us, not through UCAS. <a href="#apply" data-go="apply">How to apply</a></p></div>
     <div class="kfact"><div class="kfact__h">Typical offer <span class="kchip" data-out="offer">104–120 points</span></div><a href="#entry" data-go="entry">See full entry requirements</a></div>
     <div class="kfact"><div class="kfact__h">Fees <span class="kchip" data-out="fee">£9,535 per year</span></div><a href="#cost" data-go="cost">See cost and funding</a></div>
   </div>
@@ -527,7 +544,7 @@ body.ov-open .stk { z-index: 130; transform: translate(-50%, 0); visibility: vis
     <div class="years" role="tablist" aria-label="Year of study" data-years><button type="button" role="tab" aria-selected="true" data-y="1">Year 1</button><button type="button" role="tab" aria-selected="false" data-y="2">Year 2</button><button type="button" role="tab" aria-selected="false" data-y="3">Year 3</button></div>
     <div class="mnote"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-info"/></svg><div><p style="font-size:15px;color:#000">We use the best and most current research and professional practice alongside feedback from our students to make sure course content is relevant to your future career or further studies.</p><p style="font-size:15px;color:#000;margin-top:14px">Therefore, <b>some course content may change over time</b> to reflect changes in the discipline or industry. If a module doesn't run, we'll let you know as soon as possible and help you choose an alternative module.</p></div></div>
   </div>
-  <div><h3 style="font-size:30px;margin-bottom:12px">What will I study in year <span data-out="year">1</span>?</h3>
+  <div><h3 style="font-size:30px;margin-bottom:12px">What will I study in <span data-out="year">year 1</span>?</h3>
     <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
     <h4>Compulsory modules</h4><ul><li>Module 1</li><li>Module 2</li><li>Module 3</li><li>Module 4</li></ul>
   </div>
@@ -568,7 +585,7 @@ body.ov-open .stk { z-index: 130; transform: translate(-50%, 0); visibility: vis
   <div class="krow"><div class="krow__l" id="o-l3">Fee status <button type="button" data-proto="Help: fee status" aria-label="Help with fee status"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-help"/></svg></button></div><div class="pills" role="group" aria-labelledby="o-l3" data-k="fee"><button type="button" class="pill" data-v="UK"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>UK</button><button type="button" class="pill" data-v="EU"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>EU</button><button type="button" class="pill" data-v="International"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>International</button><span class="kcountry">Country for entry requirements: <span data-out="country">United Kingdom</span> · <a href="#" data-proto="Change country">Change</a></span></div></div>
   <hr>
   <div class="kfacts">
-    <div class="kfact" data-ucas-fact><div class="kfact__h">UCAS code <span class="kchip" data-out="ucas">5FAW</span></div></div><div class="kfact" data-direct-note hidden><p class="knote">International students apply directly to us, not through UCAS.</p></div>
+    <div class="kfact" data-ucas-fact><div class="kfact__h">UCAS code <span class="kchip" data-out="ucas">5FAW</span></div></div><div class="kfact" data-direct-note hidden><p class="knote">International students apply directly to us, not through UCAS. <a href="#apply" data-go="apply">How to apply</a></p></div>
     <div class="kfact"><div class="kfact__h">Typical offer <span class="kchip" data-out="offer">104–120 points</span></div><a href="#entry" data-go="entry">See full entry requirements</a></div>
     <div class="kfact"><div class="kfact__h">Fees <span class="kchip" data-out="fee">£9,535 per year</span></div><a href="#cost" data-go="cost">See cost and funding</a></div>
   </div>
@@ -633,45 +650,124 @@ body.ov-open .stk { z-index: 130; transform: translate(-50%, 0); visibility: vis
     "0-1": "H7R4", "1-1": "A4BB", "2-1": "ESKB", "3-1": "N2F8"
   };
 
-  /* Country entry requirements (drop-down version), from port.ac.uk/study/international-students/your-country/<country>
-     (checked 4 December 2026). quals = undergraduate route; found = foundation-year route where the page gives one;
-     english = English language equivalent where the page gives one. */
-  var COUNTRY_REQS = {
-    "Ireland": {
-      quals: [["Irish Leaving Certificate (Higher Level)", "Usually a minimum of H3 H3 H3 H3 H4, in relevant subjects"]]
-    },
-    "France": {
-      quals: [["Baccalauréat Général", "A score of 12.5/20 or higher, in relevant subjects"], ["Option Internationale du Baccalauréat (OIB)", "A score of 11.5/20 or higher"]],
-      english: [["OIB English", "A grade of 12/20 in English from the OIB (depending on the course)"]]
-    },
-    "Germany": {
-      quals: [["Abitur (Zeugnis der Allgemeinen Hochschulreife)", "A score of 2.4, in relevant subjects"]],
-      english: [["Abitur English (Leistungskurs)", "A minimum of 10 (equivalent to IELTS 6.0) or 11 (equivalent to IELTS 6.5), depending on the course"]]
-    },
-    "Spain": {
-      quals: [["Título de Bachillerato", "A grade of 7 or above, in relevant subjects"]],
-      english: [["Título de Bachillerato English", "A minimum of 9 (equivalent to IELTS 6.0)"]]
-    },
-    "India": {
-      quals: [["12 Standard examinations", "An average of 75% or above (State Board) or 70% (Central Board), in relevant subjects"]],
-      english: [["HSC / Standard 12 English", "75% or above (except Punjab and Haryana boards)"]]
-    },
-    "China": {
-      quals: [["Chinese Senior High School Diploma", "Plus one year at a recognised Chinese university"]],
-      found: [["Chinese Senior High School Diploma", "Senior High School Diploma, Specialised College (zhong zhuan) Diploma or High School Graduation Equivalency"]]
-    },
-    "Nigeria": {
-      quals: [["WAEC / NECO", "With WAEC/NECO results you'll usually need a foundation year first"]],
-      found: [["WAEC / NECO", "5 subjects including mathematics and English language, with minimum grades of 1–6 or A–D"]],
-      english: [["WASSCE English", "Grade C6 or above"]]
-    },
-    "United States": {
-      quals: [["High School Diploma", "GPA of 3.0 or above, plus AP tests (4, 4, 4 to 4, 3, 3), ACT composite (27 to 26) or SAT (1200 to 1160 with SAT Subject Tests)"]]
-    }
+  /* Placeholder fees per year. FEES[fee status][study option index][start date index]. Edit here. */
+  var FEES = {
+    UK:            [["£XX,101", "£XX,105"], ["£XX,103", "£XX,107"], ["£XX,102", "£XX,106"], ["£XX,104", "£XX,108"]],
+    EU:            [["£XX,201", "£XX,205"], ["£XX,203", "£XX,207"], ["£XX,202", "£XX,206"], ["£XX,204", "£XX,208"]],
+    International: [["£XX,301", "£XX,305"], ["£XX,303", "£XX,307"], ["£XX,302", "£XX,306"], ["£XX,304", "£XX,308"]]
   };
 
+  /* Country entry requirements (drop-down version), from port.ac.uk/study/international-students/your-country (checked 5 December 2026).
+     quals = undergraduate route; found = foundation-year route where the page gives one; english = local English equivalent;
+     eu = EU member state (EU fees). Countries without quals show a link to their country page instead. */
+  var COUNTRY_REQS = {"Algeria":{"url":"https://www.port.ac.uk/study/international-students/your-country/algeria","quals":[["Baccalauréat","You'll usually need a foundation year first"]],"found":[["Baccalauréat or Baccalauréat Technique/Commercial","A minimum score of 10–11 points (sans mention/passable)"]]},
+    "Angola":{"url":"https://www.port.ac.uk/study/international-students/your-country/angola","quals":[["Ensino Geral Certificado de Habilitações","You'll usually need a foundation year first"]],"found":[["Ensino Geral Certificado de Habilitações","5 subjects at C or above (or equivalent)"]]},
+    "Australia":{"url":"https://www.port.ac.uk/study/international-students/your-country/australia","quals":[["Australian Senior Secondary Certificate of Education (Year 12)","Good grades; an ATAR of around 80 (Queensland overall position 10.00)"],["Foundation programme at a Group of Eight Australian university","Good grades"]]},
+    "Austria":{"url":"https://www.port.ac.uk/study/international-students/your-country/austria","quals":[["Reifeprüfungszeugnis / Maturazeugnis","2.25"]],"english":[["Reifeprüfungszeugnis / Maturazeugnis English (written and oral)","2 (Gut)"]],"eu":true},
+    "Azerbaijan":{"url":"https://www.port.ac.uk/study/international-students/your-country/azerbaijan","quals":[["Orta təhsil haqqında attestat (Secondary School Certificate) plus a recognised foundation programme","An average of 3.5/5.0"],["One year at a recognised Azerbaijani university","An average of good/excellent (3.5/5.0)"]],"found":[["Orta təhsil haqqında attestat","Accepted for entry to a foundation year"]]},
+    "Bahrain":{"url":"https://www.port.ac.uk/study/international-students/your-country/bahrain","quals":[["Secondary school certificate plus one year at a recognised Bahraini university","Strong grades in relevant subjects"],["Secondary school certificate","You'll usually need a foundation year first"]],"found":[["Secondary school certificate","Accepted for entry to a foundation year"]]},
+    "Bangladesh":{"url":"https://www.port.ac.uk/study/international-students/your-country/bangladesh","quals":[["Higher Secondary School Certificate (Year 12)","You'll usually need a foundation year first"]],"found":[["Higher Secondary School Certificate (Year 12), Polytechnic Diploma or 2-year Pass degree","Accepted for entry to a foundation year"]]},
+    "Belgium":{"url":"https://www.port.ac.uk/study/international-students/your-country/belgium","quals":[["Certificat d'Enseignement Secondaire Supérieur","14/20 (65%)"],["Diploma van Secundair Onderwijs","6.5/10"]],"eu":true},
+    "Botswana":{"url":"https://www.port.ac.uk/study/international-students/your-country/botswana","english":[["Botswana Secondary School Certificate","Grade C or above in English"]]},
+    "Brazil":{"url":"https://www.port.ac.uk/study/international-students/your-country/brazil","quals":[["Certificado de Ensino Médio plus ENEM","A minimum of 700 points, with 140 in each component, in relevant subjects"]],"found":[["Certificado de Ensino Médio (without ENEM)","Accepted for entry to a foundation year"]]},
+    "Brunei":{"url":"https://www.port.ac.uk/study/international-students/your-country/brunei","quals":[["Matriculation Certificate","Assessed against the A level tariff for this course"]]},
+    "Bulgaria":{"url":"https://www.port.ac.uk/study/international-students/your-country/bulgaria","quals":[["Diploma za Sredno Obrazovanie","A score of 5.2 to 5.3 including the State Exam, in relevant subjects"]],"english":[["State Maturity Exam in English (English Matura)","A minimum of 5.5"]],"eu":true},
+    "Burundi":{"url":"https://www.port.ac.uk/study/international-students/your-country/burundi","quals":[["Advanced Diploma (12+3)","Accepted (grades set by course)"],["First year of a bachelor's degree from a HERQA-approved university","Accepted (grades set by course)"],["Diplôme d'Etat","You'll usually need a foundation year first"]]},
+    "Cambodia":{"url":"https://www.port.ac.uk/study/international-students/your-country/cambodia","quals":[["Associate Degree","Strong grades in relevant subjects"],["Upper Secondary Education Diploma","You'll usually need a foundation year first"]],"found":[["Upper Secondary Education Diploma (Year 11)","Accepted for entry to a foundation year"]]},
+    "Cameroon":{"url":"https://www.port.ac.uk/study/international-students/your-country/cameroon","quals":[["Cameroon Baccalauréat","11/12 and above"],["Baccalauréat de Technicien","11/12 and above"],["Brevet de Technicien","11/12 and above"],["Cameroon GCE Advanced Levels (Anglophone System)","A minimum of grade C"]],"found":[["Cameroon GCE O Level, Certificat d'Aptitude Professionnelle or Probatoire","Accepted for entry to a foundation year"]],"english":[["Cameroon GCE Ordinary Level","Grade C or above in English"]]},
+    "Canada":{"url":"https://www.port.ac.uk/study/international-students/your-country/canada","quals":[["Ontario Secondary School Diploma","6 Grade 12 U, U/C or M courses, including Grade 12 U English"],["General High School Diploma (Alberta)","An average of at least 65% in 5 acceptable Grade 12 courses"],["Senior Secondary Graduation Diploma (British Columbia)","At least BBBBB in acceptable Grade 12 courses"],["Diplôme d'Etudes Collégiales (DEC, Quebec)","Accepted (grades set by course)"]],"english":[["Ontario Secondary School Diploma English","Grade 10 / 60% or above"]]},
+    "Caribbean":{"url":"https://www.port.ac.uk/study/international-students/your-country/caribbean"},
+    "Chile":{"url":"https://www.port.ac.uk/study/international-students/chile","quals":[["Enseñanza Media","You'll usually need a foundation year first"]],"found":[["Enseñanza Media","Accepted for entry to a foundation year"]]},
+    "China":{"url":"https://www.port.ac.uk/study/international-students/your-country/china","quals":[["Chinese Senior High School Diploma","Plus one year at a recognised Chinese university"]],"found":[["Chinese Senior High School Diploma","Senior High School Diploma, Specialised College (zhong zhuan) Diploma or High School Graduation Equivalency"]]},
+    "Colombia":{"url":"https://www.port.ac.uk/study/international-students/your-country/colombia","quals":[["Examen de Estado Saber 11 (ICFES) with Título de Bachiller Académico or Técnico","80% minimum (grade A)"]],"found":[["Título de Bachiller Académico or Técnico","Accepted for entry to a foundation year"]]},
+    "Côte d'Ivoire":{"url":"https://www.port.ac.uk/study/international-students/your-country/cote-divoire","quals":[["Baccalauréat Général (French)","A score of 12.5/20 or higher"],["Option Internationale du Baccalauréat (OIB)","A score of 11.5/20 or higher"],["Brevet de Technicien Supérieur (BTS)","Accepted (grades set by course)"]],"found":[["Baccalauréat de l'Enseignement Secondaire","Accepted for entry to a foundation year"]]},
+    "Croatia":{"url":"https://www.port.ac.uk/study/international-students/your-country/croatia","quals":[["Svjedodžba o Maturi","A score of 3.8, in relevant subjects"]],"english":[["Svjedodžba o Maturi English (Higher Level)","A minimum of 4 out of 5"]],"eu":true},
+    "Cyprus":{"url":"https://www.port.ac.uk/study/international-students/your-country/cyprus","quals":[["Apolytirion of Lykeion","17.5/20 or above, in relevant subjects"],["Devlet Lise Diplomasi (Northern Cyprus)","Plus one year at a recognised Cyprus university, or a foundation year"]],"english":[["Apolytirion English","A minimum of 16 or 17, depending on the course"]],"eu":true},
+    "Czech Republic":{"url":"https://www.port.ac.uk/study/international-students/your-country/czech-republic","quals":[["Maturita certificate","An average grade of 1.75–2, depending on the course"]],"english":[["Maturita English (extended level)","Grade 2 (IELTS 6.0) or 1 (IELTS 6.5–7.0), depending on the course"]],"eu":true},
+    "Democratic Republic of Congo":{"url":"https://www.port.ac.uk/study/international-students/your-country/democratic-republic-of-congo","quals":[["Certificat/Brevet de Fin d'Etudes Secondaires (CESS)","Accepted (grades set by course)"]]},
+    "Denmark":{"url":"https://www.port.ac.uk/study/international-students/your-country/denmark","quals":[["Højere Handelseksamen (HHX)","Grade 7"]],"english":[["HHX English","Grade 7"]],"eu":true},
+    "Dominican Republic":{"url":"https://www.port.ac.uk/study/international-students/your-country/dominican-republic"},
+    "Ecuador":{"url":"https://www.port.ac.uk/study/international-students/your-country/ecuador","quals":[["Título de Bachiller Académico or Técnico","You'll usually need a foundation year first"]],"found":[["Título de Bachiller Académico or Técnico","15/20 overall"]]},
+    "Egypt":{"url":"https://www.port.ac.uk/study/international-students/your-country/egypt","quals":[["SAT and APs","A combined SAT score of around 1150, plus at least 3 APs from Group A subjects with grades above 3"],["Thanaweya Amma (General Secondary Education Certificate)","You'll usually need a foundation year first"]],"found":[["Thanaweya Amma (General Secondary Education Certificate)","Passed and completed"]]},
+    "Estonia":{"url":"https://www.port.ac.uk/study/international-students/your-country/estonia","quals":[["Gümnaasiumi Lõputunnistus","A score of 4, including 75% in the Riigieksamid, in relevant subjects"]],"eu":true},
+    "Ethiopia":{"url":"https://www.port.ac.uk/study/international-students/your-country/ethiopia","quals":[["Advanced Diploma (12+3)","Accepted (grades set by course)"],["First year of a bachelor's degree from a HERQA-approved university","Accepted (grades set by course)"],["Ethiopian School Leaving Certificate","You'll usually need a foundation year first"]],"found":[["Ethiopian School Leaving Certificate","Accepted for entry to a foundation year"]]},
+    "Finland":{"url":"https://www.port.ac.uk/study/international-students/your-country/finland","quals":[["Ylioppilastutkinto / Studentexamen","Mostly Magna cum laude approbatur (M) in 4 matriculation exams"]],"english":[["Matriculation English exam","Grade 4 (depending on the course)"]],"eu":true},
+    "France":{"url":"https://www.port.ac.uk/study/international-students/your-country/france","quals":[["Baccalauréat Général","A score of 12.5/20 or higher, in relevant subjects"],["Option Internationale du Baccalauréat (OIB)","A score of 11.5/20 or higher"]],"english":[["OIB English","A grade of 12/20 in English from the OIB (depending on the course)"]],"eu":true},
+    "Gabon":{"url":"https://www.port.ac.uk/study/international-students/your-country/gabon","quals":[["Baccalauréat Général (French)","A score of 12.5/20 or higher"],["Option Internationale du Baccalauréat (OIB)","A score of 11.5/20 or higher"],["Baccalauréat (Gabon)","You'll usually need a foundation year first"]],"found":[["Baccalauréat (Gabon)","Accepted for entry to a foundation year"]]},
+    "Germany":{"url":"https://www.port.ac.uk/study/international-students/your-country/germany","quals":[["Abitur (Zeugnis der Allgemeinen Hochschulreife)","A score of 2.4, in relevant subjects"]],"english":[["Abitur English (Leistungskurs)","A minimum of 10 (equivalent to IELTS 6.0) or 11 (equivalent to IELTS 6.5), depending on the course"]],"eu":true},
+    "Ghana":{"url":"https://www.port.ac.uk/study/international-students/your-country/ghana","quals":[["Ordinary National Diploma (OND)","Accepted (grades set by course), for relevant courses"],["SSCE / WASSCE","You'll usually need a foundation year first"]],"found":[["SSCE / WASSCE","Grades 1–6 or A–D in 5 subjects, including mathematics and English language"]],"english":[["WASSCE English","Grade C6 or above"]]},
+    "Greece":{"url":"https://www.port.ac.uk/study/international-students/your-country/greece","quals":[["Apolytirion of Lykeion","16 or above out of 20"],["Network Foundation","60% or higher"]],"eu":true},
+    "Hong Kong":{"url":"https://www.port.ac.uk/study/international-students/your-country/hong-kong","quals":[["HKDSE Diploma","Converted to UCAS tariff points for this course, with subject requirements where relevant"]],"english":[["HKDSE English","Overall 4, with no component below 3 (equivalent to IELTS 6.0)"]]},
+    "Hungary":{"url":"https://www.port.ac.uk/study/international-students/your-country/hungary","quals":[["Érettségi / Matura","A score of 3, in relevant subjects"]],"eu":true},
+    "India":{"url":"https://www.port.ac.uk/study/international-students/your-country/india","quals":[["12 Standard examinations","An average of 75% or above (State Board) or 70% (Central Board), in relevant subjects"]],"english":[["HSC / Standard 12 English","75% or above (except Punjab and Haryana boards)"]]},
+    "Indonesia":{"url":"https://www.port.ac.uk/study/international-students/your-country/indonesia","quals":[["SMA (Year 11 / Year 12)","You'll usually need a foundation year first"]],"found":[["SMA (Year 11)","Completed"]]},
+    "Iran":{"url":"https://www.port.ac.uk/study/international-students/your-country/iran","quals":[["Iranian National University Entrance Examination (Konkur / Peeshdaneshgahe)","Good grades in relevant subjects"],["High School Diploma","You'll usually need a foundation year first"]],"found":[["High School Diploma (3 or 4 years)","Accepted for entry to a foundation year"]]},
+    "Iraq / Kurdistan":{"url":"https://www.port.ac.uk/study/international-students/your-country/iraq-or-kurdistan","quals":[["Adadiyah (Certificate of Preparatory Education)","You'll usually need a foundation year first"]],"found":[["Adadiyah (Certificate of Preparatory Education)","Accepted for entry to a foundation year"]]},
+    "Ireland":{"url":"https://www.port.ac.uk/study/international-students/your-country/republic-of-ireland","quals":[["Irish Leaving Certificate (Higher Level)","Usually a minimum of H3 H3 H3 H3 H4, in relevant subjects"]]},
+    "Italy":{"url":"https://www.port.ac.uk/study/international-students/your-country/italy","quals":[["Esame di Stato","75–80 or above (depending on the course), in relevant subjects"]],"eu":true},
+    "Japan":{"url":"https://www.port.ac.uk/study/international-students/your-country/japan","quals":[["University Entry Licence Examination Certificate (Daigaku Nyugaku Shikaku Kentei)","Accepted (grades set by course)"],["Upper Secondary School (Kōtō-gakkō)","You'll usually need a foundation year first"]],"found":[["Upper Secondary School (Kōtō-gakkō)","Successfully completed"]]},
+    "Jordan":{"url":"https://www.port.ac.uk/study/international-students/your-country/jordan","quals":[["General Secondary School Certificate (Tawjihi)","You'll usually need a foundation year first"]],"found":[["General Secondary School Certificate (Tawjihi)","60% or higher"]]},
+    "Kazakhstan":{"url":"https://www.port.ac.uk/study/international-students/your-country/kazakhstan","quals":[["One completed year of a degree programme in Kazakhstan","Accepted (grades set by course)"],["Attestat o Srednem Obrazovanii","You'll usually need a foundation year first"]],"found":[["Attestat o Srednem Obrazovanii (Certificate of Secondary Education, grade 11)","Accepted for entry to a foundation year"]]},
+    "Kenya":{"url":"https://www.port.ac.uk/study/international-students/your-country/kenya","quals":[["Diploma / Ordinary Diploma / Ordinary Technician Diploma","Accepted (grades set by course)"],["Kenya Certificate of Secondary Education (KCSE)","You'll usually need a foundation year first"]],"found":[["Kenya Certificate of Secondary Education (KCSE)","5 credits including mathematics and English language"]],"english":[["KCSE English","Grade C or above"]]},
+    "Kuwait":{"url":"https://www.port.ac.uk/study/international-students/your-country/kuwait","quals":[["Shahadat al-Thanawia al-A'ama (General Secondary School Certificate)","You'll usually need a foundation year first"]],"found":[["Shahadat al-Thanawia al-A'ama (General Secondary School Certificate)","60% or higher"]]},
+    "Laos":{"url":"https://www.port.ac.uk/study/international-students/your-country/laos","quals":[["Baccalauréat (Upper Secondary School Leaving Certificate)","You'll usually need a foundation year first"]],"found":[["Baccalauréat (Upper Secondary School Leaving Certificate)","Accepted for entry to a foundation year"]]},
+    "Latvia":{"url":"https://www.port.ac.uk/study/international-students/your-country/latvia","quals":[["Atestāts (Certificate of General Secondary Education)","A score of 7.5 or above, with at least 70 in 3 state-level exams"]],"english":[["State Exam English","80% minimum (IELTS 6.0 equivalent) or 90% (IELTS 6.5 equivalent)"]],"eu":true},
+    "Lebanon":{"url":"https://www.port.ac.uk/study/international-students/your-country/lebanon","quals":[["Lebanese Baccalaureate (Shahaadat Al-Bakaalouriya) or Baccalauréat Général","You'll usually need a foundation year first"]],"found":[["Lebanese Baccalaureate (Shahaadat Al-Bakaalouriya) or Baccalauréat Général","Accepted for entry to a foundation year"]]},
+    "Libya":{"url":"https://www.port.ac.uk/study/international-students/your-country/libya","quals":[["Libyan Secondary Education Certificate","You'll usually need a foundation year first"]],"found":[["Libyan Secondary Education Certificate","Accepted for entry to a foundation year"]]},
+    "Lithuania":{"url":"https://www.port.ac.uk/study/international-students/your-country/lithuania","quals":[["Brandos Atestatas","A score of 8, with at least 75 in the State Exam, in relevant subjects"]],"english":[["State Exam English","75 (instead of IELTS 6.0) or 90 (instead of IELTS 6.5)"]],"eu":true},
+    "Luxembourg":{"url":"https://www.port.ac.uk/study/international-students/your-country/luxembourg","quals":[["Diplôme de Fin d'Etudes Secondaires","40"]],"eu":true},
+    "Macau":{"url":"https://www.port.ac.uk/study/international-students/your-country/china/macau","quals":[["Form 5 / Form 6 or Senior Middle 2 / 3","You'll usually need a foundation year first"]],"found":[["Form 5 or Senior Middle 2","Accepted for entry to a foundation year"]]},
+    "Malawi":{"url":"https://www.port.ac.uk/study/international-students/your-country/malawi","quals":[["Malawi School Certificate of Education","You'll usually need a foundation year first"]],"found":[["Malawi School Certificate of Education","5 subjects at grade C or above"]],"english":[["Malawi Secondary School Certificate","Grade 1–6 in English"]]},
+    "Malaysia":{"url":"https://www.port.ac.uk/study/international-students/your-country/malaysia","quals":[["STPM (Sijil Tinggi Persekolahan Malaysia)","At least 3 subjects with strong grades"],["Matrikulasi or UEC","Accepted (grades set by course)"]],"found":[["SPM (Sijil Pelajaran Malaysia) or UEC","Accepted for entry to a foundation year"]],"english":[["SPM English","Grade B+ or higher, or CEFR B2"]]},
+    "Malta":{"url":"https://www.port.ac.uk/study/international-students/your-country/malta","quals":[["Advanced Matriculation Certificate","Grade B in 2 advanced level subjects, plus grade C in 3 intermediate level subjects"]],"english":[["Secondary Education Certificate English","Grades 1–5 (or Intermediate/Advanced Matriculation English at grade C or above)"]],"eu":true},
+    "Mauritius":{"url":"https://www.port.ac.uk/study/international-students/your-country/mauritius","quals":[["Brevet d'Aptitude Professionnelle","You'll usually need a foundation year first"]],"found":[["Brevet d'Aptitude Professionnelle","Accepted for entry to a foundation year"]]},
+    "Mexico":{"url":"https://www.port.ac.uk/study/international-students/your-country/mexico","quals":[["Bachillerato Tecnológico/Técnico","A minimum of 8/10"]],"found":[["Bachillerato Tecnológico/Técnico","Below 8/10"]]},
+    "Morocco":{"url":"https://www.port.ac.uk/study/international-students/your-country/morocco","quals":[["Moroccan Baccalauréat","A GPA of 15 or above, in relevant subjects"]]},
+    "Myanmar":{"url":"https://www.port.ac.uk/study/international-students/your-country/myanmar","quals":[["Associate Degree / Diploma from a local college or university","Accepted (grades set by course)"],["Matriculation Examination","You'll usually need a foundation year first"]],"found":[["Matriculation Examination","Accepted for entry to a foundation year"]]},
+    "Namibia":{"url":"https://www.port.ac.uk/study/international-students/your-country/namibia","english":[["Namibia Senior Secondary Certificate (Ordinary/Higher Level) English","Grade C or grade 3 or above"]]},
+    "Nepal":{"url":"https://www.port.ac.uk/study/international-students/your-country/nepal","quals":[["Higher Secondary School Certificate (Year 12)","A GPA of 2.8 or above"]],"found":[["General Secondary School Certificate","60% or above"]]},
+    "Netherlands":{"url":"https://www.port.ac.uk/study/international-students/your-country/netherlands","quals":[["VWO (Voorbereidend Wetenschappelijk Onderwijs)","A score of 7, in relevant subjects"]],"english":[["VWO English","Grade 8 or above"]],"eu":true},
+    "New Zealand":{"url":"https://www.port.ac.uk/study/international-students/your-country/new-zealand","quals":[["NCEA Level 3","Merit and Excellence grades in relevant subjects"]]},
+    "Nigeria":{"url":"https://www.port.ac.uk/study/international-students/your-country/nigeria","quals":[["WAEC / NECO","You'll usually need a foundation year first"]],"found":[["WAEC / NECO","5 subjects including mathematics and English language, with minimum grades of 1–6 or A–D"]],"english":[["WASSCE English","Grade C6 or above"]]},
+    "Norway":{"url":"https://www.port.ac.uk/study/international-students/your-country/norway","quals":[["Vitnemål fra den Videregående Skole","An average grade of 3.75 or above"]],"english":[["Vitnemål English examination","Grade 4 or above (depending on the course)"]]},
+    "Oman":{"url":"https://www.port.ac.uk/study/international-students/your-country/oman","quals":[["Secondary School Certificate","You'll usually need a foundation year first"]],"found":[["Secondary School Certificate","Accepted for entry to a foundation year"]]},
+    "Pakistan":{"url":"https://www.port.ac.uk/study/international-students/your-country/pakistan","quals":[["Pre-Engineering or Medical Intermediate (Year 12)","Over 80% (direct entry depends on the course)"]],"found":[["Secondary School Certificate (Year 10)","Accepted for entry to a foundation year"]]},
+    "Panama":{"url":"https://www.port.ac.uk/study/international-students/your-country/panama","quals":[["Bachillerato / Bachiller","You'll usually need a foundation year first"]],"found":[["Bachillerato / Bachiller","Accepted for entry to a foundation year"]]},
+    "Peru":{"url":"https://www.port.ac.uk/study/international-students/your-country/peru","quals":[["Certificado de Educación Secundaria Común Completa plus Título de Profesional Técnico / Título de Técnico","13/20 (subject to admissions tutor approval)"]],"found":[["Certificado de Educación Secundaria Común Completa","Accepted for entry to a foundation year"]]},
+    "Philippines":{"url":"https://www.port.ac.uk/study/international-students/your-country/philippines","quals":[["Senior High School (Arts/Sports) Certificate or local Diploma","You'll usually need a foundation year first"]],"found":[["Senior High School (Arts/Sports) Certificate or local Diploma","Accepted for entry to a foundation year"]]},
+    "Poland":{"url":"https://www.port.ac.uk/study/international-students/your-country/poland","quals":[["Świadectwo Dojrzałości / Matura","65%, in relevant subjects"]],"english":[["Matura English (extended level)","65% minimum, or 75% for courses with a higher requirement"]],"eu":true},
+    "Portugal":{"url":"https://www.port.ac.uk/study/international-students/your-country/portugal","quals":[["Certificado de Fim de Estudos Secundários","14, in relevant subjects"]],"eu":true},
+    "Qatar":{"url":"https://www.port.ac.uk/study/international-students/your-country/qatar","quals":[["Academic Bridge Programme","Accepted (grades set by course)"],["Year 1 in a relevant subject at a recognised Qatari institution","Accepted (grades set by course)"],["Secondary School Certificate","You'll usually need a foundation year first"]],"found":[["Secondary School Certificate","Accepted for entry to a foundation year"]]},
+    "Romania":{"url":"https://www.port.ac.uk/study/international-students/your-country/romania","quals":[["Diploma de Bacalaureat","An average grade of 8, in relevant subjects"]],"english":[["Diploma de Bacalaureat English","6/10"]],"eu":true},
+    "Russia":{"url":"https://www.port.ac.uk/study/international-students/your-country/russia","quals":[["Attestat plus one year at a recognised Russian university","Strong grades in relevant subjects"],["Attestat","You'll usually need a foundation year first"]],"found":[["Attestat","Accepted for entry to a foundation year"]]},
+    "Rwanda":{"url":"https://www.port.ac.uk/study/international-students/your-country/rwanda","quals":[["Rwanda O-Level Certificate or Diplôme de Fin d'Etudes Secondaires","You'll usually need a foundation year first"]],"found":[["Rwanda O-Level Certificate or Diplôme de Fin d'Etudes Secondaires","Accepted for entry to a foundation year"]]},
+    "Saudi Arabia":{"url":"https://www.port.ac.uk/study/international-students/your-country/saudi-arabia","quals":[["General Secondary School Certificate (Thanawiya / Tawjihiyah)","You'll usually need a foundation year first"]],"found":[["General Secondary School Certificate (Thanawiya / Tawjihiyah)","A 60% pass"]]},
+    "Senegal":{"url":"https://www.port.ac.uk/study/international-students/your-country/senegal","quals":[["Baccalauréat Général (French)","A score of 12.5/20 or higher"],["Option Internationale du Baccalauréat (OIB)","A score of 11.5/20 or higher"],["Brevet de Technicien Supérieur (BTS)","Accepted (grades set by course)"]]},
+    "Singapore":{"url":"https://www.port.ac.uk/study/international-students/your-country/singapore"},
+    "Slovakia":{"url":"https://www.port.ac.uk/study/international-students/your-country/slovakia","quals":[["Maturita certificate","An average grade of 1.75 to 2, depending on the course"]],"english":[["Maturita English","Grade 2 or above"]],"eu":true},
+    "Slovenia":{"url":"https://www.port.ac.uk/study/international-students/your-country/slovenia","quals":[["General Matura","4.25"]],"eu":true},
+    "South Africa":{"url":"https://www.port.ac.uk/study/international-students/your-country/south-africa","quals":[["National Senior Certificate (with matriculation endorsement)","Grades vary by course (77766 equals AAA)"]],"found":[["National School Certificate","Accepted for entry to a foundation year"]],"english":[["National Senior Certificate English (First Language / Home Language)","Grade C or above"]]},
+    "South Korea":{"url":"https://www.port.ac.uk/study/international-students/your-country/korea---south"},
+    "Spain":{"url":"https://www.port.ac.uk/study/international-students/your-country/spain","quals":[["Título de Bachillerato","A grade of 7 or above, in relevant subjects"]],"english":[["Título de Bachillerato English","A minimum of 9 (equivalent to IELTS 6.0)"]],"eu":true},
+    "Sri Lanka":{"url":"https://www.port.ac.uk/study/international-students/your-country/sri-lanka"},
+    "Sudan":{"url":"https://www.port.ac.uk/study/international-students/your-country/sudan","quals":[["Diploma from a higher education institution","Completed"],["Sudanese School Certificate","You'll usually need a foundation year first"]],"found":[["Sudanese School Certificate","Completed"]]},
+    "Sweden":{"url":"https://www.port.ac.uk/study/international-students/your-country/sweden","quals":[["Avgångsbetyg / Slutbetyg från Gymnasieskola or Högskoleförberedande Examen","An average of VG"]],"english":[["Gymnasieskolan / Högskoleförberedande Examen English 6","Grade C (15/20) or better, depending on the course"]],"eu":true},
+    "Switzerland":{"url":"https://www.port.ac.uk/study/international-students/your-country/switzerland","quals":[["Maturitätszeugnis / Certificat de Maturité / Attestato di Maturità","4.2"]]},
+    "Taiwan":{"url":"https://www.port.ac.uk/study/international-students/your-country/taiwan","quals":[["Senior High School Certificate","You'll usually need a foundation year first"]],"found":[["Senior High School Certificate","Accepted for entry to a foundation year"]]},
+    "Tanzania":{"url":"https://www.port.ac.uk/study/international-students/your-country/tanzania","quals":[["East African Advanced Certificate of Education (EAACE) or COHSC","A minimum of 3 subjects equivalent to A levels"],["National Form VI Examination or Diploma","A minimum 'C' credit overall"]],"found":[["East African Certificate of Education (EACE) or COSC","Credit in at least 5 subjects including English and maths"]],"english":[["EACE or Tanzania Certificate of Secondary Education","Grade C in English"]]},
+    "Thailand":{"url":"https://www.port.ac.uk/study/international-students/your-country/thailand","quals":[["Mathayom 5","You'll usually need a foundation year first"]],"found":[["Mathayom 5","A minimum GPA of 3.0"]]},
+    "Türkiye":{"url":"https://www.port.ac.uk/turkey","quals":[["Devlet Lise Diplomasi or Lise Bitirme Diplomasi","More than 4/5 or 70%, in relevant subjects"]],"found":[["Devlet Lise Diplomasi or Lise Bitirme Diplomasi","Less than 4/5 or 70%"]]},
+    "UAE":{"url":"https://www.port.ac.uk/study/international-students/your-country/uae","quals":[["Secondary School Certificate","You'll usually need a foundation year first"]],"found":[["Secondary School Certificate","Accepted for entry to a foundation year"]]},
+    "Uganda":{"url":"https://www.port.ac.uk/study/international-students/your-country/uganda","quals":[["COHSC, Higher National Diploma or UACE","At least 3 subjects equivalent to A levels, in relevant subjects"]],"found":[["EACE, COSC or UCE","A credit in at least 5 subjects, including English and maths"]],"english":[["EACE, COSC or UCE","Grade C / 1–6 in English"]]},
+    "Ukraine":{"url":"https://www.port.ac.uk/study/international-students/your-country/ukraine","quals":[["Attestat plus one year at a recognised Ukrainian university, or a foundation course","Strong grades in relevant subjects"],["Attestat","You'll usually need a foundation year first"]],"found":[["Attestat","Accepted for entry to a foundation year"]]},
+    "United States":{"url":"https://www.port.ac.uk/study/international-students/your-country/united-states","quals":[["High School Diploma","GPA of 3.0 or above, plus AP tests (4, 4, 4 to 4, 3, 3), ACT composite (27 to 26) or SAT (1200 to 1160 with SAT Subject Tests)"]]},
+    "Venezuela":{"url":"https://www.port.ac.uk/study/international-students/your-country/venezuela","quals":[["Recognised foundation course or post-secondary diploma after the Bachillerato","A score above 6"],["Técnico Superior Universitario","Accepted (grades set by course)"],["Título de Bachiller","You'll usually need a foundation year first"]],"found":[["Título de Bachiller","Accepted for entry to a foundation year"]]},
+    "Vietnam":{"url":"https://www.port.ac.uk/study/international-students/your-country/vietnam","quals":[["Year 11","You'll usually need a foundation year first"]],"found":[["Year 11","An overall GPA of 6.5 or above"]]},
+    "Zambia":{"url":"https://www.port.ac.uk/study/international-students/your-country/zambia","quals":[["School Certificate / General Certificate of Education","You'll usually need a foundation year first"]],"found":[["School Certificate / General Certificate of Education","6 subjects at grade C or above"]],"english":[["Zambia School Certificate","Grade C or above in English"]]},
+    "Zimbabwe":{"url":"https://www.port.ac.uk/study/international-students/your-country/zimbabwe","quals":[["School Certificate / General Certificate of Education","You'll usually need a foundation year first"]],"found":[["School Certificate / General Certificate of Education","6 subjects at grade C or above"]],"english":[["Zimbabwe General Certificate of Education (Ordinary Level)","Grade C or above in English"]]}};
+
   var STUDY = ["3 years full-time", "4 years with a work placement", "4 years with a foundation year", "5 years with a foundation year and work placement"], SHORT = ["3 years full time", "4 years with placement", "4 years with foundation year", "5 years with foundation and placement"];
-  var state = { study: 0, start: 0, fee: "UK", country: "United Kingdom" };
+  var state = { study: 0, start: 0, fee: "UK", country: "United Kingdom", year: "1" };
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
   function live() { return V === "a" ? (state.fee === "UK" ? "uk" : "out") : (state.country === "United Kingdom" ? "uk" : "out"); }
   function live3() { return state.fee === "UK" ? "uk" : (state.fee === "EU" ? "eu" : "out"); } // Cost and funding: UK / EU / outside the UK and EU (A only)
@@ -682,7 +778,16 @@ body.ov-open .stk { z-index: 130; transform: translate(-50%, 0); visibility: vis
   function isIntl() { return V === "a" ? state.fee === "International" : !ukOrIreland(); }
   // International Baccalaureate only shows for students outside the UK (A: EU or outside; B: not UK or Ireland)
   function showIB() { return V === "a" ? state.fee !== "UK" : !ukOrIreland(); }
-  var feesA = { UK: "£9,535 per year", EU: "£14,450 per year", International: "£20,950 per year" };
+  function feeStatus() {
+    if (V === "a") return state.fee;
+    if (ukOrIreland()) return "UK";
+    return COUNTRY_REQS[state.country] && COUNTRY_REQS[state.country].eu ? "EU" : "International";
+  }
+  function feeFor(status) { return FEES[status][state.study][state.start]; }
+  // Course structure year tabs for each study option
+  var YEAR_TABS = [["1", "2", "3"], ["1", "2", "3", "P"], ["F", "1", "2", "3"], ["F", "1", "2", "3", "P"]];
+  var YEAR_LABEL = { F: "Foundation year", P: "Placement year", "1": "Year 1", "2": "Year 2", "3": "Year 3" };
+  var YEAR_HEAD = { F: "the foundation year", P: "the placement year", "1": "year 1", "2": "year 2", "3": "year 3" };
 
   function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
   function fd(name) { return '<a class="whitechip" href="#" data-proto="Further details: ' + esc(name) + '" style="font-family:var(--font-display);font-size:14px">Further details</a>'; }
@@ -695,11 +800,22 @@ body.ov-open .stk { z-index: 130; transform: translate(-50%, 0); visibility: vis
     var intlCountry = V === "b" && !ukOrIreland();
     var region = V === "a" ? (state.fee === "UK" ? "UNITED KINGDOM" : (state.fee === "EU" ? "EUROPEAN UNION" : "INTERNATIONAL"))
                            : (state.country === "Other country" ? "INTERNATIONAL" : state.country.toUpperCase());
+    var ib = row("International Baccalaureate", (F ? "32" : "27") + " UCAS tariff points to include a Higher Level subject", fd("International Baccalaureate"));
+    var ielts = row("IELTS", F ? "5.5 with no component score below 5.5" : "6.0 with no component score below 5.5");
     var h = "";
+    // Pills version, outside the UK: IB, a link to country requirements and IELTS only
+    if (V === "a" && state.fee !== "UK") {
+      h = "<h3>" + esc(region) + "</h3>" + ib +
+        row("Your country", '<a href="https://www.port.ac.uk/study/international-students/your-country" target="_blank" rel="noopener">See requirements for your country</a>') +
+        "<h3>English language requirements</h3>" + ielts;
+      document.querySelectorAll(".reqs").forEach(function (el) { el.innerHTML = h; });
+      return;
+    }
     if (!F) h += '<div class="req"><b>UCAS points</b><span class="darkchip">104-120 points from 3 A Levels or equivalent</span><a href="#" data-proto="Calculate your UCAS points">Calculate your UCAS points</a></div>';
     h += "<h3>" + esc(region) + "</h3>";
-    if (C) h += rows(F && C.found ? C.found : C.quals);
-    if (V === "b" && state.country === "Other country") h += row("Your country", 'Requirements depend on where you studied. <a href="https://www.port.ac.uk/study/international-students" target="_blank" rel="noopener">Find your country on our international students page</a>');
+    if (C && C.quals) h += rows(F && C.found ? C.found : C.quals);
+    else if (C) h += row("Your country", 'We look at qualifications from ' + esc(state.country) + ' individually. <a href="' + C.url + '" target="_blank" rel="noopener">See requirements for students from ' + esc(state.country) + '</a>');
+    if (V === "b" && state.country === "Other country") h += row("Your country", 'Requirements depend on where you studied. <a href="https://www.port.ac.uk/study/international-students/your-country" target="_blank" rel="noopener">Find your country on our international students page</a>');
     if (F) {
       h += row("A Level", "32 points at A level, or equivalent");
       if (!intlCountry) h += row("Access to HE Diploma", "Pass the Access to HE Diploma.") + row("T levels", "Pass (D or E in the Core)");
@@ -709,12 +825,23 @@ body.ov-open .stk { z-index: 130; transform: translate(-50%, 0); visibility: vis
         '<div class="req"><b>BTECs</b><span><a class="whitechip" href="#" data-proto="View all BTEC Qualification types">View all BTEC Qualification types</a></span><a href="#" data-proto="How to work out your BTEC UCAS points">How to work out your BTEC UCAS points</a></div>' +
         row("T levels", "Merit", fd("T levels"));
     }
-    if (showIB()) h += row("International Baccalaureate", (F ? "32" : "27") + " UCAS tariff points to include a Higher Level subject", fd("International Baccalaureate"));
+    if (showIB()) h += ib;
     if (!F && !intlCountry) h += row("GCSE", "GCSE English and mathematics at grade C/4 or above", fd("GCSE"));
     h += "<h3>English language requirements</h3>";
     if (intlCountry && C) h += rows(C.english);
-    h += row("IELTS", F ? "5.5 with no component score below 5.5" : "6.0 with no component score below 5.5");
+    h += ielts;
     document.querySelectorAll(".reqs").forEach(function (el) { el.innerHTML = h; });
+  }
+
+  function renderYears() {
+    var tabs = YEAR_TABS[state.study];
+    if (tabs.indexOf(state.year) < 0) state.year = "1";
+    document.querySelectorAll("[data-years]").forEach(function (tl) {
+      var cur = Array.prototype.map.call(tl.querySelectorAll("button"), function (b) { return b.getAttribute("data-y"); }).join();
+      if (cur !== tabs.join()) tl.innerHTML = tabs.map(function (y) { return '<button type="button" role="tab" aria-selected="false" data-y="' + y + '">' + YEAR_LABEL[y] + "</button>"; }).join("");
+      tl.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-selected", String(b.getAttribute("data-y") === state.year)); });
+    });
+    document.querySelectorAll("[data-out=year]").forEach(function (el) { el.textContent = YEAR_HEAD[state.year]; });
   }
 
   function render(source) {
@@ -741,9 +868,13 @@ body.ov-open .stk { z-index: 130; transform: translate(-50%, 0); visibility: vis
     document.querySelectorAll("[data-out=study]").forEach(function (el) { el.textContent = STUDY[state.study]; });
     document.querySelectorAll("[data-out=start]").forEach(function (el) { el.textContent = document.querySelector("[data-startlabel='" + state.start + "']").textContent; });
     document.querySelectorAll("[data-out=country]").forEach(function (el) { el.textContent = countryLabel(); });
-    document.querySelectorAll("[data-out=fee]").forEach(function (el) { el.textContent = V === "a" ? feesA[state.fee] : (live() === "uk" ? "£9,275" : "£20,950"); });
-    var feeKey = V === "a" ? state.fee : (live() === "uk" ? "UK" : "International");
-    document.querySelectorAll(".fee").forEach(function (f) { f.classList.toggle("is-on", f.getAttribute("data-fee") === feeKey); });
+    var feeKey = feeStatus();
+    document.querySelectorAll("[data-out=fee]").forEach(function (el) { el.textContent = feeFor(feeKey) + (V === "a" ? " per year" : ""); });
+    document.querySelectorAll(".fee").forEach(function (f) {
+      var k = f.getAttribute("data-fee"), v = f.querySelector(".fee__v");
+      f.classList.toggle("is-on", k === feeKey);
+      if (v && FEES[k]) v.textContent = feeFor(k) + "/year";
+    });
 
     // UCAS code for this study option + start date; none for international students (they apply directly)
     var code = UCAS_CODES[state.study + "-" + state.start], intl = isIntl();
@@ -761,6 +892,7 @@ body.ov-open .stk { z-index: 130; transform: translate(-50%, 0); visibility: vis
       el.textContent = isFoundation() ? "32 points" : el._orig;
     });
     renderReqs();
+    renderYears();
     setAnchorsTop();
 
     // brief "Updated" tag on the sections that changed because of a choice made somewhere else
@@ -832,8 +964,9 @@ body.ov-open .stk { z-index: 130; transform: translate(-50%, 0); visibility: vis
   // "Change your course option" → drawer / lightbox (close on click outside, close button or Esc)
   // Drawer: drops down from behind the sticky course bar, which stays on top.
   var ov = document.querySelector(".ov"), opener = null;
+  function setExpanded(v) { document.querySelectorAll("[data-open-ov]").forEach(function (b) { b.setAttribute("aria-expanded", String(v)); }); }
   function openOv(btn) {
-    opener = btn;
+    opener = btn; setExpanded(true);
     if (ov.classList.contains("ov--drawer")) ov.style.setProperty("--stk-bottom", stkBottom() + "px");
     ov.hidden = false; document.body.classList.add("no-scroll", "ov-open");
     ov.classList.remove("is-opening"); void ov.offsetWidth; ov.classList.add("is-opening");
@@ -841,10 +974,14 @@ body.ov-open .stk { z-index: 130; transform: translate(-50%, 0); visibility: vis
   }
   function closeOv(refocus) {
     if (!ov || ov.hidden) return;
-    ov.hidden = true; document.body.classList.remove("no-scroll", "ov-open");
+    ov.hidden = true; document.body.classList.remove("no-scroll", "ov-open"); setExpanded(false);
     if (refocus !== false && opener) opener.focus({ preventScroll: true });
   }
-  document.querySelectorAll("[data-open-ov]").forEach(function (b) { b.addEventListener("click", function () { openOv(b); }); });
+  // "Change your course option" toggles the panel: a second click closes it, like the close button
+  document.querySelectorAll("[data-open-ov]").forEach(function (b) {
+    b.setAttribute("aria-expanded", "false");
+    b.addEventListener("click", function () { if (ov && !ov.hidden) { opener = b; closeOv(); } else openOv(b); });
+  });
   if (ov) {
     ov.querySelector(".ov__scrim").addEventListener("click", function () { closeOv(); });
     ov.querySelector(".ov__x").addEventListener("click", function () { closeOv(); });
@@ -859,12 +996,11 @@ body.ov-open .stk { z-index: 130; transform: translate(-50%, 0); visibility: vis
     });
   }
 
-  // Year tabs in Course structure
+  // Year tabs in Course structure (tabs depend on the study option)
   document.querySelectorAll("[data-years]").forEach(function (tl) {
     tl.addEventListener("click", function (e) {
       var b = e.target.closest("button"); if (!b) return;
-      tl.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-selected", String(x === b)); });
-      document.querySelectorAll("[data-out=year]").forEach(function (el) { el.textContent = b.getAttribute("data-y"); });
+      state.year = b.getAttribute("data-y"); renderYears();
     });
   });
 
