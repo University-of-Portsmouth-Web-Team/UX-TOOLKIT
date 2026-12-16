@@ -4,18 +4,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>UX Toolkit – University of Portsmouth</title>
-<meta name="description" content="The UX team's directory of research prototypes, design variants and session tools.">
+<meta name="description" content="The UX team's directory of research prototypes, design variants and research tools.">
 <meta name="theme-color" content="#1E1B4B">
 <!--
-  Typeface: Encode Sans (design.md §4.1, proposed body face, installed in Figma).
-  One variable family is used in two widths: expanded (font-stretch 125%) for
-  headings, echoing the Encode Sans Expanded headings of the current site, and
-  normal width for body text. If the venue is offline the page falls back to
-  the system sans-serif and keeps working.
+  Typefaces: per "Website fonts (main + fallback) | Website redesign 2025 26"
+  (Confluence, draft / TBC with the UX team).
+    · Headings: Calmetta Bold 700 (Dalton Maag, via Adobe Fonts kit jyl3knw).
+      Calmetta only has Light/Regular/Bold/XBold: no 500, 600 or italics.
+    · Body: Open Sans 400 / 600 / 700 (+ italic 400). TBD, may become Calmetta.
+    · UI elements (buttons, labels, nav, tabs, tags): undecided, Calmetta or
+      Open Sans. Set in one place via --font-family-ui below.
+    · Fallback: Segoe UI, then each device's system font.
+  If the venue is offline the page falls back to the system stack and keeps working.
 -->
+<link rel="preconnect" href="https://use.typekit.net" crossorigin>
+<link rel="preconnect" href="https://p.typekit.net" crossorigin>
+<link rel="stylesheet" href="https://use.typekit.net/jyl3knw.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Encode+Sans:wdth,wght@75..125,400..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <style>
 /* =====================================================================
    TOKENS — taken from design.md v0.2.0
@@ -84,8 +91,15 @@
   --uop-radius-xl: 1rem;
   --uop-radius-pill: 999px;
 
-  /* Type. Sizes are stand-ins: the target ramp in §4.2 is still undecided. */
-  --font: "Encode Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  /* Type. Families and weights from the "Website fonts (main + fallback)" page.
+     Sizes are stand-ins: the target ramp in §4.2 is still undecided. */
+  --font-fallback: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-family-heading: "calmetta", var(--font-fallback);
+  --font-family-body: "Open Sans", var(--font-fallback);   /* TBD: may become calmetta */
+  --font-family-ui: var(--font-family-heading);            /* Undecided: heading or body font */
+  --font-weight-regular: 400;
+  --font-weight-semibold: 600;  /* Open Sans only - Calmetta has no 600 */
+  --font-weight-bold: 700;
   --measure: 68ch;
 
   /* Layout (§7 is undecided; a single contained column is used here) */
@@ -103,14 +117,15 @@ body {
   margin: 0;
   background: var(--uop-color-surface);
   color: var(--uop-color-text-primary);
-  font-family: var(--font);
+  font-family: var(--font-family-body);
   font-size: 1.0625rem;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 }
 
 h1, h2, h3, h4 {
-  font-stretch: 125%;
+  font-family: var(--font-family-heading);
+  font-weight: var(--font-weight-bold);
   line-height: 1.15;
   margin: 0;
   letter-spacing: -0.005em;
@@ -130,7 +145,7 @@ a:hover { color: var(--uop-color-link-hover); text-decoration-thickness: 2px; }
   position: absolute; left: var(--uop-space-l); top: -10rem;
   background: var(--uop-color-text-primary); color: var(--uop-color-text-inverse);
   padding: var(--uop-space-m) var(--uop-space-l); border-radius: var(--uop-radius-m);
-  font-weight: 700; z-index: 10;
+  font-family: var(--font-family-ui); font-weight: var(--font-weight-bold); z-index: 10;
 }
 .skip:focus { top: calc(env(safe-area-inset-top, 0px) + var(--uop-space-l)); color: var(--uop-color-text-inverse); }
 
@@ -146,7 +161,7 @@ a:hover { color: var(--uop-color-link-hover); text-decoration-thickness: 2px; }
   padding-top: var(--uop-space-l); padding-bottom: var(--uop-space-l);
 }
 .masthead p { margin: 0; font-size: 0.9375rem; color: var(--uop-color-text-secondary); }
-.masthead strong { color: var(--uop-color-text-primary); font-stretch: 125%; font-weight: 700; }
+.masthead strong { color: var(--uop-color-text-primary); font-family: var(--font-family-heading); font-weight: var(--font-weight-bold); }
 
 /* ---------- Intro + directory board ---------- */
 .intro {
@@ -161,14 +176,14 @@ a:hover { color: var(--uop-color-link-hover); text-decoration-thickness: 2px; }
 }
 .intro h1 {
   font-size: clamp(2.5rem, 7vw, 4.25rem);
-  font-weight: 800;
-  font-stretch: 125%;
+  font-weight: var(--font-weight-bold);
   line-height: 1;
   letter-spacing: -0.02em;
   margin-bottom: var(--uop-space-xl);
 }
 .intro .lead {
   font-size: clamp(1.125rem, 2vw, 1.25rem);
+  font-weight: var(--font-weight-semibold); /* Tagline / lead: Open Sans SemiBold */
   line-height: 1.55;
   max-width: 38ch;
   margin: 0 0 var(--uop-space-l);
@@ -191,7 +206,7 @@ a:hover { color: var(--uop-color-link-hover); text-decoration-thickness: 2px; }
   border-bottom: 2px solid var(--uop-navy-400);
   display: flex; justify-content: space-between; gap: var(--uop-space-l);
 }
-.board h2 span { font-stretch: 100%; font-weight: 500; color: var(--uop-navy-100); }
+.board h2 span { font-family: var(--font-family-body); font-weight: var(--font-weight-regular); color: var(--uop-navy-100); }
 .board ol { list-style: none; margin: 0; padding: 0; }
 .board li + li { border-top: 1px solid var(--uop-navy-400); }
 .board a {
@@ -211,8 +226,8 @@ a:hover { color: var(--uop-color-link-hover); text-decoration-thickness: 2px; }
 .board a:active { background: var(--uop-navy-300); }
 .board a:focus-visible { outline-color: var(--uop-pink-pale-500); outline-offset: 0; }
 .board .swatch { width: 0.875rem; height: 0.875rem; border-radius: var(--uop-radius-xs); }
-.board .dest { font-stretch: 112%; font-weight: 600; font-size: 1.0625rem; line-height: 1.3; }
-.board .dest small { display: block; font-stretch: 100%; font-weight: 400; font-size: 0.875rem; color: var(--uop-navy-100); }
+.board .dest { font-family: var(--font-family-ui); font-weight: var(--font-weight-bold); font-size: 1.0625rem; line-height: 1.3; }
+.board .dest small { display: block; font-family: var(--font-family-body); font-weight: var(--font-weight-regular); font-size: 0.875rem; color: var(--uop-navy-100); }
 .board .count {
   font-variant-numeric: tabular-nums; font-size: 0.875rem; color: var(--uop-navy-100); white-space: nowrap;
 }
@@ -229,7 +244,7 @@ a:hover { color: var(--uop-color-link-hover); text-decoration-thickness: 2px; }
   padding: var(--uop-space-xl) 0;
 }
 .find .wrap { display: flex; flex-wrap: wrap; align-items: end; gap: var(--uop-space-m) var(--uop-space-xl); }
-.find label { display: block; font-weight: 600; margin-bottom: var(--uop-space-xs); }
+.find label { display: block; font-family: var(--font-family-ui); font-weight: var(--font-weight-bold); margin-bottom: var(--uop-space-xs); }
 .find .field { flex: 1 1 22rem; max-width: 34rem; }
 .find input {
   width: 100%;
@@ -250,7 +265,7 @@ main { padding-bottom: var(--uop-space-6xl); }
 .area { padding-top: clamp(var(--uop-space-3xl), 6vw, var(--uop-space-5xl)); }
 .area-head { display: flex; align-items: center; gap: var(--uop-space-m); margin-bottom: var(--uop-space-s); }
 .area-head .swatch { width: 1.25rem; height: 1.25rem; border-radius: var(--uop-radius-xs); flex: none; }
-.area h2 { font-size: clamp(1.625rem, 3.5vw, 2.25rem); font-weight: 750; }
+.area h2 { font-size: clamp(1.625rem, 3.5vw, 2.25rem); }
 .area > .wrap > p { max-width: var(--measure); color: var(--uop-color-text-secondary); margin: 0 0 var(--uop-space-xl); }
 
 .session { margin-top: var(--uop-space-2xl); }
@@ -259,10 +274,10 @@ main { padding-bottom: var(--uop-space-6xl); }
   padding: var(--uop-space-m) 0;
   border-top: 3px solid var(--uop-color-text-primary);
 }
-.session h3 { font-size: 1.375rem; font-weight: 700; }
+.session h3 { font-size: 1.375rem; }
 .pill {
   display: inline-block;
-  font-size: 0.8125rem; font-weight: 700; line-height: 1;
+  font-family: var(--font-family-ui); font-size: 0.8125rem; font-weight: var(--font-weight-bold); line-height: 1;
   padding: var(--uop-space-xs) var(--uop-space-m);
   border-radius: var(--uop-radius-pill);
   background: var(--uop-yellow-500); color: var(--uop-color-text-primary);
@@ -276,12 +291,12 @@ main { padding-bottom: var(--uop-space-6xl); }
   margin-top: var(--uop-space-m);
 }
 .group h4 {
-  font-size: 1.0625rem; font-weight: 700;
+  font-size: 1.0625rem;
   display: flex; justify-content: space-between; align-items: baseline; gap: var(--uop-space-m);
   padding-bottom: var(--uop-space-s);
   border-bottom: 1px solid var(--uop-color-border-strong);
 }
-.group h4 span { font-stretch: 100%; font-weight: 400; font-size: 0.875rem; color: var(--uop-color-text-secondary); }
+.group h4 span { font-family: var(--font-family-body); font-weight: var(--font-weight-regular); font-size: 0.875rem; color: var(--uop-color-text-secondary); }
 .group .about { margin: var(--uop-space-s) 0 0; font-size: 0.9375rem; color: var(--uop-color-text-secondary); }
 .items { list-style: none; margin: var(--uop-space-xs) 0 0; padding: 0; }
 .items a {
@@ -291,7 +306,7 @@ main { padding-bottom: var(--uop-space-6xl); }
   margin: 0 calc(var(--uop-space-m) * -1);
   border-radius: var(--uop-radius-m);
   text-decoration: none;
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
   line-height: 1.35;
 }
 .items a .t { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
@@ -299,31 +314,6 @@ main { padding-bottom: var(--uop-space-6xl); }
 .items a:hover .t { text-decoration-thickness: 2px; }
 .items a:active { background: var(--uop-color-surface-brand); }
 .items li + li { border-top: 1px solid var(--uop-color-surface-alt); }
-
-/* Featured tool tile (top-level tools such as the wheel) */
-.tools { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr)); gap: var(--uop-space-xl); }
-.tool {
-  background: var(--uop-color-surface-brand);
-  border-radius: var(--uop-radius-l);
-  padding: var(--uop-space-xl) var(--uop-space-xl) var(--uop-space-2xl);
-  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--uop-space-l) var(--uop-space-xl);
-  align-items: center;
-}
-.tool h3 { font-size: 1.5rem; font-weight: 750; margin-bottom: var(--uop-space-xs); }
-.tool p { margin: 0; }
-.tool-mark { width: 5rem; height: 5rem; }
-.btn {
-  grid-column: 1 / -1; justify-self: start;
-  display: inline-flex; align-items: center; justify-content: center;
-  min-height: 3rem; padding: var(--uop-space-m) var(--uop-space-xl);
-  border-radius: var(--uop-radius-pill);
-  background: var(--uop-color-cta); color: var(--uop-color-text-inverse);
-  font-weight: 700; font-stretch: 112%; text-decoration: none;
-}
-.btn:visited { color: var(--uop-color-text-inverse); }
-.btn:hover { background: var(--uop-color-cta-pressed); color: var(--uop-color-text-inverse); }
-.btn:active { background: var(--uop-pink-700); transform: translateY(1px); }
-.btn:focus-visible { outline-color: var(--uop-color-text-primary); outline-offset: 3px; }
 
 .empty {
   margin-top: var(--uop-space-2xl);
@@ -334,13 +324,78 @@ main { padding-bottom: var(--uop-space-6xl); }
 }
 .empty p { margin: 0 0 var(--uop-space-m); }
 .link-btn {
-  font: inherit; font-weight: 600; color: var(--uop-color-link);
+  font: inherit; font-family: var(--font-family-ui); font-weight: var(--font-weight-bold); color: var(--uop-color-link);
   background: none; border: 0; padding: var(--uop-space-xs) 0; cursor: pointer;
   text-decoration: underline; text-underline-offset: 0.18em;
 }
 .link-btn:hover { color: var(--uop-color-link-hover); text-decoration-thickness: 2px; }
 
 .loading { color: var(--uop-color-text-secondary); padding-top: var(--uop-space-3xl); }
+
+/* ---------- Folder accordions (Live) ----------
+   One accordion per folder in the repository, nested the same way:
+   area > activity > year > date > files. Each heading holds a button
+   (aria-expanded) that shows or hides the panel under it. */
+.tree-tools { display: flex; flex-wrap: wrap; gap: var(--uop-space-xs) var(--uop-space-xl); margin: calc(var(--uop-space-l) * -1) 0 var(--uop-space-m); }
+.tree { margin-top: var(--uop-space-s); }
+.folder-heading { margin: 0; font-size: inherit; line-height: inherit; letter-spacing: 0; }
+.folder-toggle {
+  font: inherit; color: var(--uop-color-text-primary);
+  display: grid; grid-template-columns: 1.25rem minmax(0, 1fr) auto; align-items: center;
+  gap: var(--uop-space-m);
+  width: 100%; min-height: 3rem;
+  padding: var(--uop-space-m) var(--uop-space-s);
+  background: none; border: 0; border-radius: var(--uop-radius-m);
+  text-align: left; cursor: pointer;
+}
+.folder-toggle:hover { background: var(--uop-pink-pale-200); }
+.folder-toggle:active { background: var(--uop-color-surface-brand); }
+.folder-toggle .chev { width: 1.25rem; height: 1.25rem; color: var(--uop-color-text-secondary); }
+.folder-toggle[aria-expanded="true"] .chev { transform: rotate(90deg); }
+@media (prefers-reduced-motion: no-preference) {
+  .folder-toggle .chev { transition: transform 150ms ease-out; }
+}
+.folder-name { display: flex; flex-wrap: wrap; align-items: center; gap: var(--uop-space-xs) var(--uop-space-m); min-width: 0; }
+.folder-name .swatch { width: 1.25rem; height: 1.25rem; border-radius: var(--uop-radius-xs); flex: none; }
+.folder-label { font-family: var(--font-family-heading); font-weight: var(--font-weight-bold); line-height: 1.25; }
+.folder-count { font-weight: var(--font-weight-regular); font-size: 0.875rem; color: var(--uop-color-text-secondary); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pill-upcoming { background: var(--uop-teal-500); }
+
+/* Level 1 (e.g. Accessibility): strong rule, larger type */
+.folder.lvl-1 { border-top: 3px solid var(--uop-color-text-primary); margin-top: var(--uop-space-l); }
+.folder.lvl-1 > .folder-heading .folder-label { font-size: 1.375rem; }
+/* Level 2 (e.g. Consultancy Testing) */
+.folder.lvl-2 { border-top: 1px solid var(--uop-color-border-strong); }
+.folder.lvl-2 > .folder-heading .folder-label { font-size: 1.1875rem; }
+/* Level 3 and deeper (years, dates, design groups) */
+.folder.lvl-3 { border-top: 1px solid var(--uop-color-border); }
+.folder.lvl-3 > .folder-heading .folder-label { font-size: 1.0625rem; }
+
+/* Nested panels sit on an indented guide line so the depth stays readable */
+.folder-panel { padding: 0 0 var(--uop-space-m) var(--uop-space-xl); margin-left: calc(var(--uop-space-s) + 0.5rem); border-left: 2px solid var(--uop-color-surface-alt); }
+.folder.lvl-1 > .folder-panel { padding-bottom: var(--uop-space-xl); }
+@media (max-width: 40rem) {
+  .folder-panel { padding-left: var(--uop-space-m); margin-left: var(--uop-space-m); }
+}
+.folder-note { margin: 0 0 var(--uop-space-s); max-width: var(--measure); font-size: 0.9375rem; color: var(--uop-color-text-secondary); }
+.folder-empty { margin: var(--uop-space-xs) 0 var(--uop-space-s); font-size: 0.9375rem; font-style: italic; color: var(--uop-color-text-secondary); }
+.files { max-width: 40rem; margin-bottom: var(--uop-space-s); }
+.files .items { margin-top: 0; }
+
+/* ---------- Archive notice ---------- */
+.archive-note {
+  max-width: 44rem;
+  background: var(--uop-color-surface-alt);
+  border-radius: var(--uop-radius-l);
+  padding: var(--uop-space-xl);
+}
+.archive-note p { margin: 0 0 var(--uop-space-m); }
+.archive-link {
+  display: inline-flex; align-items: center; gap: var(--uop-space-s);
+  min-height: 2.75rem;
+  font-family: var(--font-family-ui); font-weight: var(--font-weight-bold);
+}
+.archive-link svg { width: 1.25rem; height: 1.25rem; flex: none; }
 
 /* ---------- Footer ---------- */
 footer { border-top: 1px solid var(--uop-color-border); font-size: 0.9375rem; color: var(--uop-color-text-secondary); }
@@ -365,12 +420,12 @@ body.viewing { overflow: hidden; }
 .viewer-row { display: flex; align-items: center; gap: var(--uop-space-s) var(--uop-space-m); flex: 1 1 100%; min-width: 0; }
 .viewer-title {
   flex: 1 1 auto; min-width: 0; margin: 0;
-  font-size: 0.9375rem; font-weight: 700; font-stretch: 112%;
+  font-family: var(--font-family-heading); font-size: 0.9375rem; font-weight: var(--font-weight-bold);
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
-.viewer-title span { font-weight: 400; font-stretch: 100%; color: var(--uop-navy-100); }
+.viewer-title span { font-family: var(--font-family-body); font-weight: var(--font-weight-regular); color: var(--uop-navy-100); }
 .vbtn {
-  font: inherit; font-weight: 600; font-size: 0.9375rem;
+  font: inherit; font-family: var(--font-family-ui); font-weight: var(--font-weight-bold); font-size: 0.9375rem;
   display: inline-flex; align-items: center; justify-content: center; gap: var(--uop-space-xs);
   min-height: 2.75rem; min-width: 2.75rem; padding: 0 var(--uop-space-m);
   color: var(--uop-color-text-inverse); background: transparent;
@@ -393,7 +448,7 @@ body.viewing { overflow: hidden; }
 .viewer-tabs li { flex: none; }
 .viewer-tabs .vbtn[aria-current="true"] {
   background: var(--uop-pink-pale-500); border-color: var(--uop-pink-pale-500);
-  color: var(--uop-color-text-primary); font-weight: 700;
+  color: var(--uop-color-text-primary);
 }
 .viewer-frame { flex: 1 1 auto; position: relative; }
 .viewer-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #fff; }
@@ -434,7 +489,7 @@ body.viewing { overflow: hidden; }
   <div>
     <h1>UX Toolkit</h1>
     <p class="lead">Everything the UX team uses in research sessions, in one place: live prototypes, design variants we’re testing, and tools like the topic wheel.</p>
-    <p>Each research activity has its own section, sorted by date with the newest first. Open Day testing is the first set here; future projects will be added alongside it.</p>
+    <p>Files are arranged in the same folders as the repository: open an area, then an activity, then a year to find what you need. The newest years and dates come first.</p>
     <p>These are research prototypes, not live University pages, so some links and content are placeholders.</p>
   </div>
 
@@ -449,7 +504,7 @@ body.viewing { overflow: hidden; }
   <div class="wrap">
     <div class="field">
       <label for="q">Find a prototype or tool</label>
-      <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="For example: footer, route finder, wheel">
+      <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="For example: course comparison, gallery">
     </div>
     <p class="result" id="result" aria-live="polite"></p>
   </div>
@@ -468,7 +523,7 @@ body.viewing { overflow: hidden; }
 
 <footer>
   <div class="wrap">
-    <p>Maintained by the UX team in Recruitment, Marketing and Communications. To add something, put the HTML file in the repository and it will appear here.</p>
+    <p>Maintained by the UX team in Recruitment, Marketing and Communications. To add something, put the HTML file in a folder inside Live in the repository and it will appear here. Files moved to Archive are no longer listed.</p>
     <p><a href="https://github.com/University-of-Portsmouth-Web-Team/UX-TOOLKIT">View the repository on GitHub</a></p>
   </div>
 </footer>
@@ -517,51 +572,32 @@ body.viewing { overflow: hidden; }
   var BRANCH = "main";
   var REFRESH_AFTER = 10 * 60 * 1000; // reuse a list fetched in the last 10 minutes
 
-  /* Folders left out of the directory. Anything inside a folder with one of
-     these names (at any level, any capitalisation) is hidden, so moving a
-     file into Archive removes it from this page. */
-  var EXCLUDED_FOLDERS = ["archive"];
+  /* Archive folders. A folder called "Archive" (at any level, any
+     capitalisation, with or without a number in front such as "02 Archive")
+     is left out of the directory and the search. A top-level archive folder
+     gets a short notice pointing to it on GitHub instead. */
+  function isArchive(name) {
+    return name.replace(/^\d+[\s._-]*/, "").toLowerCase() === "archive";
+  }
 
-  /* Research activities, keyed by top-level folder name. Unknown folders
-     still appear, titled from the folder name. */
-  var AREAS = {
-    OD: {
-      title: "Open Day research",
-      intro: "Designs tested with visitors at Open Days, through in-person interviews and the online survey. Each date holds the variants shown on that day."
-    }
+  /* Short notes under a top-level section heading, keyed by folder name. */
+  var SECTION_NOTES = {
+    "01 Live": "Current prototypes and research files, arranged in the same folders as the repository. Open a folder to see what’s inside. The newest years and dates come first."
   };
 
-  /* Short notes for design groups (the folder that holds the variants). */
-  var GROUP_NOTES = {
-    HOMEPAGE: "Homepage variants, each led by a different campaign moment.",
-    HEADER: "Main menu patterns.",
-    FOOTER: "Footer layouts.",
-    UG: "Undergraduate course page: how to apply.",
-    PGT: "Postgraduate taught course page: how to apply."
+  /* Short notes shown when a folder is opened, keyed by its full path in the
+     repository. Add an entry here to describe another folder. */
+  var FOLDER_NOTES = {
+    "01 Live/UX Research/Open Days": "Designs tested with visitors at Open Days, through in-person interviews and the online survey. Each date holds the variants shown on that day."
   };
-
-  /* Notes for top-level tools. */
-  var TOOL_NOTES = {
-    "WHEEL.html": "Spin the wheel to pick a topic. Used at Open Days and in other research sessions."
-  };
-
-  /* Links to pages that live outside this repository, shown with the session
-     tools. Add an entry here to list another one. */
-  var EXTERNAL_LINKS = [
-    {
-      title: "In-person consent form",
-      note: "Consent form for Open Day website feedback sessions. Ask each participant to complete it before you start.",
-      url: "https://www.port.ac.uk/open-day-website-feedback-consent-form",
-      button: "Open the consent form"
-    }
-  ];
 
   /* Words kept in capitals when turning file names into titles. */
   var ACRONYMS = { uop: "UoP", ug: "UG", pgt: "PGT", od: "OD", cta: "CTA", ucas: "UCAS", ux: "UX", ui: "UI", ai: "AI", faq: "FAQ" };
+  /* Words kept in lower case inside a title ("Gallery and Compare Overlay"). */
+  var SMALL_WORDS = { and: 1, or: 1, of: 1, the: 1, to: 1, "for": 1, "in": 1, on: 1, vs: 1, "with": 1 };
 
   /* Swatches cycle through the secondary palette (§3.1); colour always sits
-     beside a text label, never on its own. Tools always get yellow. */
-  var TOOL_SWATCH = "#FFC700";
+     beside a text label, never on its own. */
   var AREA_SWATCHES = ["#FFC6E7", "#00C2A8", "#00A8FF", "#7FFFD4", "#FF7A59"];
 
   var MONTHS = { JAN: 0, FEB: 1, MAR: 2, APR: 3, MAY: 4, JUN: 5, JUL: 6, AUG: 7, SEP: 8, OCT: 9, NOV: 10, DEC: 11 };
@@ -570,97 +606,138 @@ body.viewing { overflow: hidden; }
   /* ------------------------------------------------------------------- */
 
   function titleFromName(name) {
-    return name.replace(/\.html?$/i, "").split(/[-_\s]+/).filter(Boolean).map(function (w) {
+    return name.replace(/\.html?$/i, "").split(/[-_\s]+/).filter(Boolean).map(function (w, i) {
       var lower = w.toLowerCase();
       if (ACRONYMS[lower]) return ACRONYMS[lower];
+      if (i > 0 && SMALL_WORDS[lower]) return lower;
       return lower.charAt(0).toUpperCase() + lower.slice(1);
     }).join(" ");
   }
 
+  /* Folder names are shown as written, except names in capitals
+     ("COURSE PAGE" becomes "Course Page"). */
+  function folderLabel(name) {
+    return /[a-z]/.test(name) ? name : titleFromName(name);
+  }
+
+  /* Top-level folders are numbered to keep their order in the repository
+     ("01 Live", "02 Archive"). The number isn't shown on this page. */
+  function displayName(name) {
+    return name.replace(/^\d+[\s._-]*/, "") || name;
+  }
+
   function slug(s) { return s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
 
+  /* A date folder such as "13FEB" inside a year folder such as "2027". */
   function parseDate(year, token) {
     var m = /^(\d{1,2})([A-Za-z]{3})$/.exec(token || "");
     if (!m || !/^\d{4}$/.test(year || "")) return null;
     var mon = MONTHS[m[2].toUpperCase()];
     if (mon === undefined) return null;
     var day = parseInt(m[1], 10);
-    return { sort: new Date(+year, mon, day).getTime(), label: day + " " + MONTH_NAMES[mon] + " " + year, id: day + "-" + MONTH_NAMES[mon].toLowerCase() + "-" + year };
+    return { sort: new Date(+year, mon, day).getTime(), label: day + " " + MONTH_NAMES[mon] + " " + year };
+  }
+
+  function makeFolder(name, path, parent) {
+    return { name: name, path: path, parent: parent, children: {}, files: [] };
   }
 
   function buildModel(paths) {
-    var tools = [];
-    var areas = {};
+    var sections = {};
+    var archives = {};
 
     paths.forEach(function (path) {
       var parts = path.split("/");
       var file = parts[parts.length - 1];
-      if (!/\.html?$/i.test(file)) return;
-      if (parts.length === 1 && /^index\.html?$/i.test(file)) return;
-      if (parts.some(function (p) { return p.charAt(0) === "." || p.charAt(0) === "_"; })) return;
-      if (parts.slice(0, -1).some(function (p) { return EXCLUDED_FOLDERS.indexOf(p.toLowerCase()) !== -1; })) return;
+      var isHtml = /\.html?$/i.test(file);
+      var isKeep = /^\.gitkeep$/i.test(file); // keeps an empty folder, so it can show as "nothing here yet"
 
-      var item = { path: path, file: file, title: titleFromName(file) };
+      // Files at the top of the repository (such as this index) aren't listed:
+      // everything to show lives in a folder such as "01 Live"
+      if (parts.length === 1) return;
 
-      if (parts.length === 1) {
-        item.note = TOOL_NOTES[file] || "";
-        tools.push(item);
-        return;
-      }
+      var top = parts[0];
+      if (/^[._]/.test(top)) return;
+      if (isArchive(top)) { archives[top] = true; return; }
 
-      var areaKey = parts[0];
       var folders = parts.slice(1, -1);
-      var date = null, rest = folders;
-      if (folders.length >= 2) {
-        date = parseDate(folders[0], folders[1]);
-        if (date) rest = folders.slice(2);
-      }
-      var sessionKey = date ? date.id : "general";
-      var groupKey = rest.length ? rest.join("/") : "";
+      if (folders.some(function (p) { return /^[._]/.test(p) || isArchive(p); })) return;
+      if (!isKeep && (!isHtml || /^[._]/.test(file))) return;
 
-      var area = areas[areaKey] || (areas[areaKey] = { key: areaKey, sessions: {} });
-      var session = area.sessions[sessionKey] || (area.sessions[sessionKey] = {
-        key: sessionKey,
-        date: date,
-        label: date ? date.label : "Other files",
-        groups: {}
+      var node = sections[top] || (sections[top] = makeFolder(top, top, null));
+      folders.forEach(function (name) {
+        node = node.children[name] || (node.children[name] = makeFolder(name, node.path + "/" + name, node));
       });
-      var group = session.groups[groupKey] || (session.groups[groupKey] = {
-        key: groupKey,
-        title: groupKey ? groupKey.split("/").map(titleFromName).join(", ") : "Prototypes",
-        note: groupKey ? (GROUP_NOTES[groupKey.split("/").pop().toUpperCase()] || "") : "",
-        items: []
-      });
-      group.items.push(item);
+      if (isHtml) node.files.push({ path: path, file: file, title: titleFromName(file) });
     });
 
-    tools.sort(function (a, b) { return a.file.localeCompare(b.file); });
+    var today = new Date(); today.setHours(0, 0, 0, 0);
+    var swatchIndex = 0;
 
-    var areaList = Object.keys(areas).sort().map(function (k, i) {
-      var a = areas[k];
-      var meta = AREAS[k] || {};
-      a.title = meta.title || titleFromName(k);
-      a.intro = meta.intro || "";
-      a.swatch = AREA_SWATCHES[i % AREA_SWATCHES.length];
-      a.id = "area-" + slug(k);
-      a.sessionList = Object.keys(a.sessions).map(function (s) { return a.sessions[s]; }).sort(function (x, y) {
-        return (y.date ? y.date.sort : -1) - (x.date ? x.date.sort : -1);
+    // Labels, sort order, counts and default open state, from the top down
+    function finish(f, depth) {
+      f.depth = depth;
+      f.id = "f-" + slug(f.path);
+      f.note = FOLDER_NOTES[f.path] || "";
+      f.files.sort(function (p, q) { return p.file.localeCompare(q.file, undefined, { numeric: true }); });
+
+      var kids = Object.keys(f.children).map(function (k) { return f.children[k]; });
+      kids.forEach(function (c) {
+        c.date = parseDate(f.name, c.name);
+        c.label = c.date ? c.date.label : folderLabel(c.name);
+        // Years and dates sort newest first; named folders follow, A to Z
+        c.order = c.date ? c.date.sort : (/^\d{4}$/.test(c.name) ? new Date(+c.name, 0, 1).getTime() : null);
       });
-      a.sessionList.forEach(function (s, idx) {
-        s.id = a.id + "-" + slug(s.key);
-        s.latest = idx === 0 && !!s.date && a.sessionList.length > 1;
-        s.groupList = Object.keys(s.groups).map(function (g) { return s.groups[g]; }).sort(function (x, y) {
-          if (!x.key) return 1;
-          if (!y.key) return -1;
-          return x.key.localeCompare(y.key);
-        });
-        s.groupList.forEach(function (g) { g.items.sort(function (p, q) { return p.file.localeCompare(q.file, undefined, { numeric: true }); }); });
-        s.count = s.groupList.reduce(function (n, g) { return n + g.items.length; }, 0);
+      kids.sort(function (x, y) {
+        if (x.order !== null && y.order !== null) return y.order - x.order;
+        if (x.order !== null) return -1;
+        if (y.order !== null) return 1;
+        return x.label.localeCompare(y.label, undefined, { numeric: true });
       });
-      return a;
+
+      var dated = kids.filter(function (c) { return c.date; });
+      var latestSet = false;
+      dated.forEach(function (c) {
+        if (c.date.sort > today.getTime()) c.upcoming = true;
+        else if (!latestSet && dated.length > 1) { c.latest = true; latestSet = true; }
+      });
+
+      kids.forEach(function (c, i) {
+        // Open by default: the first level, an only child, or the newest year or date
+        c.defaultOpen = depth === 0 || kids.length === 1 || (i === 0 && c.order !== null);
+        if (depth === 0) c.swatch = AREA_SWATCHES[swatchIndex++ % AREA_SWATCHES.length];
+        else c.swatch = f.swatch;
+        finish(c, depth + 1);
+      });
+
+      f.childList = kids;
+      f.count = f.files.length + kids.reduce(function (n, c) { return n + c.count; }, 0);
+      return f;
+    }
+
+    var sectionList = Object.keys(sections).sort().map(function (k) {
+      var s = sections[k];
+      s.label = displayName(s.name);
+      s.swatch = null;
+      return finish(s, 0);
     });
 
-    return { tools: tools, areas: areaList };
+    var archiveList = Object.keys(archives).sort().map(function (k) {
+      return { name: k, label: displayName(k), id: "f-" + slug(k), url: "https://github.com/" + REPO + "/tree/" + BRANCH + "/" + encodeURIComponent(k) };
+    });
+
+    return { sections: sectionList, archives: archiveList };
+  }
+
+  /* ---------- Open and closed folders ----------
+     Each viewer's open and closed folders are remembered in this browser.
+     Folders nobody has touched use their default (see finish above). */
+  var OPEN_KEY = "uxtoolkit-open-v1";
+  var openState = (function () {
+    try { return JSON.parse(localStorage.getItem(OPEN_KEY) || "{}") || {}; } catch (e) { return {}; }
+  })();
+  function saveOpenState() {
+    try { localStorage.setItem(OPEN_KEY, JSON.stringify(openState)); } catch (e) {}
   }
 
   /* ---------- DOM helpers ---------- */
@@ -674,44 +751,24 @@ body.viewing { overflow: hidden; }
     (children || []).forEach(function (c) { if (c) node.appendChild(c); });
     return node;
   }
-  function svgArrow() {
+  function svgPath(d, viewBox, cls, width) {
     var ns = "http://www.w3.org/2000/svg";
     var s = document.createElementNS(ns, "svg");
-    s.setAttribute("viewBox", "0 0 24 24"); s.setAttribute("aria-hidden", "true"); s.setAttribute("focusable", "false");
+    s.setAttribute("viewBox", viewBox || "0 0 24 24"); s.setAttribute("aria-hidden", "true"); s.setAttribute("focusable", "false");
+    if (cls) s.setAttribute("class", cls);
     var p = document.createElementNS(ns, "path");
-    p.setAttribute("d", "M4 12h14M13 6l6 6-6 6");
-    p.setAttribute("fill", "none"); p.setAttribute("stroke", "currentColor"); p.setAttribute("stroke-width", "2");
+    p.setAttribute("d", d);
+    p.setAttribute("fill", "none"); p.setAttribute("stroke", "currentColor"); p.setAttribute("stroke-width", width || "2");
     p.setAttribute("stroke-linecap", "round"); p.setAttribute("stroke-linejoin", "round");
     s.appendChild(p);
     return s;
   }
-  function wheelMark() {
-    var ns = "http://www.w3.org/2000/svg";
-    var s = document.createElementNS(ns, "svg");
-    s.setAttribute("viewBox", "0 0 80 80"); s.setAttribute("class", "tool-mark");
-    s.setAttribute("aria-hidden", "true"); s.setAttribute("focusable", "false");
-    var colours = ["#1E1B4B", "#FF0F7B", "#00C2A8", "#FFC700", "#6A00F4", "#00A8FF"];
-    var n = colours.length, r = 34, cx = 40, cy = 42;
-    for (var i = 0; i < n; i++) {
-      var a0 = (i / n) * Math.PI * 2 - Math.PI / 2, a1 = ((i + 1) / n) * Math.PI * 2 - Math.PI / 2;
-      var path = document.createElementNS(ns, "path");
-      path.setAttribute("d", "M" + cx + " " + cy + " L" + (cx + r * Math.cos(a0)).toFixed(2) + " " + (cy + r * Math.sin(a0)).toFixed(2) +
-        " A" + r + " " + r + " 0 0 1 " + (cx + r * Math.cos(a1)).toFixed(2) + " " + (cy + r * Math.sin(a1)).toFixed(2) + " Z");
-      path.setAttribute("fill", colours[i]);
-      s.appendChild(path);
-    }
-    var hub = document.createElementNS(ns, "circle");
-    hub.setAttribute("cx", cx); hub.setAttribute("cy", cy); hub.setAttribute("r", "6"); hub.setAttribute("fill", "#FFFFFF");
-    s.appendChild(hub);
-    var pin = document.createElementNS(ns, "path");
-    pin.setAttribute("d", "M34 2h12l-6 10z"); pin.setAttribute("fill", "#1E1B4B");
-    s.appendChild(pin);
-    return s;
-  }
+  function svgArrow() { return svgPath("M4 12h14M13 6l6 6-6 6"); }
+  function svgChevron() { return svgPath("M9 5l7 7-7 7", null, "chev", "2.25"); }
   function plural(n, one, many) { return n + " " + (n === 1 ? one : many); }
 
-  /* Shorter names for the variants in one group: drops the words every file
-     in the group starts with ("UoP Gallery ..."), since the group heading
+  /* Shorter names for the files in one folder: drops the words every file
+     in the folder starts with ("UoP Gallery ..."), since the folder heading
      already says them. "UoP Gallery A Carousel Lightbox" becomes
      "A Carousel Lightbox". */
   function shortLabels(items) {
@@ -723,136 +780,186 @@ body.viewing { overflow: hidden; }
   }
 
   /* ---------- Render ---------- */
-  var searchable = []; // { node, text, group, session, area }
+  var searchable = []; // { node, text }
   var viewIndex = {};  // path -> { group, index } for the design viewer
+  var folderRecs = []; // every folder accordion, parents before children
+  var folderById = {};
+
+  function isSearching() { return !!q.value.trim(); }
+
+  function showFolder(rec) {
+    var open = isSearching() ? rec.searchOpen : rec.open;
+    rec.btn.setAttribute("aria-expanded", open ? "true" : "false");
+    rec.panel.hidden = !open;
+  }
+
+  function toggleFolder(rec) {
+    if (isSearching()) rec.searchOpen = !rec.searchOpen;
+    else { rec.open = !rec.open; openState[rec.path] = rec.open; saveOpenState(); }
+    showFolder(rec);
+  }
+
+  function setAllFolders(open) {
+    folderRecs.forEach(function (rec) {
+      if (isSearching()) rec.searchOpen = open;
+      else { rec.open = open; openState[rec.path] = open; }
+      showFolder(rec);
+    });
+    if (!isSearching()) saveOpenState();
+  }
+
+  /* Opens a folder and every folder around it, for links to #f-... */
+  function revealFolder(id) {
+    var rec = folderById[id];
+    if (!rec) return false;
+    for (var r = rec; r; r = r.parentRec) {
+      if (isSearching()) r.searchOpen = true;
+      else { r.open = true; openState[r.path] = true; }
+      showFolder(r);
+    }
+    if (!isSearching()) saveOpenState();
+    rec.node.scrollIntoView({ block: "start" });
+    return true;
+  }
+
+  function renderFiles(f, crumbs) {
+    var list = el("ul", { className: "items" });
+    var labels = shortLabels(f.files);
+    var viewGroup = {
+      title: f.label,
+      context: crumbs.slice(0, -1).join(" › ") || crumbs[0],
+      items: f.files.map(function (it, i) { return { path: it.path, title: it.title, label: labels[i] }; })
+    };
+    f.files.forEach(function (it, i) {
+      viewIndex[it.path] = { group: viewGroup, index: i };
+      var link = el("a", { href: encodeURI(it.path), "data-view": it.path }, [
+        el("span", { className: "t", text: labels[i] })
+      ]);
+      link.addEventListener("click", onDesignClick);
+      var li = el("li", null, [link]);
+      list.appendChild(li);
+      searchable.push({ node: li, text: (it.title + " " + it.path + " " + crumbs.join(" ") + " " + f.label).toLowerCase() });
+    });
+    return el("div", { className: "files" }, [list]);
+  }
+
+  function renderFolder(f, crumbs, parentRec) {
+    var level = f.depth + 2; // the section heading is level 2
+    var panelId = f.id + "-panel";
+
+    var name = el("span", { className: "folder-name" }, [
+      f.depth === 1 && f.swatch ? el("span", { className: "swatch", style: "background:" + f.swatch, "aria-hidden": "true" }) : null,
+      el("span", { className: "folder-label", text: f.label }),
+      f.upcoming ? el("span", { className: "pill pill-upcoming", text: "Upcoming" }) : null,
+      f.latest ? el("span", { className: "pill", text: "Latest" }) : null
+    ]);
+    var btn = el("button", { type: "button", className: "folder-toggle", "aria-expanded": "false", "aria-controls": panelId }, [
+      svgChevron(),
+      name,
+      el("span", { className: "folder-count", text: f.count ? plural(f.count, "file", "files") : "No files yet" })
+    ]);
+    var heading = level <= 6
+      ? el("h" + level, { className: "folder-heading" }, [btn])
+      : el("div", { className: "folder-heading", role: "heading", "aria-level": String(level) }, [btn]);
+
+    var panel = el("div", { className: "folder-panel", id: panelId });
+    var node = el("div", { className: "folder lvl-" + Math.min(f.depth, 3), id: f.id }, [heading, panel]);
+
+    var saved = openState[f.path];
+    var rec = {
+      path: f.path, node: node, btn: btn, panel: panel, parentRec: parentRec,
+      open: typeof saved === "boolean" ? saved : f.defaultOpen,
+      searchOpen: true
+    };
+    folderRecs.push(rec);
+    folderById[f.id] = rec;
+    btn.addEventListener("click", function () { toggleFolder(rec); });
+
+    if (f.note) panel.appendChild(el("p", { className: "folder-note", text: f.note }));
+    var here = crumbs.concat(f.label);
+    if (f.files.length) panel.appendChild(renderFiles(f, here));
+    f.childList.forEach(function (c) { panel.appendChild(renderFolder(c, here, rec)); });
+    if (!f.count && !f.childList.length) panel.appendChild(el("p", { className: "folder-empty", text: "Nothing here yet." }));
+
+    showFolder(rec);
+    return node;
+  }
+
+  function boardRow(href, swatch, title, small, count) {
+    return el("li", null, [
+      el("a", { href: href }, [
+        el("span", { className: "swatch", style: "background:" + swatch }),
+        el("span", { className: "dest" }, [
+          document.createTextNode(title),
+          small ? el("small", { text: small }) : null
+        ]),
+        el("span", { className: "count", text: count }),
+        svgArrow()
+      ])
+    ]);
+  }
 
   function render(model) {
     var board = document.getElementById("board-list");
     var areasRoot = document.getElementById("areas");
-    board.textContent = ""; areasRoot.textContent = ""; searchable = []; viewIndex = {};
-    var total = model.tools.length;
+    board.textContent = ""; areasRoot.textContent = "";
+    searchable = []; viewIndex = {}; folderRecs = []; folderById = {};
+    var total = 0;
 
-    // Tools and outside links
-    var toolCount = model.tools.length + EXTERNAL_LINKS.length;
-    if (toolCount) {
-      board.appendChild(el("li", null, [
-        el("a", { href: "#tools" }, [
-          el("span", { className: "swatch", style: "background:" + TOOL_SWATCH }),
-          el("span", { className: "dest", text: "Session tools" }),
-          el("span", { className: "count", text: plural(toolCount, "item", "items") }),
-          svgArrow()
-        ])
-      ]));
-
-      var toolsWrap = el("div", { className: "tools" });
-      EXTERNAL_LINKS.forEach(function (x) {
-        var tile = el("article", { className: "tool" }, [
-          el("div", null, [
-            el("h3", { text: x.title }),
-            x.note ? el("p", { text: x.note }) : null
-          ]),
-          el("a", { className: "btn", href: x.url, target: "_blank", rel: "noopener" }, [
-            document.createTextNode(x.button || ("Open " + x.title)),
-            el("span", { className: "visually-hidden", text: " (opens in a new tab)" })
-          ])
-        ]);
-        toolsWrap.appendChild(tile);
-        searchable.push({ node: tile, text: (x.title + " " + x.note + " " + x.url + " tool link").toLowerCase(), section: "tools" });
-      });
-      model.tools.forEach(function (t) {
-        var isWheel = /^wheel\.html?$/i.test(t.file);
-        var tile = el("article", { className: "tool" }, [
-          el("div", null, [
-            el("h3", { text: t.title }),
-            t.note ? el("p", { text: t.note }) : null
-          ]),
-          isWheel ? wheelMark() : null,
-          el("a", { className: "btn", href: encodeURI(t.path), text: "Open " + t.title })
-        ]);
-        toolsWrap.appendChild(tile);
-        searchable.push({ node: tile, text: (t.title + " " + t.path + " " + t.note + " tool").toLowerCase(), section: "tools" });
-      });
-
-      areasRoot.appendChild(el("section", { className: "area", id: "tools", "aria-labelledby": "tools-title" }, [
-        el("div", { className: "wrap" }, [
-          el("div", { className: "area-head" }, [
-            el("span", { className: "swatch", style: "background:" + TOOL_SWATCH, "aria-hidden": "true" }),
-            el("h2", { id: "tools-title", text: "Session tools" })
-          ]),
-          el("p", { text: "Tools we use during research, at Open Days and beyond." }),
-          toolsWrap
-        ])
-      ]));
-    }
-
-    // Research areas
-    model.areas.forEach(function (area) {
+    // Live sections: one accordion per folder, following the repository
+    model.sections.forEach(function (s) {
+      total += s.count;
+      var titleId = s.id + "-title";
       var wrap = el("div", { className: "wrap" }, [
-        el("div", { className: "area-head" }, [
-          el("span", { className: "swatch", style: "background:" + area.swatch, "aria-hidden": "true" }),
-          el("h2", { id: area.id + "-title", text: area.title })
-        ]),
-        area.intro ? el("p", { text: area.intro }) : null
+        el("div", { className: "area-head" }, [el("h2", { id: titleId, text: s.label })]),
+        el("p", { text: SECTION_NOTES[s.name] || "Files in the " + s.label + " folder of the repository." })
       ]);
 
-      area.sessionList.forEach(function (s) {
-        total += s.count;
-        board.appendChild(el("li", null, [
-          el("a", { href: "#" + s.id }, [
-            el("span", { className: "swatch", style: "background:" + area.swatch }),
-            el("span", { className: "dest" }, [
-              document.createTextNode(area.title),
-              el("small", { text: s.label + (s.latest ? " (latest)" : "") })
-            ]),
-            el("span", { className: "count", text: plural(s.count, "file", "files") }),
-            svgArrow()
-          ])
-        ]));
+      if (s.childList.length) {
+        var expand = el("button", { type: "button", className: "link-btn", text: "Open all folders" });
+        var collapse = el("button", { type: "button", className: "link-btn", text: "Close all folders" });
+        expand.addEventListener("click", function () { setAllFolders(true); });
+        collapse.addEventListener("click", function () { setAllFolders(false); });
+        wrap.appendChild(el("div", { className: "tree-tools" }, [expand, collapse]));
+      }
 
-        var groupsWrap = el("div", { className: "groups" });
-        s.groupList.forEach(function (g) {
-          var list = el("ul", { className: "items" });
-          var labels = shortLabels(g.items);
-          var viewGroup = {
-            title: g.title,
-            context: s.label,
-            items: g.items.map(function (it, i) { return { path: it.path, title: it.title, label: labels[i] }; })
-          };
-          g.items.forEach(function (it, i) {
-            viewIndex[it.path] = { group: viewGroup, index: i };
-            var link = el("a", { href: encodeURI(it.path), "data-view": it.path }, [
-              el("span", { className: "t", text: labels[i] })
-            ]);
-            link.addEventListener("click", onDesignClick);
-            var li = el("li", null, [link]);
-            list.appendChild(li);
-            searchable.push({ node: li, text: (it.title + " " + it.path + " " + g.title + " " + area.title + " " + s.label).toLowerCase() });
-          });
-          var countSpan = el("span", { text: g.key ? plural(g.items.length, "variant", "variants") : plural(g.items.length, "file", "files") });
-          var groupNode = el("section", { className: "group", "aria-label": g.title + ", " + s.label }, [
-            el("h4", null, [document.createTextNode(g.title), countSpan]),
-            g.note ? el("p", { className: "about", text: g.note }) : null,
-            list
-          ]);
-          groupsWrap.appendChild(groupNode);
-        });
-
-        var head = el("div", { className: "session-head" }, [
-          el("h3", { text: s.label }),
-          s.latest ? el("span", { className: "pill", text: "Latest" }) : null,
-          el("span", { className: "meta", text: plural(s.groupList.length, "design area", "design areas") + ", " + plural(s.count, "file", "files") })
-        ]);
-        wrap.appendChild(el("div", { className: "session", id: s.id }, [head, groupsWrap]));
+      var tree = el("div", { className: "tree" });
+      if (s.files.length) tree.appendChild(renderFiles(s, [s.label]));
+      s.childList.forEach(function (c) {
+        tree.appendChild(renderFolder(c, [], null));
+        board.appendChild(boardRow("#" + c.id, c.swatch, c.label,
+          c.childList.map(function (k) { return k.label; }).join(", "),
+          c.count ? plural(c.count, "file", "files") : "No files yet"));
       });
+      if (!s.count && !s.childList.length) tree.appendChild(el("p", { className: "folder-empty", text: "Nothing here yet." }));
+      wrap.appendChild(tree);
 
-      areasRoot.appendChild(el("section", { className: "area", id: area.id, "aria-labelledby": area.id + "-title" }, [wrap]));
+      areasRoot.appendChild(el("section", { className: "area", id: s.id, "aria-labelledby": titleId }, [wrap]));
+    });
+
+    // Archive: a notice only. Its files aren't listed or searchable here.
+    model.archives.forEach(function (a) {
+      var titleId = a.id + "-title";
+      board.appendChild(boardRow("#" + a.id, "#B0AFC0", a.label, "Only on GitHub", ""));
+      areasRoot.appendChild(el("section", { className: "area area-archive", id: a.id, "aria-labelledby": titleId }, [
+        el("div", { className: "wrap" }, [
+          el("div", { className: "area-head" }, [el("h2", { id: titleId, text: a.label })]),
+          el("div", { className: "archive-note" }, [
+            el("p", { text: "Older prototypes and research files have moved to the archive. They’re no longer opened from this page and can only be found through the GitHub repository directly." }),
+            el("a", { className: "archive-link", href: a.url }, [
+              document.createTextNode("Browse the archive on GitHub"),
+              svgArrow()
+            ])
+          ])
+        ])
+      ]));
     });
 
     document.getElementById("board-total").textContent = plural(total, "file", "files");
     board.removeAttribute("aria-busy");
     document.getElementById("loading").hidden = true;
     applyFilter();
-    syncViewer();
+    onHash();
   }
 
   /* ---------- Search ---------- */
@@ -869,11 +976,21 @@ body.viewing { overflow: hidden; }
       s.node.hidden = !match;
       if (match) shown++;
     });
-    // Hide groups, dates and sections left empty by the filter
-    document.querySelectorAll(".group").forEach(function (g) { g.hidden = !g.querySelector(".items li:not([hidden])"); });
-    document.querySelectorAll(".session").forEach(function (s) { s.hidden = !s.querySelector(".group:not([hidden])"); });
-    document.querySelectorAll(".area").forEach(function (a) {
-      a.hidden = !a.querySelector(".session:not([hidden]), .tool:not([hidden])");
+
+    // Folders: while searching, hide those without a match and open the rest
+    document.querySelectorAll(".files").forEach(function (f) { f.hidden = !f.querySelector(".items li:not([hidden])"); });
+    folderRecs.forEach(function (rec) {
+      if (words.length) {
+        rec.node.hidden = !rec.node.querySelector(".items li:not([hidden])");
+        rec.searchOpen = true;
+      } else {
+        rec.node.hidden = false;
+      }
+      showFolder(rec);
+    });
+    document.querySelectorAll(".tree-tools").forEach(function (t) { t.hidden = false; });
+    document.querySelectorAll(".area:not(.area-archive)").forEach(function (a) {
+      a.hidden = !!words.length && !a.querySelector(".items li:not([hidden])");
     });
 
     if (!words.length) {
@@ -884,7 +1001,7 @@ body.viewing { overflow: hidden; }
       empty.hidden = true;
     } else {
       result.textContent = "No matches.";
-      document.getElementById("empty-text").textContent = "Nothing matches “" + q.value.trim() + "”. Try part of a file name, such as “footer” or “v2”, or clear the search to see everything.";
+      document.getElementById("empty-text").textContent = "Nothing matches “" + q.value.trim() + "”. Try part of a file name, such as “comparison”, or clear the search to see everything. Archived files aren’t searched here.";
       empty.hidden = false;
     }
   }
@@ -1021,7 +1138,13 @@ body.viewing { overflow: hidden; }
     else hideViewer();
   }
 
-  window.addEventListener("hashchange", syncViewer);
+  /* A link to a folder (#f-...) opens it, and the folders around it. */
+  function onHash() {
+    syncViewer();
+    var id = location.hash.slice(1);
+    if (id && folderById[id]) revealFolder(id);
+  }
+  window.addEventListener("hashchange", onHash);
   document.getElementById("viewer-close").addEventListener("click", closeViewer);
   document.getElementById("viewer-prev").addEventListener("click", function () { if (viewing) goTo(viewing.index - 1); });
   document.getElementById("viewer-next").addEventListener("click", function () { if (viewing) goTo(viewing.index + 1); });
@@ -1066,7 +1189,7 @@ body.viewing { overflow: hidden; }
     root.textContent = "";
     root.appendChild(el("div", { className: "wrap" }, [
       el("div", { className: "empty", role: "alert" }, [
-        el("p", { text: "The list of prototypes and tools couldn’t be loaded from GitHub. Check your connection and try again, or browse the files on GitHub directly." }),
+        el("p", { text: "The list of prototypes couldn’t be loaded from GitHub. Check your connection and try again, or browse the files on GitHub directly." }),
         retry,
         el("p", { style: "margin:var(--uop-space-m) 0 0" }, [
           el("a", { href: "https://github.com/" + REPO, text: "Browse the files on GitHub" })
