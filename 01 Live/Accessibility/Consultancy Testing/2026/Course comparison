@@ -1,0 +1,1458 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Course comparison option G: comparison with view controls | University of Portsmouth</title>
+<!--
+  UoP prototype — Course comparison, Option G: opens on the comparison, with topic and "Only show differences" controls above it
+  Merges the two prototypes tested at the 5 Dec 2026 Open Day (A: facts table, B: explanatory summary).
+  Findings: Confluence "Topic: Course compare | 5 Dec 2026 Open Day Research" (T7) and "Online findings".
+  Usability-testing build, not production code. Search "PROTO:" for every gap, assumption or deviation.
+
+  HOW IT WORKS (follows the UX review of 11 Dec: Baymard comparison-tool research, NN/g on differences,
+  wizards and progressive disclosure, Microsoft's wizard guidance)
+  - No questionnaire: the comparison opens straight away with every topic shown.
+  - A view bar sits above the table, apart from Save/Share/Copy/Print (those act on the comparison; these change
+    what's shown, so they sit next to the content and never collapse into the phone ⋯ menu):
+    - "Topics" toggles (aria-pressed): turn topics on and off; "Show all topics" appears when some are off;
+      at least one stays on.
+    - "Only show differences" switch (role="switch"): hides the facts that are the same. Baymard found hiding
+      identical rows works better than highlighting differences. Hidden only if 2+ courses are compared.
+    - A small tip ("Want to focus? …") above them, dismissible with ×; it stays closed while the page is open.
+  - URL parameters: ?courses=2 (default) or ?courses=3; ?diff=1 starts with "Only show differences" on.
+  - The comparison is split in two parts, each keeping its topic headings:
+    1. "What's different" (with a count): facts where the courses differ, one tinted lane per course (as Option D).
+    2. "What's the same for all 3 courses" / "...for both courses" (with a count): each fact shown once, across the lanes.
+    A summary line above gives both counts and a "Jump to what's the same" link (moves focus to that heading).
+    With "Only show differences" on, the second part keeps its heading and count but says how many things are
+    hidden, with a "Show them" link (also in the summary line).
+    Which part a fact is in is worked out from the content, so it changes as courses are added or removed.
+    If a part is empty for the chosen topics, it says so.
+  - Careers is cut to 4 lines with "Show more" for the whole row and a course page link. Course content, once chosen,
+    is shown in full with course page links. Study duration, overview, careers, modules and teaching always count as
+    different; so does "Masters you could move onto" (its placeholder text matches, but the real titles won't).
+  - Course titles stick to the top with "Remove course" and "View course" side by side. Desktop with 2 courses: the
+    third column is the full-height sticky panel (suggestion, then calls to action, then a picker).
+  - "Remove course" and "Clear all" work, with "Undo clear all".
+  - URL parameters: ?courses=2 (default) or ?courses=3; ?topics=all skips step 1 and shows every topic.
+  - PROTO: the topic choice and the switch are kept while the page is open; they aren't stored.
+  - PROTO: "Copy" copies what's on screen: the chosen topics, without the "same" facts while the switch is on.
+    Print shows what's on screen.
+
+  SHARED FEATURES
+  - Pill buttons in the top bar: Save, Share, Copy, Print, Download as PDF. When they don't fit next to the title
+    (measured, not a fixed breakpoint), they collapse into one "Save, share or print" dropdown (ARIA menu button).
+    Copy = the comparison as structured plain text (T7-R5). Share = Web Share API, falls back to copying the link.
+    Print and Download as PDF use the print stylesheet: comparison only, every section expanded, A4 landscape.
+  - PROTO: Save toggles on and off with a message, but nothing is stored.
+  - Suggested third course with a reason (T7-R3). "No thanks" swaps it for the Experience Day and other calls to action.
+    That panel can be closed (×) or swapped for "Add a third course to compare"; both leave the course picker in column 3.
+    On phones the suggestion is a card after the two courses.
+  - "Compare study options" inside each course: study options side by side, placement year only (as agreed).
+  - "Was this comparison helpful?" Yes / No; No offers an optional text box.
+
+  MOBILE (≤1000px)
+  - The view bar is the same: the tip, the topic toggles (44px tall, wrapping) and the switch (44px tall).
+  - Then "What's different" (each course's value labelled with the course name) and "What's the same" (each fact
+    once, or "N things are hidden" when the switch is on), both with topic headings.
+  - PROTO: long content on mobile: careers is cut to 4 lines with "Show more" (opens that fact for every course) and a
+    course page link; course content shows in full when chosen.
+  - Mobile was untested at the Open Day (T7-H4).
+
+  PROTO: "Masters you could move onto after this course" (added 10 Dec) shows the placeholder "Postgraduate/Masters title"
+         until the real course names are supplied.
+  PROTO: content edits on 10 Dec 2026: "Course level" and "Award" rows added first; accreditation "British Computer Society (BCS)".
+  PROTO: content edits on 9 Dec 2026: Computer Science study duration (BSc/MEng routes); foundation year wording (all three);
+         typical offer from prototype B (104–120 for all three); typo "an key role" fixed.
+  PROTO: "View course", "View on course page" and per-option "Modules" links go to the live course pages (port.ac.uk) in a new tab.
+  PROTO: "View on course page" for Modules opens the first study option's modules (e.g. 3 years full time).
+  PROTO: Software Engineering has no Teaching section to link to, so its Teaching has no course page link.
+  PROTO: See full entry requirements, Search all courses, Book your place, Book a campus tour and Order a prospectus
+         show the "isn't part of this prototype" message.
+  PROTO: course titles stay at the top inside the scrolling area (not above it, as in the tested files) so columns line up exactly.
+  PROTO: the collapsed dropdown is labelled "Save, share or print" (shown as a ⋯ icon on phones).
+  PROTO: a removed course isn't suggested back as the third course.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&family=Encode+Sans:wght@700;800&family=Encode+Sans+Expanded:wght@400;500;700&family=Open+Sans:wght@400;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Colours used on the Figma page (names from the file's colour styles) */
+  --uop-dark-purple: #3C023C;
+  --uop-navy: #1E1B4B;
+  --uop-pink: #FF0F7B;
+  --uop-purple: #6A00F4;
+  --uop-pale-purple: #E9D9FD;
+  --uop-pale-pink: #FFDBEB;
+  --uop-white: #FFFFFF;
+  --uop-black: #000000;
+  --uop-light-grey: #D1D1D1;     /* "UoP Light grey" */
+  --uop-mid-grey: #ABAAAA;       /* "UoP Mid grey" */
+  --uop-dark-grey: #505457;      /* "UoP Dark grey" */
+  --uop-lighter-grey: #F7F7F7;   /* "UoP Lighter grey" */
+  --grey-page: #BEBEBE;          /* frame background = page placeholder */
+  --grey-ui: #E6E6E6;            /* login, site picker, top tab */
+  --grey-slide: #DEE1E4;
+  --ink: #1A1A1A;
+  --ink-2: #444444;
+  --ink-3: #5C5C5C;
+
+  /* Type. PROTO: Calmetta (Figma heading face) isn't a web font we can load here;
+     it is used if installed, otherwise Encode Sans Bold stands in. */
+  --font-ui: "Nunito Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-display: "Calmetta", "Encode Sans", "Nunito Sans", system-ui, sans-serif;
+  --font-card-head: "Encode Sans Expanded", "Encode Sans", system-ui, sans-serif;
+  --font-card-body: "Open Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+
+  --focus: #FF0F7B;
+  --pad: clamp(16px, 4.6vw, 64px);   /* Figma: 64px side padding in a 1400px frame */
+  --max: 1400px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; font-family: var(--font-ui); font-size: 16px; line-height: 1.45;
+  color: var(--ink); background: var(--uop-white);
+  font-variation-settings: "YTLC" 500, "wdth" 100;
+}
+img, svg { display: block; max-width: 100%; }
+h1, h2, h3, h4, p { margin: 0; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+a { color: inherit; }
+[hidden] { display: none !important; }
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
+
+.ico { width: 24px; height: 24px; fill: currentColor; flex: none; }
+.ico--12 { width: 12px; height: 12px; }
+.ico--16 { width: 16px; height: 16px; }
+
+.wrap { width: 100%; max-width: var(--max); margin-inline: auto; padding-inline: var(--pad); }
+
+.skip-link { position: absolute; left: 16px; top: -4rem; z-index: 300; background: var(--uop-navy); color: #fff; padding: 10px 16px; border-radius: 8px; }
+.skip-link:focus { top: 16px; }
+
+/* Heading group (Figma "Heading group" / "Heading with line") */
+.eyebrow { display: flex; align-items: center; gap: 9px; font-weight: 700; font-size: 20px; line-height: 27px; color: #444; opacity: .7; text-transform: uppercase; }
+.eyebrow::before { content: ""; width: 52px; height: 2px; background: currentColor; flex: none; }
+.display { font-family: var(--font-display); font-weight: 700; font-size: clamp(26px, 2.2vw + 12px, 34px); line-height: 1.2; color: #444; }
+
+/* Grey image placeholder with the gallery icon (photography not part of these tests) */
+.ph-img { position: relative; display: grid; place-items: center; background: var(--uop-light-grey); --ico-detail: var(--uop-light-grey); color: #fff; border-radius: 5px; overflow: hidden; }
+.ph-img .ico-gal { width: 48px; height: 48px; }
+
+/* ---------- Prototype toast (same pattern as 15 November) ---------- */
+.toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 150%); z-index: 400; background: var(--uop-navy); color: #fff; padding: 12px 20px; border-radius: 10px; font-weight: 700; font-size: 15px; max-width: calc(100vw - 32px); box-shadow: 0 8px 24px rgba(0,0,0,.2); text-align: center; }
+.toast:not(.is-visible) { visibility: hidden; }
+.toast.is-visible { transform: translate(-50%, 0); visibility: visible; }
+@media (prefers-reduced-motion: no-preference) { .toast { transition: transform .25s ease; } }
+
+/* ---------- Placeholders: keep participants on the part being tested ---------- */
+.ph-note { display: flex; gap: 8px; align-items: center; font-size: 14px; color: var(--ink-3); }
+.ph-note .ico { width: 18px; height: 18px; }
+.ph-page { display: grid; gap: 24px; }
+.ph-blk { background: #ECECF1; border-radius: 12px; min-height: 10rem; }
+.ph-blk--hero { min-height: 18rem; }
+.ph-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 24px; }
+.ph-line { height: .9rem; border-radius: 8px; background: #ECECF1; max-width: 46rem; }
+.ph-line.short { width: 60%; }
+.ph-hdr { background: #fff; border-bottom: 1px solid #E6E6E6; }
+.ph-hdr__in { display: flex; align-items: center; gap: 24px; min-height: 74px; }
+.ph-bars { display: flex; gap: 12px; margin-left: auto; }
+.ph-bars span { width: 5rem; height: .75rem; border-radius: 999px; background: #ECECF1; }
+.ph-bars .w { width: 9rem; height: 2.25rem; }
+.ph-ftr { background: var(--uop-dark-purple); color: #fff; margin-top: 64px; }
+.ph-ftr__in { display: flex; align-items: flex-start; gap: 24px; min-height: 10rem; padding-block: 40px; }
+.ph-ftr .ph-note { color: #fff; }
+@media (max-width: 48rem) { .ph-bars { display: none; } }
+
+.logo { display: inline-flex; color: #000; text-decoration: none; flex: none; }
+.logo .logo-svg { width: 134px; height: 48px; }
+@media (max-width: 40rem) { .logo .logo-svg { width: 112px; height: 40px; } }
+
+
+
+.wf-hdr { margin: 10px; background: #EFF0F0; border-radius: 5px; }
+.wf-hdr__in { display: flex; align-items: center; gap: 24px; min-height: 74px; padding: 8px 24px; }
+.wf-hdr .logo { color: var(--uop-dark-grey); }
+.wf-note { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #000; margin-inline: auto; }
+.wf-note .ico { width: 20px; height: 20px; }
+.wf-bars { display: flex; align-items: center; gap: 16px; }
+.wf-bars span { width: 56px; height: 16px; border-radius: 8px; background: #D1D1D1; }
+.wf-bars span.w { width: 98px; height: 44px; border-radius: 22px; }
+.wf { background: #EDEDED; border-radius: 8px; }
+.wf-sec { padding-block: 40px; }
+.wf-hero { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; padding-block: 64px 48px; }
+.wf-hero__t { display: grid; gap: 14px; padding-top: 20px; }
+.wf-hero__img { aspect-ratio: 16 / 9.6; border-radius: 16px; }
+.wf-row3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.wf-row3 > div { display: grid; gap: 10px; }
+.wf-ico { display: flex; align-items: center; gap: 10px; }
+.wf-ico i { width: 32px; height: 32px; border-radius: 4px; background: #EDEDED; flex: none; }
+.wf-ico b { flex: 1; height: 3px; background: #EDEDED; }
+.wf-row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.wf-row2 .wf { height: 200px; border-radius: 12px; }
+.wf-ftr { background: #D1D1D1; margin-top: 40px; }
+.wf-ftr__in { display: flex; align-items: flex-start; gap: 24px; min-height: 220px; padding-block: 32px; }
+.wf-ftr .logo { color: var(--uop-dark-grey); }
+.wf-ftr .wf-note { margin-top: 6px; }
+.wf-ftr__bars { display: grid; gap: 10px; }
+.wf-ftr__bars span { width: 200px; height: 14px; border-radius: 7px; background: #EFEFEF; }
+@media (max-width: 760px) {
+  .wf-hdr { margin: 8px; }
+  .wf-hdr__in { padding: 8px 14px; gap: 12px; }
+  .wf-hdr .wf-note { display: none; }
+  .wf-bars span:not(.w) { display: none; }
+  .wf-bars span.w { width: 44px; height: 32px; }
+  .wf-hero { grid-template-columns: 1fr; gap: 24px; padding-block: 24px; }
+  .wf-hero__img { order: -1; }
+  .wf-row3, .wf-row2 { grid-template-columns: 1fr; }
+  .wf-row2 .wf { height: 140px; }
+  .wf-ftr__in { flex-direction: column; min-height: 0; }
+  .wf-ftr__bars span { width: 160px; }
+}
+
+/* ================================================================
+   Course comparison lightbox — shared by Options A–D (9 Dec 2026)
+   ================================================================ */
+body { --cc-font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; --hh: 120px; }
+body.no-scroll { overflow: hidden; }
+.cc-scrim { position: fixed; inset: 0; z-index: 90; background: rgba(0,0,0,.35); }
+.cc { position: fixed; z-index: 100; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  width: min(1324px, calc(100vw - 48px)); max-height: calc(100dvh - 50px); height: calc(100dvh - 50px);
+  display: flex; flex-direction: column; overflow: hidden; overflow: clip; padding: 16px 28px 0;
+  background: #fff; border: 1px solid #D6D6D6; border-radius: 10px; font-family: var(--cc-font); color: #1A1A1A; box-shadow: 0 12px 40px rgba(0,0,0,.2); }
+.cc:focus { outline: none; }
+.cc-reopen, .cc[hidden], .cc-scrim[hidden] { }
+.cc-reopen { position: fixed; right: 24px; bottom: 24px; z-index: 100; display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 22px; background: #1A1A1A; color: #fff; font-family: var(--cc-font); font-weight: 600; font-size: 14px; box-shadow: 0 6px 20px rgba(0,0,0,.25); }
+
+/* ---------- Top bar ---------- */
+.cc__top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-bottom: 12px; border-bottom: 1px solid #D6D6D6; flex: none; }
+.cc__title { display: flex; align-items: center; gap: 16px; min-width: 0; flex-wrap: wrap; }
+.cc h2 { font-family: var(--cc-font); font-weight: 700; font-size: 18px; line-height: 1.3; color: #1A1A1A; }
+.cc__acts { display: flex; align-items: center; gap: 8px; flex: none; }
+.cc__top > * { flex: none; }
+.cc__title { flex: 0 1 auto; }
+.cc__btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 36px; padding: 0 14px; border: 1px solid #1A1A1A; border-radius: 18px; background: #fff; color: #1A1A1A; font-family: var(--cc-font); font-weight: 600; font-size: 14px; text-decoration: none; white-space: nowrap; }
+.cc__btn:hover { background: #F2F2F2; }
+.cc__btn .ico { width: 16px; height: 16px; }
+.cc__btn[aria-expanded="true"] { background: #1A1A1A; color: #fff; }
+.cc__btn[aria-pressed="true"] { background: #FFDBEB; border-color: #B0005A; color: #1A1A1A; }
+.cc__btn[aria-pressed="true"] .ico, .amenu__item[aria-checked="true"] .ico { color: #B0005A; }
+.cc__btn:disabled { opacity: .45; cursor: not-allowed; }
+.cc__btn:disabled:hover { background: #fff; }
+
+/* Save / Share / Copy / Print / Download pills; they collapse into one dropdown when they don't fit (measured in JS) */
+.tools { display: flex; align-items: center; gap: 8px; flex: none; margin-left: auto; }
+.tools-menu { display: none; margin-left: auto; }
+.cc__top.is-collapsed .tools { display: none; }
+.cc__top.is-collapsed .tools-menu { display: block; }
+.cc__top.measuring { flex-wrap: nowrap !important; }
+.cc__top.measuring .cc__title { flex: none !important; min-width: max-content !important; }
+.cc__acts { padding-left: 12px; border-left: 1px solid #D6D6D6; }
+.cc__btn[aria-expanded="true"] .ico-chev { transform: rotate(180deg); }
+
+/* ---------- Save or share menu (ARIA menu button) ---------- */
+.amenu { position: relative; }
+.amenu__list { position: absolute; right: 0; top: calc(100% + 6px); z-index: 20; min-width: 248px; padding: 6px; background: #fff; border: 1px solid #D6D6D6; border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,.18); }
+.amenu__list[hidden] { display: none; }
+.amenu__item { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 44px; padding: 0 12px; border-radius: 6px; font-family: var(--cc-font); font-size: 14px; font-weight: 600; color: #1A1A1A; text-align: left; }
+.amenu__item .ico { width: 20px; height: 20px; color: #234696; }
+.amenu__item:hover, .amenu__item:focus { background: #EEF1F9; outline: none; }
+.amenu__item:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; }
+.amenu__item small { display: block; font-weight: 400; font-size: 12px; color: #5C5C5C; }
+
+/* ---------- Scroll area ---------- */
+.cc__scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0 12px 0 0; scrollbar-width: thin; scrollbar-color: #8A8A8A #EEEEEE; }
+.cc__scroll::-webkit-scrollbar { width: 8px; }
+.cc__scroll::-webkit-scrollbar-track { background: #EEEEEE; border-radius: 4px; }
+.cc__scroll::-webkit-scrollbar-thumb { background: #8A8A8A; border-radius: 4px; }
+.cc__scroll:focus-visible { outline-offset: -3px; }
+.cc__scroll { scroll-padding-top: calc(var(--hh) + 8px); }
+
+/* Sticky course cards: same grid as the table below so columns line up */
+.heads { position: sticky; top: 0; z-index: 5; background: #fff; display: grid; grid-template-columns: 180px repeat(3, minmax(0, 1fr)); column-gap: 16px; padding: 10px 0 10px; border-bottom: 1px solid #E6E6E6; }
+.heads__lab { align-self: end; font-size: 12px; color: #5C5C5C; padding-left: 8px; }
+.tagpill { display: inline-block; font-size: 10px; font-weight: 600; letter-spacing: .04em; color: #5C5C5C; background: #EEEEF0; border: 1px solid #C9C9CC; border-radius: 3px; padding: 1px 10px; }
+/* Course columns: plain title, View course, Remove course link (10 Dec: no card background) */
+.ccol { display: grid; gap: 6px; grid-template-rows: 1fr auto; padding: 0; }
+.ccol__t { align-self: start; font-weight: 700; font-size: 15px; line-height: 1.35; color: #234696; }
+.ccol__btns { display: flex; flex-wrap: wrap; gap: 6px; }
+.ccol__btns .sbtn { flex: 1 1 auto; padding: 0 8px; white-space: nowrap; }
+.ccol__t:focus { outline: none; }
+.ccol__t:focus-visible { outline: 3px solid var(--focus); }
+.rmlink { justify-self: center; min-height: 32px; padding: 0 8px; font-family: var(--cc-font); font-size: 13px; font-weight: 600; color: #1A1A1A; text-decoration: underline; text-underline-offset: 3px; border-radius: 4px; }
+.rmlink:hover { color: #B00020; }
+.vbtn { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 36px; border: 1px solid #1A1A1A; border-radius: 18px; font-weight: 600; font-size: 13px; color: #1A1A1A; text-decoration: none; background: #fff; }
+.vbtn:hover { background: #F5F5F5; }
+.vbtn .ico { width: 14px; height: 14px; }
+
+/* Suggested third course + "No thanks" calls to action */
+.slot { border: 1.5px dashed #9C8BC9; background: #F7F4FC; border-radius: 6px; padding: 8px 12px 10px; }
+.slot .tagpill { color: #4B2F8F; background: #ECE5FA; border-color: #C9BEE2; }
+.slot__t { margin-top: 4px; font-weight: 600; font-size: 14px; line-height: 1.35; color: #234696; }
+.slot__t:focus { outline: none; }
+.slot__why { margin-top: 4px; font-size: 12px; line-height: 1.4; color: #4A4458; }
+.slot__btns { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.sbtn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 36px; padding: 0 12px; border-radius: 18px; font-family: var(--cc-font); font-weight: 600; font-size: 13px; text-decoration: none; border: 1px solid #1A1A1A; background: #fff; color: #1A1A1A; }
+.sbtn--primary { background: #1A1A1A; color: #fff; }
+.sbtn--primary:hover { background: #333; }
+.sbtn:not(.sbtn--primary):hover { background: #F2F2F2; }
+.sbtn .ico { width: 14px; height: 14px; }
+.slot--cta { border-style: solid; border-color: #3C023C; background: #3C023C; color: #fff; }
+.slot--cta .tagpill { color: #3C023C; background: #FFDBEB; border-color: #FFDBEB; }
+.slot--cta .slot__t { color: #fff; font-size: 15px; }
+.slot--cta .slot__why { color: #F2E6F2; }
+.slot--cta .sbtn--primary { background: #FF0F7B; color: #1A1A1A; border-color: #FF0F7B; }
+.slot--cta .sbtn--primary:hover { background: #FF4D9C; }
+.slot--cta :focus-visible { outline-color: #fff; }
+
+.slot--empty { border-color: #ABAAAA; background: #FAFAFA; display: grid; gap: 8px; justify-items: start; align-content: start; }
+.slot--empty .slot__t { color: #444; font-weight: 600; }
+.pick { display: grid; gap: 4px; width: 100%; }
+.pick[hidden] { display: none; }
+.pick button, .pick a { display: flex; align-items: center; gap: 6px; width: 100%; min-height: 36px; padding: 4px 10px; border: 1px solid #D6D6D6; border-radius: 6px; background: #fff; font-family: var(--cc-font); font-size: 13px; font-weight: 600; color: #234696; text-align: left; text-decoration: none; }
+.pick button:hover, .pick a:hover { background: #EEF1F9; }
+.pick .ico { width: 16px; height: 16px; }
+.empty { margin: 28px auto; max-width: 420px; text-align: center; display: grid; gap: 8px; justify-items: center; font-size: 14px; color: #444; }
+.empty h3 { font-size: 17px; color: #1A1A1A; }
+
+/* Desktop with 2 courses: the third column is a full-height sticky panel, outside the sticky title row */
+.cmpwrap { display: grid; grid-template-columns: 180px repeat(3, minmax(0, 1fr)); column-gap: 16px; }
+.cmpmain { grid-column: 1 / 4; min-width: 0; }
+.heads--2 { grid-template-columns: 180px repeat(2, minmax(0, 1fr)); }
+.cmpside { grid-column: 4; padding: 10px 0 12px; }
+.side { position: sticky; top: 10px; box-sizing: border-box; min-height: calc(var(--sh, 600px) - 22px); display: flex; flex-direction: column; gap: 10px; padding: 16px; border-radius: 8px; font-size: 13px; line-height: 1.45; }
+.side--rec { background: #F7F4FC; border: 1.5px dashed #9C8BC9; color: #3C3250; }
+.side--rec .tagpill { align-self: start; color: #4B2F8F; background: #ECE5FA; border-color: #C9BEE2; }
+.side__t { font-size: 16px; font-weight: 700; line-height: 1.3; color: #234696; }
+.side__t:focus { outline: none; }
+.side__t:focus-visible { outline: 3px solid var(--focus); }
+.side__why { font-size: 13px; }
+.side__btns { display: flex; flex-wrap: wrap; gap: 6px; }
+.side__btns .sbtn { flex: 1 1 auto; }
+.side__facts { display: grid; gap: 8px; margin: 4px 0 0; padding-top: 12px; border-top: 1px solid #DDD3F0; }
+.side__facts dt { font-size: 12px; font-weight: 600; color: #5C5C5C; }
+.side__facts dd { margin: 0; font-size: 14px; color: #1A1A1A; }
+.clamp4 { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; line-clamp: 4; overflow: hidden; }
+.side__link { display: inline-flex; align-items: center; gap: 4px; align-self: start; min-height: 28px; font-weight: 600; color: #234696; text-underline-offset: 3px; }
+.side__link .ico { width: 14px; height: 14px; }
+.side--cta { background: #3C023C; color: #F2E6F2; position: sticky; }
+.ctax { position: absolute; top: 8px; right: 8px; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; color: #fff; }
+.ctax:hover { background: rgba(255,255,255,.15); }
+.ctax .ico { width: 18px; height: 18px; }
+.slot--cta { position: relative; }
+.side--cta .tagpill, .slot--cta .tagpill { margin-right: 40px; }
+.slot--cta .slot__t, .side--cta .side__t { padding-right: 32px; }
+.sbtn--ghost { background: transparent; color: #fff; border-color: #fff; }
+.sbtn--ghost:hover { background: rgba(255,255,255,.12) !important; }
+.side__add { margin-top: auto; padding-top: 12px; border-top: 1px solid rgba(255,255,255,.25); }
+.side__add .sbtn { width: 100%; }
+.side--cta .tagpill { align-self: start; color: #3C023C; background: #FFDBEB; border-color: #FFDBEB; }
+.side--cta .side__t { color: #fff; }
+.side--cta .sbtn--primary { background: #FF0F7B; color: #1A1A1A; border-color: #FF0F7B; }
+.side--cta :focus-visible { outline-color: #fff; }
+.side__sub { margin-top: 8px; font-size: 13px; font-weight: 700; color: #fff; }
+.side__ctas { display: grid; gap: 8px; }
+.side__ctas a { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px; border-radius: 8px; background: #fff; color: #1A1A1A; font-weight: 600; text-decoration: none; }
+.side__ctas a:hover { background: #FFDBEB; }
+.side__ctas a .ico { width: 18px; height: 18px; color: #3C023C; }
+.side--empty { padding: 0; }
+.side--empty .slot { flex: 1; }
+
+/* Third column under the suggestion: stays in view while scrolling */
+.slotbody { position: sticky; top: calc(var(--hh) + 12px); display: grid; gap: 10px; padding: 14px; border-radius: 6px; background: #F7F4FC; border: 1px solid #E3DAF3; font-size: 13px; line-height: 1.45; color: #3C3250; }
+.slotbody h3 { font-size: 14px; font-weight: 700; color: #1A1A1A; }
+.slotbody ul { display: grid; gap: 8px; }
+.slotbody a { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px; border: 1px solid #C9BEE2; border-radius: 8px; background: #fff; color: #1A1A1A; font-weight: 600; text-decoration: none; }
+.slotbody a:hover { background: #F2EEFA; }
+.slotbody a .ico { width: 18px; height: 18px; color: #553C91; }
+
+/* ---------- Desktop comparison table ---------- */
+.cmp { width: 100%; table-layout: fixed; border-collapse: collapse; margin-top: 4px; }
+.cmp col.c-lab { width: 180px; }
+.cmp > thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.cmp tbody tr { border-bottom: 1px solid #EDEDED; }
+.cmp tbody tr:nth-child(even):not(.grp) { background: #FBFBFD; }
+.cmp th[scope="row"] { text-align: left; vertical-align: top; font-weight: 600; font-size: 14px; line-height: 1.4; color: #5C5C5C; padding: 12px 8px; }
+.cmp td { vertical-align: top; font-size: 15px; line-height: 1.47; color: #1A1A1A; padding: 12px 8px 12px 16px; overflow-wrap: anywhere; }
+.cmp td.slotcell { background: #fff; padding: 12px 0 12px 16px; }
+.cmp tr.grp { border-bottom: 0; background: none; }
+.cmp tr.grp th { text-align: left; padding: 22px 8px 8px; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #234696; border-bottom: 2px solid #234696; }
+.cmp tr.grp:first-child th { padding-top: 8px; }
+.cell-link { color: #1A1A1A; font-size: 14px; }
+.vlist { display: grid; gap: 2px; }
+.muted { color: #5C5C5C; font-size: 13px; }
+
+/* Long content clamped to 4 lines */
+.clamp { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; line-clamp: 4; overflow: hidden; }
+.clamp.is-open { display: block; -webkit-line-clamp: unset; line-clamp: none; overflow: visible; }
+
+/* Compare study options (inside each course) */
+.opts-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; margin-top: 8px; padding: 0 12px; border: 1px solid #234696; border-radius: 18px; background: #fff; color: #234696; font-family: var(--cc-font); font-weight: 600; font-size: 13px; }
+.opts-btn:hover { background: #EEF1F9; }
+.opts-btn .ico { width: 16px; height: 16px; }
+.opts-btn[aria-expanded="true"] .ico { transform: rotate(180deg); }
+.opts { margin-top: 10px; border: 1px solid #D5DCEC; border-radius: 8px; overflow: hidden; background: #fff; }
+.opts table { width: 100%; border-collapse: collapse; font-size: 13px; line-height: 1.4; }
+.opts caption { text-align: left; padding: 8px 10px; font-weight: 700; font-size: 13px; background: #EEF1F9; color: #1A1A1A; }
+.opts th, .opts td { text-align: left; vertical-align: top; padding: 8px 10px; border-top: 1px solid #E4E8F3; }
+.opts thead th { font-size: 12px; font-weight: 600; color: #5C5C5C; background: #F7F8FC; }
+.opts tbody th { font-weight: 600; }
+.opts td, .opts thead th:last-child { width: 1%; white-space: nowrap; overflow-wrap: normal; }
+.opts tbody th a { display: inline-block; margin-top: 2px; font-weight: 400; color: #234696; }
+.yes { display: inline-flex; align-items: center; gap: 4px; font-weight: 600; color: #1B5E20; }
+.yes .ico { width: 14px; height: 14px; }
+
+/* ---------- Source + "Was this helpful?" ---------- */
+.cc__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding: 14px 0 18px; margin-top: 8px; border-top: 1px solid #E6E6E6; font-size: 12px; color: #5C5C5C; }
+.cc__foot a { color: #5C5C5C; }
+.fb { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; font-size: 13px; color: #5C5C5C; }
+.fb__btn { min-height: 36px; min-width: 44px; padding: 0 10px; border-radius: 18px; color: #1A1A1A; font-family: var(--cc-font); font-size: 13px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.fb__btn:hover { background: #F2F2F2; }
+.fb form { display: grid; gap: 6px; width: min(420px, 100%); margin-top: 6px; }
+.fb label { font-size: 13px; color: #1A1A1A; }
+.fb textarea { font: inherit; font-size: 14px; min-height: 64px; padding: 8px 10px; border: 1px solid #8A8A8A; border-radius: 6px; resize: vertical; width: 100%; }
+.fb .sbtn { justify-self: start; }
+
+/* ---------- Mobile list (shown ≤1000px) ---------- */
+.mob { display: none; }
+.mob-courses { display: grid; gap: 10px; margin-top: 12px; }
+.mob-courses .slot { padding: 12px 14px 14px; }
+.mob-grp { margin-top: 18px; }
+.mob-grp > h3 { font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #234696; padding-bottom: 6px; border-bottom: 2px solid #234696; }
+.mob-fact { padding: 14px 0; border-bottom: 1px solid #E6E6E6; }
+.mob-fact > h4 { font-size: 15px; font-weight: 700; color: #1A1A1A; margin-bottom: 8px; }
+.mob-fact > ul { display: grid; gap: 10px; }
+.mob-fact li { padding: 2px 0 2px 12px; border-left: 3px solid #C5CFE6; font-size: 15px; line-height: 1.47; }
+.mob-c { display: block; font-size: 12px; font-weight: 700; color: #234696; margin-bottom: 2px; }
+.mob-ctas { display: grid; gap: 8px; margin-top: 10px; }
+.mob-ctas a { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px; border-radius: 8px; background: #fff; color: #1A1A1A; font-weight: 600; font-size: 14px; text-decoration: none; }
+.mob-ctas a .ico { width: 18px; height: 18px; color: #3C023C; }
+
+@media (max-width: 1000px) {
+  .cc { inset: 0; transform: none; left: 0; top: 0; width: 100%; height: 100dvh; max-height: none; border-radius: 0; border: 0; padding: 0 16px; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; display: block; }
+  .cc__top { position: sticky; top: 0; z-index: 10; background: #fff; padding: 10px 0; gap: 8px; flex-wrap: nowrap; }
+  .cc__title { flex: 1 1 auto; min-width: 0; }
+  .cc h2 { font-size: 16px; }
+  .cc { scroll-padding-top: 72px; }
+  .mob-courses .ccol { padding: 4px 0 10px; border-bottom: 1px solid #E6E6E6; gap: 6px; }
+  .mob-courses .ccol__t { min-height: 0; }
+  .cc__acts { padding-left: 4px; border-left: 0; }
+  .cc__acts { gap: 4px; margin-left: auto; }
+  .cc__btn { min-height: 44px; min-width: 44px; padding: 0 12px; font-size: 13px; }
+  .cc__acts .btn-txt, .tools-menu .btn-txt, .tools-menu .ico-chev { display: none; }
+  .cc__btn .ico { width: 20px; height: 20px; }
+  .cc__scroll { overflow: visible; padding: 0; }
+  .heads, .cmp, .desk-only, .cmpside { display: none; }
+  .cmpwrap { display: block; }
+  .mob { display: block; }
+  .vbtn, .sbtn, .opts-btn, .fb__btn, .pick button, .pick a { min-height: 44px; }
+  .ctax { width: 44px; height: 44px; top: 4px; right: 4px; }
+  .sbtn { padding: 0 16px; }
+  .amenu__list { position: fixed; top: 60px; right: 12px; left: auto; max-width: calc(100vw - 24px); }
+  .cc__foot { flex-direction: column; align-items: flex-start; padding-bottom: 28px; }
+}
+@media (max-width: 360px) {
+  .cc__top { flex-wrap: wrap; }
+  .cc__btn { padding: 0 10px; }
+  .cc h2 { font-size: 16px; }
+}
+
+/* ---------- Print: just the comparison, everything expanded ---------- */
+@media print {
+  @page { size: A4 landscape; margin: 12mm; }
+  body { background: #fff; }
+  body > *:not(.cc) { display: none !important; }
+  .cc { position: static; transform: none; width: auto; height: auto; max-height: none; overflow: visible; border: 0; box-shadow: none; padding: 0; display: block; }
+  .cc__acts, .tools, .tools-menu, .ccol__btns, .cmpside, .vbtn, .slot, .slotbody, .opts-btn, .fb, .vmore, .xtoggle, .mob, .no-print { display: none !important; }
+  .cc__scroll { overflow: visible; padding: 0; }
+  .cmpwrap { display: block; }
+  .heads { position: static; border-bottom: 1px solid #999; display: grid !important; }
+  .cmp { display: table !important; font-size: 11pt; }
+  .cmp tr { break-inside: avoid; }
+  .clamp { display: block !important; -webkit-line-clamp: unset !important; overflow: visible !important; }
+  .opts[hidden], [data-print-show][hidden] { display: block !important; }
+  .cmp tbody tr:nth-child(even):not(.grp) { background: none; }
+}
+/* Short screens (e.g. 400% zoom on a laptop): don't pin the top bar, so content keeps the space */
+@media (max-width: 1000px) and (max-height: 480px) { .cc__top { position: static; } .cc { scroll-padding-top: 0; } }
+/* Narrow desktops: a slimmer label column leaves room for the course buttons side by side */
+@media (min-width: 1001px) and (max-width: 1200px) {
+  .cc { padding-inline: 20px; }
+  .heads, .cmpwrap { grid-template-columns: 130px repeat(3, minmax(0, 1fr)); }
+  .heads--2 { grid-template-columns: 130px repeat(2, minmax(0, 1fr)); }
+  .cmp col.c-lab { width: 130px; }
+}
+
+/* Option G (layout as Option F; no questionnaire; view bar above the table): each course is a lane (tinted column) from its title down; facts still line up in rows */
+.heads .ccol { background: #F3F5FA; border-radius: 10px 10px 0 0; padding: 10px 12px 12px; }
+.cmp--d tbody tr:nth-child(even):not(.grp) { background: none; }
+.cmp--d tbody tr { border-bottom: 0; }
+.cmp--d th[scope="row"] { border-bottom: 1px solid #E6E6E6; }
+.cmp--d td { padding: 12px 12px 12px 28px; border-bottom: 3px solid #fff;
+  background: linear-gradient(#F3F5FA, #F3F5FA) right / calc(100% - 16px) 100% no-repeat; }
+.cmp--d td.slotcell { background: #fff; padding: 12px 0 12px 16px; border-bottom: 0; }
+/* Same for every course: one band across the lanes */
+.cmp--d td.same { background: linear-gradient(#E6EAF2, #E6EAF2) right / calc(100% - 16px) 100% no-repeat; color: #2B2F38; }
+.same-tag { display: inline-block; margin: 0 10px 4px 0; padding: 1px 8px; border-radius: 10px; background: #fff; border: 1px solid #C5CCDA; font-size: 11px; font-weight: 700; letter-spacing: .02em; color: #4A5265; vertical-align: 1px; }
+.cmp--d tr.grp th { padding-top: 26px; }
+
+.about-txt { margin: 0; }
+
+/* Careers: Show more / Show less opens the whole row; course page link on the far right once open */
+.xbar { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 12px; }
+.xtoggle { display: inline-flex; align-items: center; gap: 4px; min-height: 28px; margin-top: 4px; padding: 0 2px; font-family: var(--cc-font); font-size: 13px; font-weight: 600; color: #234696; text-decoration: underline; text-underline-offset: 3px; }
+.xtoggle .ico { width: 16px; height: 16px; }
+.xtoggle[aria-expanded="true"] .ico { transform: rotate(180deg); }
+.xtoggle[hidden], .xlink[hidden] { display: none; }
+.xlink { display: inline-flex; align-items: center; gap: 4px; min-height: 28px; margin: 4px 0 0 auto; font-size: 13px; font-weight: 600; color: #234696; text-underline-offset: 3px; }
+.xlink--show { margin-left: 0; }
+.xlink .ico { width: 14px; height: 14px; }
+
+.mob-same { padding: 2px 0 2px 12px; border-left: 3px solid #8E9AB5; font-size: 15px; line-height: 1.47; }
+.mob-same .same-tag { display: table; margin-bottom: 4px; }
+@media (max-width: 1000px) {
+  .xtoggle, .xlink { min-height: 44px; font-size: 14px; }
+}
+@media print {
+  .xbar, .vbar { display: none !important; }
+  .cmp--d td, .cmp--d td.same { background: none; border-bottom: 1px solid #ccc; }
+}
+
+/* Step 2: topic toggles above the comparison */
+.tbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 12px 0 4px; }
+.tbar-h { font-size: 13px; font-weight: 700; color: #3A3F4B; }
+.tbar-h:focus { outline: none; }
+.tbar-h:focus-visible { outline: 3px solid var(--focus); }
+.tbar-list { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.tchip { display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 0 12px; border: 1px solid #8A93A8; border-radius: 17px; background: #fff; font-family: var(--cc-font); font-size: 13px; font-weight: 600; color: #3A3F4B; }
+.tchip .ico { width: 16px; height: 16px; }
+.tchip:hover { border-color: #234696; color: #234696; }
+.tchip[aria-pressed="true"] { background: #234696; border-color: #234696; color: #fff; }
+.tbar-all { font-size: 13px; padding: 6px 4px; min-height: 34px; }
+@media (max-width: 1000px) {
+  .tchip, .tbar-all { min-height: 44px; }
+}
+.linkbtn { display: inline; padding: 0; font: inherit; font-weight: 700; color: #234696; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Option F: two parts, "What's different" then "What's the same" */
+.fsum { display: flex; align-items: center; gap: 8px; margin: 12px 0 0; padding: 10px 14px; border-radius: 8px; background: #EEF1F9; font-size: 14px; color: #1A1A1A; }
+.fsum .ico { width: 20px; height: 20px; color: #234696; flex: none; }
+.cmp--f tr.sec th { padding: 26px 8px 10px; text-align: left; border-bottom: 3px solid #1A1A1A; }
+.cmp--f tr.sec:first-child th { padding-top: 14px; }
+.cmp--f tr.sec th:focus { outline: none; }
+.cmp--f tr.sec th:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; }
+.sec-t { font-size: 18px; font-weight: 700; color: #1A1A1A; }
+.sec-n { display: inline-grid; place-items: center; min-width: 26px; height: 24px; margin-left: 10px; padding: 0 8px; border-radius: 12px; background: #1A1A1A; color: #fff; font-size: 13px; font-weight: 700; vertical-align: 2px; }
+.sec--same .sec-n, .mob-sec--same .sec-n { background: #5C6478; }
+.cmp--f tr.sec--same th { border-bottom-color: #5C6478; }
+.cmp--f tr.sec--same .sec-t { color: #3A3F4B; }
+.cmp--f tr.grp th { padding-top: 18px; }
+.cmp--f tr.sec + tr.grp th { padding-top: 10px; }
+.cmp--f tr.sec-empty td { background: none; padding: 14px 8px 14px 16px; color: #5C5C5C; font-style: italic; }
+.mob-sec { margin-top: 20px; }
+.mob-sec > h3 { font-size: 18px; font-weight: 700; padding-bottom: 6px; border-bottom: 3px solid #1A1A1A; }
+.mob-sec--same > h3 { border-bottom-color: #5C6478; color: #3A3F4B; }
+.mob-sec > h3:focus { outline: none; }
+.mob-sec > h3:focus-visible { outline: 3px solid var(--focus); }
+.mob-sec .mob-grp { margin-top: 12px; }
+.mob-sec .mob-grp > h4 { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #234696; padding-bottom: 4px; border-bottom: 2px solid #234696; }
+.mob-sec .mob-fact > h5 { margin: 0 0 8px; font-size: 15px; font-weight: 700; color: #1A1A1A; }
+.sec-empty-m { margin-top: 10px; color: #5C5C5C; font-style: italic; }
+@media (max-width: 1000px) { .fsum.desk-only { display: none; } }
+@media print { .fsum .linkbtn { display: none; } }
+
+/* Option G: view bar above the table (what's shown), separate from Save/Share/Copy/Print (what you do with it) */
+.vbar { display: grid; gap: 10px; padding: 12px 0 4px; }
+.vbar__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; }
+.vbar .tbar { padding: 0; }
+.vhint { display: flex; align-items: center; gap: 10px; padding: 8px 8px 8px 14px; border-radius: 8px; background: #FFF6E0; border: 1px solid #E8C66A; font-size: 14px; color: #1A1A1A; }
+.vhint > .ico { width: 20px; height: 20px; color: #8A5A00; flex: none; }
+.vhint p { flex: 1; }
+.vhint__x { flex: none; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; color: #5C4400; }
+.vhint__x:hover { background: rgba(0,0,0,.06); }
+.vhint__x .ico { width: 18px; height: 18px; }
+.dswitch { display: inline-flex; align-items: center; gap: 10px; min-height: 36px; padding: 0 4px; font-family: var(--cc-font); font-size: 14px; font-weight: 600; color: #1A1A1A; flex: none; }
+.dswitch__track { position: relative; width: 44px; height: 24px; border-radius: 12px; background: #8A93A8; flex: none; }
+.dswitch__knob { position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.3); }
+.dswitch[aria-checked="true"] .dswitch__track { background: #234696; }
+.dswitch[aria-checked="true"] .dswitch__knob { left: 23px; }
+@media (prefers-reduced-motion: no-preference) { .dswitch__knob { transition: left .15s ease; } }
+.dswitch:focus-visible { outline-offset: 2px; }
+@media (max-width: 1000px) {
+  .dswitch { min-height: 44px; }
+  .vhint__x { width: 44px; height: 44px; }
+}
+
+</style>
+<!-- Microsoft Clarity -->
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zcjijuxicg");
+</script>
+</head>
+<body class="no-scroll">
+<a class="skip-link" href="#main">Skip to main content</a>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14"/></symbol>
+<symbol id="i-person" viewBox="0 0 24 24"><path d="M12 6a2 2 0 1 1 0 4 2 2 0 0 1 0-4m0 10c2.7 0 5.8 1.29 6 2H6c.23-.72 3.31-2 6-2m0-12a4 4 0 1 0 0 8 4 4 0 0 0 0-8m0 10c-2.67 0-8 1.34-8 4v3h16v-3c0-2.66-5.33-4-8-4"/></symbol>
+<symbol id="i-ext" viewBox="0 0 24 24"><path d="M19 19H5V5h7V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2v-7h-2zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3z"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20z"/></symbol>
+<symbol id="i-fwd" viewBox="0 0 24 24"><path d="m12 4-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 18h18v-2H3zm0-5h18v-2H3zm0-7v2h18V6z"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><path d="M11 7h2v2h-2zm0 4h2v6h-2zm1-9C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2m0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8"/></symbol>
+<symbol id="i-gallery" viewBox="0 0 24 24"><path fill="currentColor" d="M9 22h6c5 0 7-2 7-7V9c0-5-2-7-7-7H9C4 2 2 4 2 9v6c0 5 2 7 7 7"/><circle cx="9" cy="8.6" r="1.9" fill="var(--ico-detail,#d1d1d1)"/><path d="m2.7 18.9 4.9-3.3c.8-.5 1.9-.5 2.6.2l.3.3c.8.7 2 .7 2.8 0l4.1-3.6c.8-.7 2-.7 2.8 0l1.6 1.4" fill="none" stroke="var(--ico-detail,#d1d1d1)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></symbol>
+<symbol id="i-share" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92-1.31-2.92-2.92-2.92z"/></symbol>
+<symbol id="i-print" viewBox="0 0 24 24"><path d="M19 8H5c-1.66 0-3 1.34-3 3v6h4v4h12v-4h4v-6c0-1.66-1.34-3-3-3zm-3 11H8v-5h8v5zm3-7c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm-1-9H6v4h12V3z"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zM9 14H7v-2h2v2zm4 0h-2v-2h2v2zm4 0h-2v-2h2v2zm-8 4H7v-2h2v2zm4 0h-2v-2h2v2zm4 0h-2v-2h2v2z"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M21 5c-1.11-.35-2.33-.5-3.5-.5-1.95 0-4.05.4-5.5 1.5-1.45-1.1-3.55-1.5-5.5-1.5S2.45 4.9 1 6v14.65c0 .25.25.5.5.5.1 0 .15-.05.25-.05C3.1 20.45 5.05 20 6.5 20c1.95 0 4.05.4 5.5 1.5 1.35-.85 3.8-1.5 5.5-1.5 1.65 0 3.35.3 4.75 1.05.1.05.15.05.25.05.25 0 .5-.25.5-.5V6c-.6-.45-1.25-.75-2-1zm0 13.5c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5V8c1.35-.85 3.8-1.5 5.5-1.5 1.2 0 2.4.15 3.5.5v11.5z"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M16.5 3c-1.74 0-3.41.81-4.5 2.09C10.91 3.81 9.24 3 7.5 3 4.42 3 2 5.42 2 8.5c0 3.78 3.4 6.86 8.55 11.54L12 21.35l1.45-1.32C18.6 15.36 22 12.28 22 8.5 22 5.42 19.58 3 16.5 3zm-4.4 15.55-.1.1-.1-.1C7.14 14.24 4 11.39 4 8.5 4 6.5 5.5 5 7.5 5c1.54 0 3.04.99 3.57 2.36h1.87C13.46 5.99 14.96 5 16.5 5c2 0 3.5 1.5 3.5 3.5 0 2.89-3.14 5.74-7.9 10.05z"/></symbol>
+<symbol id="i-heart-fill" viewBox="0 0 24 24"><path d="m12 21.35-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></symbol>
+<symbol id="i-add" viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></symbol>
+<symbol id="i-more" viewBox="0 0 24 24"><path d="M6 10c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm12 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm-6 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></symbol>
+<symbol id="i-table" viewBox="0 0 24 24"><path d="M3 3v18h18V3H3zm8 16H5v-6h6v6zm0-8H5V5h6v6zm8 8h-6v-6h6v6zm0-8h-6V5h6v6z"/></symbol>
+<symbol id="i-cols" viewBox="0 0 24 24"><path d="M3 5v14h18V5H3zm5.33 12H5V7h3.33v10zm5.34 0h-3.33V7h3.33v10zM19 17h-3.33V7H19v10z"/></symbol>
+</svg>
+<header class="wf-hdr"><div class="wf-hdr__in"><a class="logo" href="#" data-proto="University of Portsmouth home" aria-label="University of Portsmouth home"><svg class="logo-svg" viewBox="0 0 134 48" fill="currentColor" aria-hidden="true" focusable="false"><path transform="translate(0 0)" d="M24.7211 0 L0 0 L0 24.8238 C0 31.6823 5.53391 37.2369 12.3594 37.2369 L12.3594 12.4108 L24.7211 0 Z"/><path transform="translate(14.048 12.411)" d="M0 35.5431 L0 0 L10.6702 0 C17.498 0 23.0319 5.55923 23.0319 12.4131 C23.0319 19.2669 17.498 24.8262 10.6702 24.8262 L0 35.5408 L0 35.5431 Z"/><path transform="translate(16.438 2.405)" d="M8.27789 0 L0 8.31231 L8.27789 8.31 L8.27789 0 Z"/><path transform="translate(43.472 12.035)" d="M3.94184 9.73933 C1.3467 9.73933 0 8.1736 0 5.89556 L0 0 L1.8291 0 L1.8291 5.86868 C1.8291 7.23282 2.48347 8.1624 3.94407 8.1624 C5.40467 8.1624 6.0568 7.23058 6.0568 5.86868 L6.0568 0 L7.8859 0 L7.8859 5.89556 C7.8859 8.17584 6.5392 9.73933 3.94184 9.73933 Z"/><path transform="translate(52.86 12.033)" d="M6.15507 9.56461 L1.80007 2.99482 L1.80007 9.56461 L0 9.56461 L0 0 L1.943 0 L6.23993 6.47571 L6.23993 0 L8.04224 0 L8.04224 9.56461 L6.15507 9.56461 Z"/><path transform="translate(62.549 12.033)" d="M1.85813 0 L0 0 L0 9.56461 L1.85813 9.56461 L1.85813 0 Z"/><path transform="translate(65.441 12.033)" d="M5.34884 9.56461 L3.33437 9.56461 L0 0 L1.943 0 L4.38181 7.29777 L6.80944 0 L8.65194 0 L5.34884 9.56461 Z"/><path transform="translate(75.129 12.033)" d="M0 9.56461 L0 0 L7.1623 0 L7.1623 1.57917 L1.8291 1.57917 L1.8291 3.80568 L6.5258 3.80568 L6.5258 5.36917 L1.8291 5.36917 L1.8291 7.98768 L7.1623 7.98768 L7.1623 9.56461 L0 9.56461 Z"/><path transform="translate(83.683 12.033)" d="M4.2411 1.52541 L1.83133 1.52541 L1.83133 4.38583 L4.27013 4.38583 C5.3064 4.38583 5.9027 3.87288 5.9027 2.97018 C5.9027 2.19964 5.27736 1.52541 4.2411 1.52541 Z M5.74413 9.56461 L4.07136 5.94932 L1.84473 5.94932 L1.84473 9.56461 L0 9.56461 L0 0 L4.2411 0 C6.63746 0 7.72956 1.42909 7.72956 2.96794 C7.72956 4.2492 6.99256 5.25941 5.88706 5.65141 L7.72956 9.56237 L5.74413 9.56237 L5.74413 9.56461 Z"/><path transform="translate(91.998 11.857)" d="M7.23153 8.89038 C6.4655 9.61837 5.28853 9.91628 4.05573 9.91628 C2.99043 9.91628 1.87154 9.64525 1.04967 8.9307 C0.453369 8.41775 0 7.60913 0 6.70419 L1.87153 6.70419 C1.87153 7.17682 2.0971 7.59345 2.39637 7.87792 C2.82294 8.28335 3.50187 8.39087 4.08477 8.39087 C4.77934 8.39087 5.4471 8.25648 5.829 7.87792 C6.0568 7.64945 6.22653 7.41873 6.22653 6.96178 C6.22653 6.26067 5.65927 5.93588 5.03394 5.82836 C4.35277 5.70741 3.47507 5.68053 2.8073 5.57077 C1.41817 5.35573 0.254603 4.49111 0.254603 2.90074 C0.254603 2.14588 0.609704 1.51197 1.13454 1.01246 C1.80007 0.391992 2.9078 0 4.08477 0 C5.16347 0 6.21313 0.324794 6.8943 0.929582 C7.4906 1.46941 7.90153 2.17052 7.91493 2.9657 L6.0434 2.9657 C6.03 2.62747 5.84463 2.2646 5.60343 2.02268 C5.27737 1.69789 4.6096 1.50973 4.07137 1.50973 C3.5041 1.50973 2.85196 1.63069 2.44103 2.03612 C2.22663 2.25116 2.09933 2.49531 2.09933 2.84474 C2.09933 3.46521 2.5259 3.78776 3.11997 3.88408 C3.7587 3.97816 4.65203 4.04536 5.30417 4.126 C6.8072 4.32983 8.07127 5.25942 8.07127 6.89234 C8.07127 7.78384 7.72957 8.41775 7.23377 8.88814"/><path transform="translate(101.355 12.033)" d="M1.85813 0 L0 0 L0 9.56461 L1.85813 9.56461 L1.85813 0 Z"/><path transform="translate(104.478 12.033)" d="M4.80837 1.61949 L4.80837 9.56461 L2.97704 9.56461 L2.97704 1.61949 L0 1.61949 L0 0 L7.78763 0 L7.78763 1.61949 L4.80837 1.61949 Z"/><path transform="translate(113.058 12.033)" d="M5.33319 5.89556 L5.33319 9.56461 L3.49069 9.56461 L3.49069 5.89556 L0 0 L1.98543 0 L4.4689 4.12824 L6.95013 0 L8.85069 0 L5.33319 5.89556 Z"/><path transform="translate(43.758 24.371)" d="M3.88377 1.52541 L1.82017 1.52541 L1.82017 4.62551 L3.88377 4.62551 C5.10764 4.62551 5.6615 4.0028 5.6615 3.08218 C5.6615 2.16156 5.1054 1.52541 3.88377 1.52541 Z M3.95523 6.1554 L1.82017 6.1554 L1.82017 9.59373 L0 9.59373 L0 0 L3.95523 0 C6.27343 0 7.5107 1.23197 7.5107 3.07322 C7.5107 4.91446 6.27343 6.15764 3.95523 6.15764"/><path transform="translate(51.695 24.191)" d="M5.7754 2.2198 C5.37786 1.81436 4.76593 1.58365 4.18303 1.58365 C3.60013 1.58365 2.9882 1.81436 2.58843 2.2198 C1.89163 2.9097 1.8626 4.10136 1.8626 4.98166 C1.8626 5.86196 1.89163 7.03794 2.58843 7.72785 C2.98597 8.13328 3.5979 8.36399 4.18303 8.36399 C4.76817 8.36399 5.37786 8.13552 5.7754 7.72785 C6.4722 7.03794 6.50123 5.86196 6.50123 4.98166 C6.50123 4.10136 6.47443 2.9097 5.7754 2.2198 Z M7.08413 8.86351 C6.31587 9.59373 5.26397 9.9454 4.18303 9.9454 C3.1021 9.9454 2.04797 9.59373 1.2797 8.86351 C0.183132 7.82193 0 6.54963 0 4.97942 C0 3.40921 0.183132 2.12348 1.2797 1.0819 C2.04797 0.351673 3.09987 0 4.18303 0 C5.2662 0 6.31587 0.351673 7.08413 1.0819 C8.1807 2.12348 8.36384 3.40921 8.36384 4.97942 C8.36384 6.54963 8.17847 7.82193 7.08413 8.86351 Z"/><path transform="translate(61.124 24.369)" d="M4.2545 1.52765 L1.8358 1.52765 L1.8358 4.39703 L4.28353 4.39703 C5.32203 4.39703 5.92057 3.88408 5.92057 2.9769 C5.92057 2.20412 5.29523 1.52765 4.25673 1.52765 M5.762 9.59373 L4.08253 5.96724 L1.8492 5.96724 L1.8492 9.59373 L0 9.59373 L0 0 L4.25227 0 C6.65757 0 7.7519 1.43357 7.7519 2.9769 C7.7519 4.2604 7.01267 5.27734 5.9027 5.66933 L7.7519 9.59373 L5.75977 9.59373 L5.762 9.59373 Z"/><path transform="translate(69.403 24.369)" d="M4.82399 1.62397 L4.82399 9.59373 L2.9882 9.59373 L2.9882 1.62397 L0 1.62397 L0 0 L7.80997 0 L7.80997 1.62397 L4.82399 1.62397 Z"/><path transform="translate(77.483 24.189)" d="M7.25387 8.92174 C6.4856 9.65197 5.30416 9.94988 4.0669 9.94988 C2.99936 9.94988 1.876 9.67885 1.0519 8.95982 C0.453365 8.44687 0 7.63377 0 6.72659 L1.87823 6.72659 C1.87823 7.20146 2.10604 7.61809 2.40307 7.9048 C2.82964 8.31023 3.51303 8.41775 4.09593 8.41775 C4.79273 8.41775 5.46273 8.28335 5.84686 7.9048 C6.07467 7.67633 6.2444 7.44337 6.2444 6.98418 C6.2444 6.28083 5.67713 5.95604 5.04956 5.84628 C4.36616 5.72533 3.48623 5.69621 2.81623 5.58869 C1.42263 5.37365 0.254596 4.50679 0.254596 2.90746 C0.254596 2.15036 0.611933 1.51421 1.13677 1.0147 C1.80453 0.391992 2.9145 0 4.09593 0 C5.17687 0 6.22877 0.324794 6.91217 0.931822 C7.50847 1.47389 7.92164 2.17724 7.93727 2.9769 L6.05903 2.9769 C6.04563 2.63867 5.86027 2.27356 5.61907 2.0294 C5.29077 1.70461 4.623 1.51421 4.08253 1.51421 C3.51303 1.51421 2.85867 1.63741 2.4455 2.04284 C2.2311 2.26012 2.1038 2.50203 2.1038 2.8537 C2.1038 3.47641 2.53037 3.8012 3.1289 3.89528 C3.76764 3.98936 4.66543 4.0588 5.3198 4.13944 C6.8273 4.34327 8.0936 5.27734 8.0936 6.91474 C8.0936 7.80848 7.7519 8.44463 7.25387 8.91726"/><path transform="translate(86.87 24.369)" d="M8.35043 9.59373 L8.35043 2.74619 L5.73297 9.45933 L4.3818 9.45933 L1.77773 2.66555 L1.77773 9.59373 L0 9.59373 L0 0 L2.47453 0 L5.12103 6.8341 L7.78317 0 L10.1282 0 L10.1282 9.59373 L8.35043 9.59373 Z"/><path transform="translate(98.065 24.192)" d="M5.7754 2.2198 C5.37786 1.81436 4.76593 1.58365 4.18303 1.58365 C3.60013 1.58365 2.9882 1.81436 2.59067 2.2198 C1.89387 2.9097 1.86483 4.10136 1.86483 4.98166 C1.86483 5.86196 1.89387 7.03794 2.59067 7.72785 C2.9882 8.13328 3.60013 8.36399 4.18303 8.36399 C4.76593 8.36399 5.37786 8.13552 5.7754 7.72785 C6.4722 7.03794 6.50123 5.86196 6.50123 4.98166 C6.50123 4.10136 6.4722 2.9097 5.7754 2.2198 Z M7.08413 8.86351 C6.31587 9.59373 5.26173 9.9454 4.1808 9.9454 C3.09987 9.9454 2.04573 9.59373 1.2797 8.86351 C0.183129 7.82193 0 6.54963 0 4.97942 C0 3.40921 0.183129 2.12348 1.2797 1.0819 C2.04796 0.351673 3.09987 0 4.1808 0 C5.26173 0 6.31363 0.351673 7.08413 1.0819 C8.17847 2.12348 8.36383 3.40921 8.36383 4.97942 C8.36383 6.54963 8.17847 7.82193 7.08413 8.86351 Z"/><path transform="translate(107.566 24.369)" d="M3.95523 9.77069 C1.3534 9.77069 0 8.20048 0 5.91348 L0 0 L1.83579 0 L1.83579 5.8866 C1.83579 7.25298 2.49016 8.18704 3.95523 8.18704 C5.4203 8.18704 6.07466 7.25298 6.07466 5.8866 L6.07466 0 L7.91046 0 L7.91046 5.91348 C7.91046 8.20048 6.5593 9.77069 3.95523 9.77069 Z"/><path transform="translate(116.457 24.369)" d="M4.82176 1.62397 L4.82176 9.59373 L2.98597 9.59373 L2.98597 1.62397 L0 1.62397 L0 0 L7.80996 0 L7.80996 1.62397 L4.82176 1.62397 Z"/><path transform="translate(125.176 24.369)" d="M5.97417 9.59373 L5.97417 5.41173 L1.83581 5.41173 L1.83581 9.59373 L0 9.59373 L0 0 L1.83581 0 L1.83581 3.74744 L5.97417 3.74744 L5.97417 0 L7.80997 0 L7.80997 9.59373 L5.97417 9.59373 Z"/><path transform="translate(122.144 14.539)" d="M4.17634 1.60157 C3.88824 1.30813 3.44604 1.14238 3.02394 1.14238 C2.60184 1.14238 2.15963 1.30813 1.87153 1.60157 C1.3668 2.10108 1.34671 2.96122 1.34671 3.59737 C1.34671 4.23352 1.3668 5.0847 1.87153 5.58197 C2.15963 5.8754 2.60184 6.04116 3.02394 6.04116 C3.44604 6.04116 3.88824 5.8754 4.17634 5.58197 C4.68107 5.08246 4.70118 4.23352 4.70118 3.59737 C4.70118 2.96122 4.68107 2.10108 4.17634 1.60157 Z M5.12327 6.40403 C4.56717 6.93266 3.80561 7.18578 3.02394 7.18578 C2.24228 7.18578 1.4807 6.93042 0.924603 6.40403 C0.13177 5.65141 0 4.73079 0 3.59737 C0 2.46395 0.134003 1.53437 0.924603 0.781744 C1.4807 0.255354 2.24228 0 3.02394 0 C3.80561 0 4.56717 0.255354 5.12327 0.781744 C5.9161 1.53437 6.04787 2.46395 6.04787 3.59737 C6.04787 4.73079 5.91387 5.65141 5.12327 6.40403 Z"/><path transform="translate(128.959 14.664)" d="M1.3266 1.14238 L1.3266 3.00154 L4.64087 3.00154 L4.64087 4.14616 L1.3266 4.14616 L1.3266 6.93266 L0 6.93266 L0 0 L5.04064 0 L5.04064 1.14238 L1.3266 1.14238 Z"/></svg></a><p class="wf-note"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-info"/></svg><span>Header placeholder - not part of this test</span></p><div class="wf-bars" aria-hidden="true"><span></span><span></span><span></span><span></span><span class="w"></span></div></div></header>
+<main id="main" tabindex="-1" aria-hidden="true">
+  <section class="wrap wf-hero" aria-label="Page introduction placeholder">
+  <div class="wf-hero__t" aria-hidden="true">
+    <div class="wf" style="width:20%;height:12px;"></div><div class="wf" style="width:75%;height:44px;"></div><div class="wf" style="width:68%;height:44px;"></div><div class="wf" style="width:52%;height:44px;"></div>
+    <div style="height:8px"></div><div class="wf" style="width:62%;height:10px;"></div><div class="wf" style="width:55%;height:10px;"></div>
+    <div style="display:flex;gap:16px;margin-top:10px"><div class="wf" style="width:140px;height:48px;border-radius:8px"></div><div class="wf" style="width:120px;height:48px;border-radius:8px"></div></div>
+    
+  </div>
+  <div class="wf wf-hero__img" aria-hidden="true"></div>
+</section>
+  <section class="wrap wf-sec" aria-hidden="true"><div style="display:grid;gap:18px"><div class="wf" style="width:36%;height:22px;"></div><div class="wf-row3"><div><div class="wf-ico"><i></i><b></b></div><div class="wf" style="width:55%;height:12px;"></div><div class="wf" style="width:95%;height:8px;"></div><div class="wf" style="width:60%;height:8px;"></div></div><div><div class="wf-ico"><i></i><b></b></div><div class="wf" style="width:55%;height:12px;"></div><div class="wf" style="width:95%;height:8px;"></div><div class="wf" style="width:60%;height:8px;"></div></div><div><div class="wf-ico"><i></i><b></b></div><div class="wf" style="width:55%;height:12px;"></div><div class="wf" style="width:95%;height:8px;"></div><div class="wf" style="width:60%;height:8px;"></div></div></div></div></section>
+  <section class="wrap wf-sec" aria-hidden="true"><div style="display:grid;gap:24px"><div class="wf" style="width:26%;height:14px;"></div><div class="wf-row2"><div class="wf"></div><div class="wf"></div></div></div></section>
+</main>
+<footer class="wf-ftr"><div class="wrap wf-ftr__in"><a class="logo" href="#" data-proto="University of Portsmouth home" aria-label="University of Portsmouth home"><svg class="logo-svg" viewBox="0 0 134 48" fill="currentColor" aria-hidden="true" focusable="false"><path transform="translate(0 0)" d="M24.7211 0 L0 0 L0 24.8238 C0 31.6823 5.53391 37.2369 12.3594 37.2369 L12.3594 12.4108 L24.7211 0 Z"/><path transform="translate(14.048 12.411)" d="M0 35.5431 L0 0 L10.6702 0 C17.498 0 23.0319 5.55923 23.0319 12.4131 C23.0319 19.2669 17.498 24.8262 10.6702 24.8262 L0 35.5408 L0 35.5431 Z"/><path transform="translate(16.438 2.405)" d="M8.27789 0 L0 8.31231 L8.27789 8.31 L8.27789 0 Z"/><path transform="translate(43.472 12.035)" d="M3.94184 9.73933 C1.3467 9.73933 0 8.1736 0 5.89556 L0 0 L1.8291 0 L1.8291 5.86868 C1.8291 7.23282 2.48347 8.1624 3.94407 8.1624 C5.40467 8.1624 6.0568 7.23058 6.0568 5.86868 L6.0568 0 L7.8859 0 L7.8859 5.89556 C7.8859 8.17584 6.5392 9.73933 3.94184 9.73933 Z"/><path transform="translate(52.86 12.033)" d="M6.15507 9.56461 L1.80007 2.99482 L1.80007 9.56461 L0 9.56461 L0 0 L1.943 0 L6.23993 6.47571 L6.23993 0 L8.04224 0 L8.04224 9.56461 L6.15507 9.56461 Z"/><path transform="translate(62.549 12.033)" d="M1.85813 0 L0 0 L0 9.56461 L1.85813 9.56461 L1.85813 0 Z"/><path transform="translate(65.441 12.033)" d="M5.34884 9.56461 L3.33437 9.56461 L0 0 L1.943 0 L4.38181 7.29777 L6.80944 0 L8.65194 0 L5.34884 9.56461 Z"/><path transform="translate(75.129 12.033)" d="M0 9.56461 L0 0 L7.1623 0 L7.1623 1.57917 L1.8291 1.57917 L1.8291 3.80568 L6.5258 3.80568 L6.5258 5.36917 L1.8291 5.36917 L1.8291 7.98768 L7.1623 7.98768 L7.1623 9.56461 L0 9.56461 Z"/><path transform="translate(83.683 12.033)" d="M4.2411 1.52541 L1.83133 1.52541 L1.83133 4.38583 L4.27013 4.38583 C5.3064 4.38583 5.9027 3.87288 5.9027 2.97018 C5.9027 2.19964 5.27736 1.52541 4.2411 1.52541 Z M5.74413 9.56461 L4.07136 5.94932 L1.84473 5.94932 L1.84473 9.56461 L0 9.56461 L0 0 L4.2411 0 C6.63746 0 7.72956 1.42909 7.72956 2.96794 C7.72956 4.2492 6.99256 5.25941 5.88706 5.65141 L7.72956 9.56237 L5.74413 9.56237 L5.74413 9.56461 Z"/><path transform="translate(91.998 11.857)" d="M7.23153 8.89038 C6.4655 9.61837 5.28853 9.91628 4.05573 9.91628 C2.99043 9.91628 1.87154 9.64525 1.04967 8.9307 C0.453369 8.41775 0 7.60913 0 6.70419 L1.87153 6.70419 C1.87153 7.17682 2.0971 7.59345 2.39637 7.87792 C2.82294 8.28335 3.50187 8.39087 4.08477 8.39087 C4.77934 8.39087 5.4471 8.25648 5.829 7.87792 C6.0568 7.64945 6.22653 7.41873 6.22653 6.96178 C6.22653 6.26067 5.65927 5.93588 5.03394 5.82836 C4.35277 5.70741 3.47507 5.68053 2.8073 5.57077 C1.41817 5.35573 0.254603 4.49111 0.254603 2.90074 C0.254603 2.14588 0.609704 1.51197 1.13454 1.01246 C1.80007 0.391992 2.9078 0 4.08477 0 C5.16347 0 6.21313 0.324794 6.8943 0.929582 C7.4906 1.46941 7.90153 2.17052 7.91493 2.9657 L6.0434 2.9657 C6.03 2.62747 5.84463 2.2646 5.60343 2.02268 C5.27737 1.69789 4.6096 1.50973 4.07137 1.50973 C3.5041 1.50973 2.85196 1.63069 2.44103 2.03612 C2.22663 2.25116 2.09933 2.49531 2.09933 2.84474 C2.09933 3.46521 2.5259 3.78776 3.11997 3.88408 C3.7587 3.97816 4.65203 4.04536 5.30417 4.126 C6.8072 4.32983 8.07127 5.25942 8.07127 6.89234 C8.07127 7.78384 7.72957 8.41775 7.23377 8.88814"/><path transform="translate(101.355 12.033)" d="M1.85813 0 L0 0 L0 9.56461 L1.85813 9.56461 L1.85813 0 Z"/><path transform="translate(104.478 12.033)" d="M4.80837 1.61949 L4.80837 9.56461 L2.97704 9.56461 L2.97704 1.61949 L0 1.61949 L0 0 L7.78763 0 L7.78763 1.61949 L4.80837 1.61949 Z"/><path transform="translate(113.058 12.033)" d="M5.33319 5.89556 L5.33319 9.56461 L3.49069 9.56461 L3.49069 5.89556 L0 0 L1.98543 0 L4.4689 4.12824 L6.95013 0 L8.85069 0 L5.33319 5.89556 Z"/><path transform="translate(43.758 24.371)" d="M3.88377 1.52541 L1.82017 1.52541 L1.82017 4.62551 L3.88377 4.62551 C5.10764 4.62551 5.6615 4.0028 5.6615 3.08218 C5.6615 2.16156 5.1054 1.52541 3.88377 1.52541 Z M3.95523 6.1554 L1.82017 6.1554 L1.82017 9.59373 L0 9.59373 L0 0 L3.95523 0 C6.27343 0 7.5107 1.23197 7.5107 3.07322 C7.5107 4.91446 6.27343 6.15764 3.95523 6.15764"/><path transform="translate(51.695 24.191)" d="M5.7754 2.2198 C5.37786 1.81436 4.76593 1.58365 4.18303 1.58365 C3.60013 1.58365 2.9882 1.81436 2.58843 2.2198 C1.89163 2.9097 1.8626 4.10136 1.8626 4.98166 C1.8626 5.86196 1.89163 7.03794 2.58843 7.72785 C2.98597 8.13328 3.5979 8.36399 4.18303 8.36399 C4.76817 8.36399 5.37786 8.13552 5.7754 7.72785 C6.4722 7.03794 6.50123 5.86196 6.50123 4.98166 C6.50123 4.10136 6.47443 2.9097 5.7754 2.2198 Z M7.08413 8.86351 C6.31587 9.59373 5.26397 9.9454 4.18303 9.9454 C3.1021 9.9454 2.04797 9.59373 1.2797 8.86351 C0.183132 7.82193 0 6.54963 0 4.97942 C0 3.40921 0.183132 2.12348 1.2797 1.0819 C2.04797 0.351673 3.09987 0 4.18303 0 C5.2662 0 6.31587 0.351673 7.08413 1.0819 C8.1807 2.12348 8.36384 3.40921 8.36384 4.97942 C8.36384 6.54963 8.17847 7.82193 7.08413 8.86351 Z"/><path transform="translate(61.124 24.369)" d="M4.2545 1.52765 L1.8358 1.52765 L1.8358 4.39703 L4.28353 4.39703 C5.32203 4.39703 5.92057 3.88408 5.92057 2.9769 C5.92057 2.20412 5.29523 1.52765 4.25673 1.52765 M5.762 9.59373 L4.08253 5.96724 L1.8492 5.96724 L1.8492 9.59373 L0 9.59373 L0 0 L4.25227 0 C6.65757 0 7.7519 1.43357 7.7519 2.9769 C7.7519 4.2604 7.01267 5.27734 5.9027 5.66933 L7.7519 9.59373 L5.75977 9.59373 L5.762 9.59373 Z"/><path transform="translate(69.403 24.369)" d="M4.82399 1.62397 L4.82399 9.59373 L2.9882 9.59373 L2.9882 1.62397 L0 1.62397 L0 0 L7.80997 0 L7.80997 1.62397 L4.82399 1.62397 Z"/><path transform="translate(77.483 24.189)" d="M7.25387 8.92174 C6.4856 9.65197 5.30416 9.94988 4.0669 9.94988 C2.99936 9.94988 1.876 9.67885 1.0519 8.95982 C0.453365 8.44687 0 7.63377 0 6.72659 L1.87823 6.72659 C1.87823 7.20146 2.10604 7.61809 2.40307 7.9048 C2.82964 8.31023 3.51303 8.41775 4.09593 8.41775 C4.79273 8.41775 5.46273 8.28335 5.84686 7.9048 C6.07467 7.67633 6.2444 7.44337 6.2444 6.98418 C6.2444 6.28083 5.67713 5.95604 5.04956 5.84628 C4.36616 5.72533 3.48623 5.69621 2.81623 5.58869 C1.42263 5.37365 0.254596 4.50679 0.254596 2.90746 C0.254596 2.15036 0.611933 1.51421 1.13677 1.0147 C1.80453 0.391992 2.9145 0 4.09593 0 C5.17687 0 6.22877 0.324794 6.91217 0.931822 C7.50847 1.47389 7.92164 2.17724 7.93727 2.9769 L6.05903 2.9769 C6.04563 2.63867 5.86027 2.27356 5.61907 2.0294 C5.29077 1.70461 4.623 1.51421 4.08253 1.51421 C3.51303 1.51421 2.85867 1.63741 2.4455 2.04284 C2.2311 2.26012 2.1038 2.50203 2.1038 2.8537 C2.1038 3.47641 2.53037 3.8012 3.1289 3.89528 C3.76764 3.98936 4.66543 4.0588 5.3198 4.13944 C6.8273 4.34327 8.0936 5.27734 8.0936 6.91474 C8.0936 7.80848 7.7519 8.44463 7.25387 8.91726"/><path transform="translate(86.87 24.369)" d="M8.35043 9.59373 L8.35043 2.74619 L5.73297 9.45933 L4.3818 9.45933 L1.77773 2.66555 L1.77773 9.59373 L0 9.59373 L0 0 L2.47453 0 L5.12103 6.8341 L7.78317 0 L10.1282 0 L10.1282 9.59373 L8.35043 9.59373 Z"/><path transform="translate(98.065 24.192)" d="M5.7754 2.2198 C5.37786 1.81436 4.76593 1.58365 4.18303 1.58365 C3.60013 1.58365 2.9882 1.81436 2.59067 2.2198 C1.89387 2.9097 1.86483 4.10136 1.86483 4.98166 C1.86483 5.86196 1.89387 7.03794 2.59067 7.72785 C2.9882 8.13328 3.60013 8.36399 4.18303 8.36399 C4.76593 8.36399 5.37786 8.13552 5.7754 7.72785 C6.4722 7.03794 6.50123 5.86196 6.50123 4.98166 C6.50123 4.10136 6.4722 2.9097 5.7754 2.2198 Z M7.08413 8.86351 C6.31587 9.59373 5.26173 9.9454 4.1808 9.9454 C3.09987 9.9454 2.04573 9.59373 1.2797 8.86351 C0.183129 7.82193 0 6.54963 0 4.97942 C0 3.40921 0.183129 2.12348 1.2797 1.0819 C2.04796 0.351673 3.09987 0 4.1808 0 C5.26173 0 6.31363 0.351673 7.08413 1.0819 C8.17847 2.12348 8.36383 3.40921 8.36383 4.97942 C8.36383 6.54963 8.17847 7.82193 7.08413 8.86351 Z"/><path transform="translate(107.566 24.369)" d="M3.95523 9.77069 C1.3534 9.77069 0 8.20048 0 5.91348 L0 0 L1.83579 0 L1.83579 5.8866 C1.83579 7.25298 2.49016 8.18704 3.95523 8.18704 C5.4203 8.18704 6.07466 7.25298 6.07466 5.8866 L6.07466 0 L7.91046 0 L7.91046 5.91348 C7.91046 8.20048 6.5593 9.77069 3.95523 9.77069 Z"/><path transform="translate(116.457 24.369)" d="M4.82176 1.62397 L4.82176 9.59373 L2.98597 9.59373 L2.98597 1.62397 L0 1.62397 L0 0 L7.80996 0 L7.80996 1.62397 L4.82176 1.62397 Z"/><path transform="translate(125.176 24.369)" d="M5.97417 9.59373 L5.97417 5.41173 L1.83581 5.41173 L1.83581 9.59373 L0 9.59373 L0 0 L1.83581 0 L1.83581 3.74744 L5.97417 3.74744 L5.97417 0 L7.80997 0 L7.80997 9.59373 L5.97417 9.59373 Z"/><path transform="translate(122.144 14.539)" d="M4.17634 1.60157 C3.88824 1.30813 3.44604 1.14238 3.02394 1.14238 C2.60184 1.14238 2.15963 1.30813 1.87153 1.60157 C1.3668 2.10108 1.34671 2.96122 1.34671 3.59737 C1.34671 4.23352 1.3668 5.0847 1.87153 5.58197 C2.15963 5.8754 2.60184 6.04116 3.02394 6.04116 C3.44604 6.04116 3.88824 5.8754 4.17634 5.58197 C4.68107 5.08246 4.70118 4.23352 4.70118 3.59737 C4.70118 2.96122 4.68107 2.10108 4.17634 1.60157 Z M5.12327 6.40403 C4.56717 6.93266 3.80561 7.18578 3.02394 7.18578 C2.24228 7.18578 1.4807 6.93042 0.924603 6.40403 C0.13177 5.65141 0 4.73079 0 3.59737 C0 2.46395 0.134003 1.53437 0.924603 0.781744 C1.4807 0.255354 2.24228 0 3.02394 0 C3.80561 0 4.56717 0.255354 5.12327 0.781744 C5.9161 1.53437 6.04787 2.46395 6.04787 3.59737 C6.04787 4.73079 5.91387 5.65141 5.12327 6.40403 Z"/><path transform="translate(128.959 14.664)" d="M1.3266 1.14238 L1.3266 3.00154 L4.64087 3.00154 L4.64087 4.14616 L1.3266 4.14616 L1.3266 6.93266 L0 6.93266 L0 0 L5.04064 0 L5.04064 1.14238 L1.3266 1.14238 Z"/></svg></a><p class="wf-note"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-info"/></svg><span>Footer placeholder - not part of this test</span></p><div class="wf-ftr__bars" aria-hidden="true"><span></span><span></span><span></span><span></span></div></div></footer>
+<div class="cc-scrim"></div>
+<section class="cc" role="dialog" aria-modal="true" aria-labelledby="cc-h" tabindex="-1">
+  <div class="cc__top">
+    <div class="cc__title"><h2 id="cc-h" tabindex="-1">Comparing courses</h2></div>
+    <div class="tools" role="group" aria-label="Save, share and print this comparison"><button type="button" class="cc__btn tool" data-tool="save" aria-pressed="false"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-heart"/></svg><span>Save</span></button><button type="button" class="cc__btn tool" data-tool="share"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-share"/></svg><span>Share</span></button><button type="button" class="cc__btn tool" data-tool="copy"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-copy"/></svg><span>Copy</span></button><button type="button" class="cc__btn tool" data-tool="print"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-print"/></svg><span>Print</span></button><button type="button" class="cc__btn tool" data-tool="pdf"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-download"/></svg><span>Download as PDF</span></button></div>
+    <div class="amenu tools-menu">
+      <button type="button" class="cc__btn" id="amenu-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="amenu-list" aria-label="Save, share or print"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-more"/></svg><span class="btn-txt">Save, share or print</span><svg class="ico ico-chev" aria-hidden="true" focusable="false"><use href="#i-chev"/></svg></button>
+      <ul class="amenu__list" id="amenu-list" role="menu" aria-labelledby="amenu-btn" hidden><li role="none"><button type="button" role="menuitemcheckbox" tabindex="-1" class="amenu__item" data-tool="save" aria-checked="false"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-heart"/></svg><span>Save comparison</span></button></li><li role="none"><button type="button" role="menuitem" tabindex="-1" class="amenu__item" data-tool="share"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-share"/></svg><span>Share</span></button></li><li role="none"><button type="button" role="menuitem" tabindex="-1" class="amenu__item" data-tool="copy"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-copy"/></svg><span>Copy comparison as text</span></button></li><li role="none"><button type="button" role="menuitem" tabindex="-1" class="amenu__item" data-tool="print"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-print"/></svg><span>Print</span></button></li><li role="none"><button type="button" role="menuitem" tabindex="-1" class="amenu__item" data-tool="pdf"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-download"/></svg><span>Download as PDF</span></button></li></ul>
+    </div>
+    <div class="cc__acts">
+      <button type="button" class="cc__btn cc__btn--quiet" data-tool="clear">Clear all</button>
+      <button type="button" class="cc__btn" data-cc-close aria-label="Close comparison"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-close"/></svg><span class="btn-txt">Close</span></button>
+    </div>
+  </div>
+  <div class="cc__scroll" tabindex="0" aria-label="Comparison details, scrollable">
+    <div id="cc-body"></div>
+    <div class="cc__foot">
+      <p>Source: current course pages (use “View course”). September 2027 entry. Module availability may change.</p>
+      <div class="fb" id="fb"><span>Was this comparison helpful?</span><button type="button" class="fb__btn" data-fb="yes">Yes</button><button type="button" class="fb__btn" data-fb="no">No</button></div>
+    </div>
+  </div>
+  <p class="visually-hidden" id="cc-live" aria-live="polite"></p>
+</section>
+<div class="toast" role="status" aria-live="polite"></div>
+<script>
+
+/* Option G: opens straight on the comparison (no questionnaire step).
+   A view bar above the table holds the topic toggles and an "Only show differences" switch.
+   Default order as Option F: "What's different" first, then "What's the same" (each fact once).
+   A small, dismissible hint invites people to focus on the topics that matter to them. */
+(function () {
+  var TOPICS = [
+    { id: "entry", t: "Entry requirements and fees", d: "Typical offer, fees, course level and award", keys: ["level", "award", "offer", "fees"] },
+    { id: "options", t: "Study options", d: "How long it takes, masters, placement year, foundation year and year abroad", keys: ["duration", "masters", "placement", "foundation", "abroad"] },
+    { id: "content", t: "Course content", d: "Overview, modules and how you’re taught", keys: ["overview", "modules", "teaching"] },
+    { id: "careers", t: "Careers and further study", d: "Masters you could move onto, where each course can lead and who graduates work for", keys: ["progression", "careers"], g: "Where it can lead" },
+    { id: "practical", t: "Practical details", d: "Study mode, location, start date and accreditation", keys: ["mode", "location", "start", "accreditation"] }
+  ];
+  var params = new URLSearchParams(location.search);
+  var step = "compare";
+  var chosen = TOPICS.map(function (t) { return t.id; });
+  var onlyDiff = params.get("diff") === "1";   // ?diff=1 starts with "Only show differences" on (facilitators)
+  var hintOpen = true;
+  function picked() { return TOPICS.filter(function (t) { return chosen.indexOf(t.id) > -1; }); }
+
+  /* ---------- Cells (as Option D, but course content is shown in full when chosen) ---------- */
+  function careerCell(f, c, ctx, U) {
+    var id = ctx + "-" + f.k + "-" + c.id, row = ctx + "-" + f.k, url = f.long.url(c);
+    return '<div class="clamp" id="' + id + '" data-xrow="' + row + '">' + U.esc(f.text(c)) + "</div>" +
+      '<div class="xbar"><button type="button" class="xtoggle" data-for="' + id + '" data-xrow="' + row + '" aria-expanded="false" hidden>' +
+      '<span class="xt-txt">Show more</span><span class="visually-hidden"> about careers for every course</span>' + U.ico("i-chev") + "</button>" +
+      (url ? '<a class="xlink" data-xrow="' + row + '" href="' + U.esc(url) + '" target="_blank" rel="noopener" hidden>View on course page' +
+        '<span class="visually-hidden">: careers, ' + U.esc(c.name) + "</span>" + U.NEWTAB + U.ico("i-ext") + "</a>" : "") + "</div>";
+  }
+  function contentCell(f, c, U) {
+    var url = f.long && f.long.url(c);
+    return '<p class="about-txt">' + U.esc(f.text(c)) + "</p>" +
+      (url ? '<a class="xlink xlink--show" href="' + U.esc(url) + '" target="_blank" rel="noopener">View on course page' +
+        '<span class="visually-hidden">: ' + f.long.sec + ", " + U.esc(c.name) + "</span>" + U.NEWTAB + U.ico("i-ext") + "</a>" : "");
+  }
+  function cell(f, c, ctx, P, U) {
+    if (f.k === "careers") return careerCell(f, c, ctx, U);
+    if (f.k === "overview" || f.k === "modules" || f.k === "teaching") return contentCell(f, c, U);
+    return P.cellHTML(f, c, ctx);
+  }
+  function same(f, cs) {
+    if (cs.length < 2 || f.k === "duration" || f.k === "progression" || f.long || f.k === "overview") return false;
+    var t = f.text(cs[0]);
+    return cs.every(function (c) { return f.text(c) === t; });
+  }
+  function sameTag(n) { return '<span class="same-tag">' + (n === 2 ? "Same for both" : "Same for all " + n) + "</span>"; }
+  function byKey(P) { var m = {}; P.FACTS.forEach(function (f) { m[f.k] = f; }); return m; }
+
+  // Split the chosen topics' facts into "different" and "same", keeping topic order inside each part
+  function split(P) {
+    var cs = P.courses, F = byKey(P), out = { diff: [], same: [] };
+    picked().forEach(function (g) {
+      var d = [], s = [];
+      g.keys.forEach(function (k) { (cs.length > 1 && same(F[k], cs) ? s : d).push(F[k]); });
+      if (d.length) out.diff.push({ g: g, facts: d });
+      if (s.length) out.same.push({ g: g, facts: s });
+    });
+    return out;
+  }
+  function count(parts) { return parts.reduce(function (n, p) { return n + p.facts.length; }, 0); }
+  function plural(n, one, many) { return n + " " + (n === 1 ? one : many); }
+  function sameTitle(n) { return n === 2 ? "What’s the same for both courses" : "What’s the same for all " + n + " courses"; }
+  function summary(P, S) {
+    if (P.courses.length < 2) return "";
+    var d = count(S.diff), m = count(S.same);
+    var lead = chosen.length === TOPICS.length ? "Across all topics: " : "In your chosen topics: ";
+    var tail = !m ? "" : onlyDiff ? ' <span class="muted">(hidden)</span> <button type="button" class="linkbtn" data-showsame>Show them</button>'
+      : ' <button type="button" class="linkbtn" data-jump="same">Jump to what’s the same</button>';
+    return '<p class="fsum">' + window.CCU.ico("i-info") + "<span>" + lead + "<strong>" + plural(d, "difference", "differences") + "</strong> and <strong>" +
+      plural(m, "thing", "things") + " the same</strong>." + tail + "</span></p>";
+  }
+
+  function table(P) {
+    var U = window.CCU, cs = P.courses, side = P.sideMode(), fill = side ? 0 : 3 - cs.length, cols = cs.length + 1, S = split(P);
+    if (!cs.length) return "";
+    var head = summary(P, S).replace('class="fsum"', 'class="fsum desk-only"') + '<table class="cmp cmp--d cmp--f"><caption class="visually-hidden">Course comparison: ' + U.esc(cs.map(function (c) { return c.name; }).join(", ")) + "</caption>" +
+      '<colgroup><col class="c-lab">' + "<col>".repeat(cs.length + fill) + '</colgroup><thead><tr><td></td>' +
+      cs.map(function (c) { return '<th scope="col">' + U.esc(c.name) + "</th>"; }).join("") + (fill ? '<td colspan="' + fill + '"></td>' : "") + "</tr></thead><tbody>";
+    var t = "";
+    function sec(id, title, n, cls) {
+      return '<tr class="sec ' + cls + '"><th scope="colgroup" colspan="' + cols + '" id="d-sec-' + id + '" tabindex="-1"><span class="sec-t">' + U.esc(title) + "</span>" +
+        (n !== null ? '<span class="sec-n">' + n + "</span>" : "") + "</th></tr>";
+    }
+    t += sec("diff", cs.length < 2 ? "Course details" : "What’s different", cs.length < 2 ? null : count(S.diff), "sec--diff");
+    if (!S.diff.length) t += '<tr class="sec-empty"><th scope="row"></th><td colspan="' + (cols - 1) + '">Nothing in your chosen topics is different between these courses.</td></tr>';
+    S.diff.forEach(function (p) {
+      t += '<tr class="grp"><th scope="colgroup" colspan="' + cols + '">' + U.esc(p.g.g || p.g.t) + "</th></tr>";
+      p.facts.forEach(function (f) {
+        t += '<tr data-row="' + f.k + '"><th scope="row">' + U.esc(f.label) + "</th>" + cs.map(function (c) { return "<td>" + cell(f, c, "d", P, U) + "</td>"; }).join("") + "</tr>";
+      });
+    });
+    if (cs.length > 1 && onlyDiff && S.same.length) {
+      t += sec("same", sameTitle(cs.length), count(S.same), "sec--same");
+      t += '<tr class="sec-empty"><th scope="row"></th><td colspan="' + (cols - 1) + '">' + plural(count(S.same), "thing that is", "things that are") +
+        ' the same ' + (cs.length === 2 ? "for both courses" : "for all " + cs.length + " courses") + ' are hidden. <button type="button" class="linkbtn" data-showsame>Show them</button></td></tr>';
+    } else if (cs.length > 1) {
+      t += sec("same", sameTitle(cs.length), count(S.same), "sec--same");
+      if (!S.same.length) t += '<tr class="sec-empty"><th scope="row"></th><td colspan="' + (cols - 1) + '">Nothing in your chosen topics is the same for these courses.</td></tr>';
+      S.same.forEach(function (p) {
+        t += '<tr class="grp"><th scope="colgroup" colspan="' + cols + '">' + U.esc(p.g.g || p.g.t) + "</th></tr>";
+        p.facts.forEach(function (f) {
+          t += '<tr data-row="' + f.k + '"><th scope="row">' + U.esc(f.label) + '</th><td class="same" colspan="' + cs.length + '">' + P.cellHTML(f, cs[0], "d") + "</td></tr>";
+        });
+      });
+    }
+    // Fewer than 3 courses and no side panel: the empty column(s) are one cell down the whole table
+    if (fill) {
+      var n = (t.match(/<tr[ >]/g) || []).length;
+      t = t.replace("</th></tr>", "</th>" + P.slotBodyCell(n, fill) + "</tr>");
+    }
+    return head + t + "</tbody></table>";
+  }
+  function mobile(P) {
+    var U = window.CCU, cs = P.courses, S = split(P), m = summary(P, S);
+    m += '<section class="mob-sec mob-sec--diff"><h3 id="m-sec-diff" tabindex="-1">' + (cs.length < 2 ? "Course details" : "What’s different") +
+      (cs.length < 2 ? "" : ' <span class="sec-n">' + count(S.diff) + "</span>") + "</h3>";
+    if (!S.diff.length) m += '<p class="sec-empty-m">Nothing in your chosen topics is different between these courses.</p>';
+    S.diff.forEach(function (p) {
+      m += '<div class="mob-grp"><h4>' + U.esc(p.g.g || p.g.t) + "</h4>";
+      p.facts.forEach(function (f) {
+        m += '<div class="mob-fact" data-row="' + f.k + '"><h5>' + U.esc(f.label) + "</h5><ul>" +
+          cs.map(function (c) { return '<li><span class="mob-c">' + U.esc(c.short) + "</span>" + cell(f, c, "m", P, U) + "</li>"; }).join("") + "</ul></div>";
+      });
+      m += "</div>";
+    });
+    m += "</section>";
+    if (cs.length > 1 && onlyDiff && S.same.length) {
+      m += '<section class="mob-sec mob-sec--same"><h3 id="m-sec-same" tabindex="-1">' + U.esc(sameTitle(cs.length)) + ' <span class="sec-n">' + count(S.same) + "</span></h3>" +
+        '<p class="sec-empty-m">' + plural(count(S.same), "thing is", "things are") + ' hidden. <button type="button" class="linkbtn" data-showsame>Show them</button></p></section>';
+    } else if (cs.length > 1) {
+      m += '<section class="mob-sec mob-sec--same"><h3 id="m-sec-same" tabindex="-1">' + U.esc(sameTitle(cs.length)) + ' <span class="sec-n">' + count(S.same) + "</span></h3>";
+      if (!S.same.length) m += '<p class="sec-empty-m">Nothing in your chosen topics is the same for these courses.</p>';
+      S.same.forEach(function (p) {
+        m += '<div class="mob-grp"><h4>' + U.esc(p.g.g || p.g.t) + "</h4>";
+        p.facts.forEach(function (f) { m += '<div class="mob-fact" data-row="' + f.k + '"><h5>' + U.esc(f.label) + '</h5><p class="mob-same">' + P.cellHTML(f, cs[0], "m") + "</p></div>"; });
+        m += "</div>";
+      });
+      m += "</section>";
+    }
+    return m;
+  }
+
+  /* ---------- View bar: hint, topic toggles and "Only show differences" ---------- */
+  function viewBar(P) {
+    var U = window.CCU, all = chosen.length === TOPICS.length, cs = P.courses;
+    var hint = hintOpen ? '<div class="vhint" id="vhint">' + U.ico("i-info") +
+      "<p><strong>Want to focus?</strong> Turn off the topics you don’t need, or show only the differences.</p>" +
+      '<button type="button" class="vhint__x" data-hint-close aria-label="Dismiss this tip">' + U.ico("i-close") + "</button></div>" : "";
+    var sw = cs.length > 1 ? '<button type="button" class="dswitch" role="switch" aria-checked="' + onlyDiff + '" data-onlydiff>' +
+      '<span class="dswitch__track" aria-hidden="true"><span class="dswitch__knob"></span></span><span>Only show differences</span></button>' : "";
+    return '<div class="vbar">' + hint + '<div class="vbar__row"><div class="tbar" role="group" aria-labelledby="tbar-h"><h3 class="tbar-h" id="tbar-h" tabindex="-1">Topics</h3><div class="tbar-list">' +
+      TOPICS.map(function (t) {
+        var on = chosen.indexOf(t.id) > -1;
+        return '<button type="button" class="tchip" data-topic="' + t.id + '" aria-pressed="' + on + '">' + U.ico(on ? "i-check" : "i-add") + U.esc(t.t) + "</button>";
+      }).join("") +
+      (all ? "" : '<button type="button" class="linkbtn tbar-all" data-topic-all>Show all topics</button>') + "</div></div>" + sw + "</div></div>";
+  }
+
+  window.CC_OPTION = {
+    // Copy what's on screen: the chosen topics, without the "same" facts while "Only show differences" is on
+    copyFacts: function (f) {
+      if (!picked().some(function (t) { return t.keys.indexOf(f.k) > -1; })) return false;
+      if (!onlyDiff) return true;
+      var cs = window.CC.state.ids.map(function (id) { return window.CC.COURSES[id]; });
+      return !(cs.length > 1 && same(f, cs));
+    },
+    renderBody: function (P) {
+      var bar = P.courses.length ? viewBar(P) : "";
+      return bar + P.desktop(function () { return table(P); }) + P.mobile(function () { return mobile(P); });
+    },
+    afterRender: function (P) {
+      var rows = {};
+      document.querySelectorAll(".clamp[data-xrow]").forEach(function (el) { (rows[el.getAttribute("data-xrow")] = rows[el.getAttribute("data-xrow")] || []).push(el.id); });
+      document.querySelectorAll(".xtoggle").forEach(function (b) { b.setAttribute("aria-controls", rows[b.getAttribute("data-xrow")].join(" ")); });
+    }
+  };
+
+  document.addEventListener("click", function (e) {
+    var j = e.target.closest("[data-jump]");
+    if (j) {
+      var mob = window.matchMedia("(max-width: 1000px)").matches;
+      var target = document.getElementById((mob ? "m" : "d") + "-sec-" + j.getAttribute("data-jump"));
+      if (target) { target.scrollIntoView({ block: "start" }); target.focus({ preventScroll: true }); }
+      return;
+    }
+    var sw = e.target.closest("[data-onlydiff]");
+    if (sw || e.target.closest("[data-showsame]")) {
+      onlyDiff = sw ? sw.getAttribute("aria-checked") !== "true" : false;
+      window.CC.render();
+      var again = document.querySelector("[data-onlydiff]"); if (again) again.focus();
+      window.CC.announce(onlyDiff ? "Showing only the differences. Things that are the same are hidden." : "Showing differences and things that are the same.");
+      return;
+    }
+    if (e.target.closest("[data-hint-close]")) {
+      hintOpen = false; window.CC.render();
+      var h = document.getElementById("tbar-h"); if (h) h.focus();
+      return;
+    }
+    if (e.target.closest("[data-topic-all]")) {
+      chosen = TOPICS.map(function (t) { return t.id; }); window.CC.render();
+      document.getElementById("tbar-h").focus(); window.CC.announce("Showing all topics."); return;
+    }
+    var chip = e.target.closest("[data-topic]");
+    if (chip) {
+      var id = chip.getAttribute("data-topic"), on = chosen.indexOf(id) > -1;
+      if (on && chosen.length === 1) { window.CC.toast("Keep at least one topic"); return; }
+      chosen = on ? chosen.filter(function (x) { return x !== id; }) : chosen.concat(id);
+      chosen = TOPICS.map(function (t) { return t.id; }).filter(function (x) { return chosen.indexOf(x) > -1; }); // keep the set order
+      window.CC.render();
+      var again = document.querySelector('[data-topic="' + id + '"]'); if (again) again.focus();
+      var t = TOPICS.filter(function (x) { return x.id === id; })[0];
+      window.CC.announce(t.t + (on ? " hidden." : " shown."));
+      return;
+    }
+    var b = e.target.closest(".xtoggle");
+    if (b) {
+      var row = b.getAttribute("data-xrow"), open = b.getAttribute("aria-expanded") !== "true";
+      document.querySelectorAll('.clamp[data-xrow="' + row + '"]').forEach(function (el) { el.classList.toggle("is-open", open); });
+      document.querySelectorAll('.xlink[data-xrow="' + row + '"]').forEach(function (a) { a.hidden = !open; });
+      document.querySelectorAll('.xtoggle[data-xrow="' + row + '"]').forEach(function (t) {
+        t.setAttribute("aria-expanded", open); t.querySelector(".xt-txt").textContent = open ? "Show less" : "Show more";
+      });
+      if (!open && window.CC) window.CC.measure();
+    }
+  });
+})();
+
+
+/* ================================================================
+   Course comparison — shared data and behaviour (Options A–D)
+   Each option file sets window.CC_OPTION before this script runs.
+   ================================================================ */
+(function () {
+  "use strict";
+  var OPT = window.CC_OPTION || {};
+
+  /* ---------- Toast (same pattern as the tested files) ---------- */
+  var toastEl = document.querySelector(".toast"), toastTimer;
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("is-visible");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove("is-visible"); }, 3600);
+  }
+  window.uopToast = toast;
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest('a[href="#"], [data-proto]');
+    if (!a) return;
+    e.preventDefault();
+    var label = (a.getAttribute("data-proto") || a.textContent || "").trim().replace(/\s+/g, " ");
+    toast("“" + label + "” isn’t part of this prototype");
+  });
+
+  /* ---------- Content (tested files + edits agreed 9 and 10 Dec 2026) ---------- */
+  var BASE = "https://www.port.ac.uk/study/courses/undergraduate/";
+  function mod(slug, mode) { return BASE + slug + "?studyMode=" + mode + "&startDate=september-2027#modules"; }
+  var FOUNDATION = "Yes, a separate foundation year is offered from which you can then progress onto this course after the foundation year completion";
+  var FEES = ["UK: £10,050", "EU: £14,450 with EU Scholarship", "International: £20,950"];
+  var ORDER = ["cs", "se", "cyber"];
+  var COURSES = {
+    cs: {
+      id: "cs", short: "Computer Science", name: "BSc (Hons) Computer Science",
+      level: "Undergraduate or undergraduate with masters", award: "BSc (Hons) or MEng (Hons)",
+      url: BASE + "bsc-meng-computer-science",
+      careersUrl: BASE + "bsc-meng-computer-science#careers-opportunities",
+      teachingUrl: BASE + "bsc-meng-computer-science#teaching",
+      overview: "Build a solid foundation of core computer science concepts – everything from program design, data structures and algorithms, networking and operating systems to cyber security",
+      offer: "104–120 UCAS points",
+      options: [
+        { name: "3 years full time (BSc)", placement: false, modules: mod("bsc-meng-computer-science", "3-years-full-time-bsc") },
+        { name: "4 years full time (MEng)", placement: false, modules: mod("bsc-meng-computer-science", "4-years-full-time-meng") },
+        { name: "4 years sandwich with work placement (BSc)", placement: true, modules: mod("bsc-meng-computer-science", "4-years-sandwich-with-work-placement-bsc") },
+        { name: "5 years sandwich with work placement (MEng)", placement: true, modules: mod("bsc-meng-computer-science", "5-years-sandwich-with-work-placement-meng") }
+      ],
+      masters: "Yes, optional",
+      modules: "All three courses share Year 1: Computer Systems, Computing Foundations with Cyber Security, Data Engineering and AI, and Programming. Later core study emphasises Data Structures and Algorithms, Discrete Mathematics and Functional Programming, Operating Systems and Internetworking, and Theoretical Computer Science. Options include AI, robotics and computer vision.",
+      teaching: "Lectures, tutorials, laboratory and project work combine theory with hands-on computing. Develop a team software application and complete a 40-credit Engineering Project. The separate MEng route adds a fourth year with advanced AI and an industrial team project.",
+      careers: "A broad route into applications engineering, data analysis, systems development, AI and machine learning engineering, or academic and industrial research."
+    },
+    se: {
+      id: "se", short: "Software Engineering", name: "BSc (Hons) Software Engineering",
+      level: "Undergraduate", award: "BSc (Hons)",
+      url: BASE + "bsc-hons-software-engineering",
+      careersUrl: BASE + "bsc-hons-software-engineering#careers_opportunities",
+      teachingUrl: null, // PROTO (Option A): no Teaching anchor on this course page, so Teaching shows in full with no "View more".
+      overview: "Master software development, from inception to maintenance, so you can play a key role in the future of society. Specialise in topics such as data science, AI, robotics and ethical hacking.",
+      offer: "104–120 UCAS points",
+      options: [
+        { name: "3 years full time", placement: false, modules: mod("bsc-hons-software-engineering", "3-years-full-time") },
+        { name: "4 years sandwich with work placement", placement: true, modules: mod("bsc-hons-software-engineering", "4-years-sandwich-with-work-placement") }
+      ],
+      masters: "No",
+      modules: "Shares the same four Year 1 modules as the other two courses. Later core study focuses on building usable software: Usability Engineering, Database Principles and Web Programming, alongside algorithms and software engineering. Final-year core modules include Software Engineering Culture and Complex Problem Solving; options include Usability Testing and Advanced Database Concepts.",
+      teaching: "Lectures, tutorials and project work focus on software delivery. Build a team application with peer review, then tackle an industry partner’s brief in Complex Problem Solving, producing a minimum viable product. Complete a 40-credit Engineering Project. Facilities include usability and mobile computing labs.",
+      careers: "A focused route into software engineering, cloud software engineering (DevOps), test analysis, technical analysis and Android development. Graduates have joined IBM, Trainline and the Office for National Statistics."
+    },
+    cyber: {
+      id: "cyber", short: "Cyber Security and Forensic Computing", name: "BSc (Hons) Cyber Security and Forensic Computing",
+      level: "Undergraduate", award: "BSc (Hons)",
+      url: BASE + "bsc-hons-cyber-security-and-forensic-computing",
+      careersUrl: BASE + "bsc-hons-cyber-security-and-forensic-computing#careers_opportunities",
+      teachingUrl: BASE + "bsc-hons-cyber-security-and-forensic-computing#how-youll-spend-your-time",
+      overview: "Join the fight against cybercrime. Investigate cyberattacks, expose flaws in security systems and become an expert in malware forensics and cryptography.",
+      offer: "104–120 UCAS points",
+      options: [
+        { name: "3 years full time", placement: false, modules: mod("bsc-hons-cyber-security-and-forensic-computing", "3-years-full-time") },
+        { name: "4 years sandwich with work placement", placement: true, modules: mod("bsc-hons-cyber-security-and-forensic-computing", "4-years-sandwich-with-work-placement") }
+      ],
+      masters: "No",
+      modules: "Shares the same four Year 1 modules as the other two courses. Later core study specialises in Ethical Hacking, Forensics Fundamentals, Security and Cryptography, and Operating Systems and Internetworking. Final-year core modules include Malware Forensics and Vulnerability Discovery and Exploitation. Options include Cyberlaw Governance and Human Rights, and Security Management.",
+      teaching: "Lectures, seminars, tutorials, labs and projects combine security theory with investigative practice. Preserve and analyse digital evidence using tools such as FTK and RegRipper, and reverse-engineer malware. Guest experts and an optional Hampshire Police internship offer industry insight.",
+      careers: "A specialist route into digital forensic examination, threat hunting, cyber intelligence and cyber security analysis. Graduate employers include the Metropolitan Police, Lockheed Martin and F-Secure."
+    }
+  };
+  var REC_WHY = "Suggested because it shares the same Year 1 modules as both courses you’re comparing.";
+  var OPEN_DAY = { kind: "Experience Day", date: "Saturday 13 February 2027" };
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (ch) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]; }); }
+  function ico(id, cls) { return '<svg class="ico' + (cls ? " " + cls : "") + '" aria-hidden="true" focusable="false"><use href="#' + id + '"/></svg>'; }
+  var NEWTAB = '<span class="visually-hidden"> (opens in a new tab)</span>';
+  window.CCU = { esc: esc, ico: ico, NEWTAB: NEWTAB };
+
+  /* ---------- Facts: one definition drives the table, the phone list, copy and print ---------- */
+  var FACTS = [
+    { g: "Key facts", k: "level", label: "Course level", text: function (c) { return c.level; } },
+    { k: "award", label: "Award", text: function (c) { return c.award; } },
+    { k: "overview", label: "Overview", text: function (c) { return c.overview; } },
+    { k: "offer", label: "Typical offer", text: function (c) { return c.offer; },
+      html: function (c) { return esc(c.offer) + '<br><a href="#" class="cell-link" data-proto="See full entry requirements">See full entry requirements</a>'; } },
+    { k: "fees", label: "Fees per year (2027 entry)", text: function () { return FEES.join("; ") + ". Subject to annual increase."; },
+      html: function () { return '<span class="vlist">' + FEES.map(function (f) { return "<span>" + esc(f) + "</span>"; }).join("") + '<span class="muted">Subject to annual increase</span></span>'; } },
+    { k: "duration", label: "Study duration", text: function (c) { return c.options.map(function (o) { return o.name; }).join("; "); },
+      html: function (c, ctx) { return durationCell(c, ctx); } },
+    { k: "masters", label: "Masters included?", text: function (c) { return c.masters; } },
+    // PROTO: placeholder until the real postgraduate course names are supplied
+    { k: "progression", label: "Masters you could move onto after this course", text: function () { return "Postgraduate/Masters title"; } },
+    { k: "placement", label: "Placement year offered?", text: function () { return "Yes, optional"; } },
+    { k: "foundation", label: "Foundation year offered?", text: function () { return FOUNDATION; } },
+    { k: "abroad", label: "Year abroad offered?", text: function () { return "Yes, optional"; } },
+    { k: "mode", label: "Study mode", text: function () { return "On campus"; } },
+    { k: "location", label: "Location", text: function () { return "Portsmouth"; } },
+    { k: "start", label: "Next start date", text: function () { return "September 2027"; } },
+    { k: "accreditation", label: "Accreditation", text: function () { return "British Computer Society (BCS)"; } },
+    { g: "More about each course", k: "careers", label: "Careers", long: { sec: "careers", url: function (c) { return c.careersUrl; } }, text: function (c) { return c.careers; } },
+    // PROTO (Option A): "View more" for Modules opens the first study option's modules (each option's own link is in "Compare study options").
+    { k: "modules", label: "Modules", long: { sec: "modules", url: function (c) { return c.options[0].modules; } }, text: function (c) { return c.modules; } },
+    { k: "teaching", label: "Teaching", long: { sec: "teaching", url: function (c) { return c.teachingUrl; } }, text: function (c) { return c.teaching; } }
+  ];
+  if (OPT.facts) FACTS = OPT.facts(FACTS);
+
+  /* Compare study options: placement year only (as agreed 9 Dec) */
+  function durationCell(c, ctx) {
+    var id = ctx + "-opts-" + c.id;
+    return '<span class="vlist">' + c.options.map(function (o) { return "<span>" + esc(o.name) + "</span>"; }).join("") + "</span>" +
+      '<button type="button" class="opts-btn" aria-expanded="false" aria-controls="' + id + '">Compare study options<span class="visually-hidden">: ' + esc(c.name) + "</span>" + ico("i-chev") + "</button>" +
+      '<div class="opts" id="' + id + '" hidden data-print-show><table><caption>' + esc(c.short) + ": study options</caption>" +
+      '<thead><tr><th scope="col">Study option</th><th scope="col">Placement year</th></tr></thead><tbody>' +
+      c.options.map(function (o) {
+        return '<tr><th scope="row">' + esc(o.name) + '<br><a href="' + esc(o.modules) + '" target="_blank" rel="noopener">Modules<span class="visually-hidden"> for ' + esc(o.name) + ", " + esc(c.name) + "</span>" + NEWTAB + " ↗</a></th>" +
+          "<td>" + (o.placement ? '<span class="yes">' + ico("i-check") + "Yes</span>" : "No") + "</td></tr>";
+      }).join("") + "</tbody></table></div>";
+  }
+
+  function cellHTML(f, c, ctx) {
+    if (f.long && OPT.longCell) return OPT.longCell(f, c, ctx, esc(f.text(c)), f.long.url(c));
+    return f.html ? f.html(c, ctx) : esc(f.text(c));
+  }
+
+  /* ---------- State ---------- */
+  var params = new URLSearchParams(location.search);
+  var state = {
+    ids: params.get("courses") === "3" ? ["cs", "se", "cyber"] : ["cs", "se"],
+    rec: "pending",   // pending | dismissed (calls to action) | closed (course picker)
+    removed: [],      // courses the user took out: never suggested back to them
+    saved: false
+  };
+  var undoSnap = null;
+  function courses() { return state.ids.map(function (id) { return COURSES[id]; }); }
+  function recId() {
+    if (state.ids.length !== 2) return null;
+    return ORDER.filter(function (id) { return state.ids.indexOf(id) < 0 && state.removed.indexOf(id) < 0; })[0] || null;
+  }
+  // What fills the third column when two courses are chosen: suggestion, calls to action, or an empty slot
+  function thirdKind() {
+    if (state.ids.length !== 2) return "empty";
+    if (state.rec === "closed") return "empty";
+    if (state.rec === "dismissed") return "cta";
+    return recId() ? "rec" : "empty";
+  }
+
+  /* ---------- Rendering ---------- */
+  var dlg = document.querySelector(".cc");
+  var live = document.getElementById("cc-live");
+  function announce(msg) { live.textContent = ""; setTimeout(function () { live.textContent = msg; }, 60); }
+
+  function courseCol(c, ctx) {
+    return '<div class="ccol"><p class="ccol__t" id="' + ctx + "-t-" + c.id + '" tabindex="-1">' + esc(c.name) + "</p>" +
+      '<div class="ccol__btns"><button type="button" class="sbtn" data-remove="' + c.id + '">Remove course<span class="visually-hidden">: ' + esc(c.name) + "</span></button>" +
+      '<a class="sbtn sbtn--primary" href="' + esc(c.url) + '" target="_blank" rel="noopener">View course<span class="visually-hidden">: ' + esc(c.name) + "</span>" + NEWTAB + ico("i-ext") + "</a></div></div>";
+  }
+  function emptySlot(ctx, n) {
+    var id = ctx + "-pick-" + n;
+    var avail = ORDER.filter(function (k) { return state.ids.indexOf(k) < 0; });
+    return '<div class="slot slot--empty"><p class="slot__t" id="' + id + '-t">Choose a course to compare</p>' +
+      '<button type="button" class="sbtn" data-pick aria-expanded="false" aria-controls="' + id + '" aria-describedby="' + id + '-t">' + ico("i-add") + "Choose a course</button>" +
+      '<ul class="pick" id="' + id + '" hidden>' +
+      avail.map(function (k) { return '<li><button type="button" data-add="' + k + '">' + esc(COURSES[k].name) + "</button></li>"; }).join("") +
+      '<li><a href="#" data-proto="Search all courses">' + ico("i-search") + "Search all courses</a></li></ul></div>";
+  }
+  function slotCard(ctx) {
+    var kind = thirdKind();
+    if (kind === "rec") {
+      var r = COURSES[recId()];
+      return '<section class="slot" aria-labelledby="' + ctx + '-rec-t"><span class="tagpill">SUGGESTED FOR YOU</span>' +
+        '<h3 class="slot__t" id="' + ctx + '-rec-t" tabindex="-1">' + esc(r.name) + "</h3>" +
+        '<p class="slot__why">' + esc(REC_WHY) + "</p>" +
+        '<div class="slot__btns"><button type="button" class="sbtn sbtn--primary" data-rec="add">Add to comparison<span class="visually-hidden">: ' + esc(r.name) + '</span></button>' +
+        '<button type="button" class="sbtn" data-rec="no">No thanks<span class="visually-hidden">, hide this suggestion</span></button></div></section>';
+    }
+    if (kind === "cta") {
+      return '<section class="slot slot--cta" aria-labelledby="' + ctx + '-cta-t">' + ctaControls() + '<span class="tagpill">' + esc(OPEN_DAY.kind.toUpperCase()) + "</span>" +
+        '<h3 class="slot__t" id="' + ctx + '-cta-t" tabindex="-1">' + esc(OPEN_DAY.kind) + ": " + esc(OPEN_DAY.date) + "</h3>" +
+        // PROTO: the Experience Day description line is placeholder copy; replace with approved wording.
+        '<p class="slot__why">See the campus, meet lecturers and ask questions about these courses.</p>' +
+        '<div class="slot__btns"><a href="#" class="sbtn sbtn--primary" data-proto="Book your Experience Day place">Book your place' + ico("i-fwd") + "</a></div>" +
+        (ctx === "m" ? ctas("mob-ctas") + '<div class="slot__btns">' + ctaAddThird() + "</div>" : "") + "</section>";
+    }
+    return emptySlot(ctx, 0);
+  }
+  function ctaControls() {
+    return '<button type="button" class="ctax" data-rec="close" aria-label="Close the ' + esc(OPEN_DAY.kind) + ' panel">' + ico("i-close") + "</button>";
+  }
+  function ctaAddThird() {
+    return '<button type="button" class="sbtn sbtn--ghost" data-rec="pick">' + ico("i-add") + "Add a third course to compare</button>";
+  }
+  function ctas(cls) {
+    return '<ul class="' + cls + '"><li><a href="#" data-proto="Book a campus tour">' + ico("i-cal") + "Book a campus tour</a></li>" +
+      '<li><a href="#" data-proto="Order a prospectus">' + ico("i-book") + "Order a prospectus</a></li></ul>";
+  }
+
+  function sideMode() { return state.ids.length === 2; }
+  function renderHeads() {
+    var cs = courses(), side = sideMode();
+    var h = '<div class="heads' + (side ? " heads--2" : "") + '" role="group" aria-label="Courses being compared"><p class="heads__lab" aria-hidden="true"></p>';
+    cs.forEach(function (c) { h += courseCol(c, "d"); });
+    if (!side) for (var i = cs.length; i < 3; i++) h += emptySlot("d", i);
+    return h + "</div>";
+  }
+
+  function shownFacts() { return OPT.factFilter ? FACTS.filter(OPT.factFilter) : FACTS; }
+  function renderTable() {
+    var cs = courses(), FS = shownFacts();
+    if (!cs.length) return "";
+    var cols = cs.length + 1;
+    var rows = FS.length + FS.filter(function (f) { return f.g; }).length;
+    var side = sideMode(), fill = side ? 0 : 3 - cs.length;
+    var t = '<table class="cmp"><caption class="visually-hidden">Course comparison: ' + esc(cs.map(function (c) { return c.name; }).join(", ")) + "</caption>" +
+      '<colgroup><col class="c-lab">' + "<col>".repeat(cs.length + fill) + '</colgroup><thead><tr><td></td>' +
+      cs.map(function (c) { return '<th scope="col">' + esc(c.name) + "</th>"; }).join("") +
+      (fill ? '<td colspan="' + fill + '"></td>' : "") + "</tr></thead><tbody>";
+    var first = true;
+    FS.forEach(function (f) {
+      if (f.g) {
+        t += '<tr class="grp"><th scope="colgroup" colspan="' + cols + '">' + esc(f.g) + "</th>";
+        if (fill && first) t += slotBodyCell(rows, fill);
+        first = false;
+        t += "</tr>";
+      }
+      t += '<tr data-row="' + f.k + '"><th scope="row">' + esc(f.label) + "</th>" +
+        cs.map(function (c) { return "<td>" + cellHTML(f, c, "d") + "</td>"; }).join("") + "</tr>";
+    });
+    return t + "</tbody></table>";
+  }
+  function slotBodyCell(rows, span) {
+    var kind = thirdKind(), inner;
+    if (kind === "rec") inner = "<p>Add <strong>" + esc(COURSES[recId()].short) + "</strong> to see it line by line next to your two courses.</p>";
+    else if (kind === "cta") inner = "<h3>Other ways to find out more</h3>" + ctas("");
+    else inner = "<p>Choose " + (span === 1 ? "another course" : "more courses") + " above to compare line by line.</p>";
+    return '<td class="slotcell" rowspan="' + rows + '" colspan="' + span + '"><div class="slotbody">' + inner + "</div></td>";
+  }
+
+  /* Desktop, 2 courses: the third column is one sticky panel (suggestion, calls to action or course picker) */
+  function sidePanel() {
+    var kind = thirdKind();
+    if (kind === "rec") {
+      var r = COURSES[recId()];
+      return '<section class="side side--rec" aria-labelledby="s-rec-t"><span class="tagpill">SUGGESTED FOR YOU</span>' +
+        '<h3 class="side__t" id="s-rec-t" tabindex="-1">' + esc(r.name) + "</h3>" +
+        '<p class="side__why">' + esc(REC_WHY) + "</p>" +
+        '<div class="side__btns"><button type="button" class="sbtn sbtn--primary" data-rec="add">' + ico("i-add") + 'Add to comparison<span class="visually-hidden">: ' + esc(r.name) + '</span></button>' +
+        '<button type="button" class="sbtn" data-rec="no">No thanks<span class="visually-hidden">, hide this suggestion</span></button></div>' +
+        '<dl class="side__facts"><div><dt>Course level</dt><dd>' + esc(r.level) + "</dd></div><div><dt>Award</dt><dd>" + esc(r.award) + "</dd></div>" +
+        "<div><dt>Typical offer</dt><dd>" + esc(r.offer) + '</dd></div><div><dt>Careers</dt><dd class="clamp4">' + esc(r.careers) + "</dd></div></dl>" +
+        '<a class="side__link" href="' + esc(r.url) + '" target="_blank" rel="noopener">View course<span class="visually-hidden">: ' + esc(r.name) + "</span>" + NEWTAB + ico("i-ext") + "</a></section>";
+    }
+    if (kind === "cta") {
+      return '<section class="side side--cta" aria-labelledby="s-cta-t">' + ctaControls() + '<span class="tagpill">' + esc(OPEN_DAY.kind.toUpperCase()) + "</span>" +
+        '<h3 class="side__t" id="s-cta-t" tabindex="-1">' + esc(OPEN_DAY.kind) + ": " + esc(OPEN_DAY.date) + "</h3>" +
+        '<p class="side__why">See the campus, meet lecturers and ask questions about these courses.</p>' +
+        '<div class="side__btns"><a href="#" class="sbtn sbtn--primary" data-proto="Book your Experience Day place">Book your place' + ico("i-fwd") + "</a></div>" +
+        '<h4 class="side__sub">Other ways to find out more</h4>' + ctas("side__ctas") +
+        '<div class="side__add">' + ctaAddThird() + "</div></section>";
+    }
+    return '<div class="side side--empty">' + emptySlot("s", 0) + "</div>";
+  }
+  function renderDesktop(bodyFn) {
+    bodyFn = bodyFn || renderTable;
+    if (!sideMode()) return renderHeads() + renderEmpty() + bodyFn();
+    return '<div class="cmpwrap"><div class="cmpmain">' + renderHeads() + bodyFn() + '</div><aside class="cmpside" aria-label="' +
+      (thirdKind() === "rec" ? "Suggested third course" : thirdKind() === "cta" ? "Open days and more" : "Add a third course") + '">' + sidePanel() + "</aside></div>";
+  }
+
+  function mobileCourses() {
+    var cs = courses();
+    var m = '<div class="mob-courses" role="group" aria-label="Courses being compared">';
+    cs.forEach(function (c) { m += courseCol(c, "m"); });
+    if (cs.length === 2) m += slotCard("m");
+    else if (cs.length < 3) m += emptySlot("m", 0);
+    return m + "</div>";
+  }
+  function renderMobile(bodyFn) {
+    var cs = courses();
+    var m = '<div class="mob">' + mobileCourses();
+    if (!cs.length) return m + renderEmpty("m") + "</div>";
+    if (bodyFn) return m + bodyFn() + "</div>";
+    if (OPT.mobileIntro) m += OPT.mobileIntro(cs);
+    var open = false;
+    shownFacts().forEach(function (f) {
+      if (f.g) { if (open) m += "</section>"; m += '<section class="mob-grp"><h3>' + esc(f.g) + "</h3>"; open = true; }
+      m += '<div class="mob-fact" data-row="' + f.k + '"><h4>' + esc(f.label) + "</h4><ul>" +
+        cs.map(function (c) { return '<li><span class="mob-c">' + esc(c.short) + "</span>" + cellHTML(f, c, "m") + "</li>"; }).join("") + "</ul>" +
+        (OPT.mobileFactExtra ? OPT.mobileFactExtra(f, cs) : "") + "</div>";
+    });
+    return m + "</section></div>";
+  }
+  function renderEmpty(where) {
+    if (state.ids.length) return "";
+    return '<div class="empty' + (where === "m" ? "" : " desk-only") + '"><h3>Your comparison is empty</h3><p>Choose up to 3 courses to see them side by side.</p>' +
+      (undoSnap ? '<button type="button" class="sbtn" data-undo>Undo clear all</button>' : "") + "</div>";
+  }
+
+  function render() {
+    var cs = courses(), n = cs.length;
+    document.getElementById("cc-h").textContent = n ? "Comparing " + n + (n === 1 ? " course" : " courses") : "Compare courses";
+    reopen.textContent = n ? "Compare " + n + (n === 1 ? " course" : " courses") : "Compare courses";
+    var parts = { desktop: renderDesktop, durationCell: durationCell, FEES: FEES, slotBodyCell: slotBodyCell, sideMode: sideMode, heads: renderHeads, table: renderTable, mobile: renderMobile, empty: renderEmpty, courses: cs, state: state, esc: esc, ico: ico, COURSES: COURSES, FACTS: FACTS, cellHTML: cellHTML };
+    var html = OPT.renderBody ? OPT.renderBody(parts) : renderDesktop() + renderMobile();
+    document.getElementById("cc-body").innerHTML = html;
+    dlg.querySelectorAll('[data-tool="clear"]').forEach(function (b) { b.disabled = !n; });
+    measure();
+    if (OPT.afterRender) OPT.afterRender(parts);
+  }
+
+  /* Clamp check, sticky header height, pills vs dropdown */
+  var topEl = dlg.querySelector(".cc__top");
+  function fitTools() {
+    topEl.classList.remove("is-collapsed");
+    topEl.classList.add("measuring");
+    var over = topEl.scrollWidth > topEl.clientWidth + 1;
+    topEl.classList.remove("measuring");
+    topEl.classList.toggle("is-collapsed", over);
+  }
+  function measure() {
+    fitTools();
+    var heads = dlg.querySelector(".heads");
+    if (heads && heads.offsetHeight) document.body.style.setProperty("--hh", heads.offsetHeight + "px");
+    var sc = dlg.querySelector(".cc__scroll");
+    if (sc && sc.clientHeight) document.body.style.setProperty("--sh", sc.clientHeight + "px");
+    dlg.querySelectorAll(".clamp").forEach(function (el) {
+      if (el.classList.contains("is-open")) return;
+      var over = el.scrollHeight > el.clientHeight + 2;
+      document.querySelectorAll('[data-for="' + el.id + '"]').forEach(function (ctrl) { ctrl.hidden = !over; });
+    });
+    if (OPT.afterMeasure) OPT.afterMeasure();
+  }
+  var rt; window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(measure, 100); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+
+  function focusFirst(sel) {
+    var mobile = window.matchMedia("(max-width: 1000px)").matches;
+    var el = dlg.querySelector((mobile ? ".mob " : ".heads ") + sel) || document.getElementById("cc-h");
+    if (el) el.focus();
+  }
+
+  /* ---------- Clicks inside the comparison ---------- */
+  dlg.addEventListener("click", function (e) {
+    var t = e.target, b;
+    if ((b = t.closest("[data-rec]"))) {
+      var rid = recId(), r = COURSES[rid];
+      var act = b.getAttribute("data-rec"), isMob = window.matchMedia("(max-width: 1000px)").matches;
+      if (act === "close" || act === "pick") {
+        state.rec = "closed"; render();
+        var pickBtn = dlg.querySelector((isMob ? ".mob " : ".cmpside ") + "[data-pick]");
+        if (act === "pick" && pickBtn) { pickBtn.click(); }
+        else if (pickBtn) pickBtn.focus();
+        announce(act === "close" ? OPEN_DAY.kind + " panel closed. You can choose a third course instead." : "Choose a course to compare.");
+        return;
+      }
+      if (act === "add") {
+        state.ids.push(rid); render(); focusFirst("#" + (window.matchMedia("(max-width: 1000px)").matches ? "m" : "d") + "-t-" + rid);
+        announce(r.name + " added. Now comparing 3 courses.");
+      } else {
+        state.rec = "dismissed"; render();
+        (window.matchMedia("(max-width: 1000px)").matches ? dlg.querySelector(".mob .slot--cta .slot__t") : document.getElementById("s-cta-t")).focus();
+        announce("Suggestion hidden.");
+      }
+    } else if ((b = t.closest("[data-remove]"))) {
+      var id = b.getAttribute("data-remove"), c = COURSES[id];
+      state.ids = state.ids.filter(function (x) { return x !== id; });
+      if (state.removed.indexOf(id) < 0) state.removed.push(id);
+      render(); document.getElementById("cc-h").focus();
+      announce(c.name + " removed. " + document.getElementById("cc-h").textContent + ".");
+    } else if ((b = t.closest("[data-pick]"))) {
+      var list = document.getElementById(b.getAttribute("aria-controls"));
+      var open = b.getAttribute("aria-expanded") !== "true";
+      b.setAttribute("aria-expanded", open); list.hidden = !open;
+      if (open) list.querySelector("button, a").focus();
+    } else if ((b = t.closest("[data-add]"))) {
+      var aid = b.getAttribute("data-add");
+      state.ids.push(aid); state.removed = state.removed.filter(function (x) { return x !== aid; });
+      undoSnap = null; render();
+      focusFirst("#" + (window.matchMedia("(max-width: 1000px)").matches ? "m" : "d") + "-t-" + aid);
+      announce(COURSES[aid].name + " added. " + document.getElementById("cc-h").textContent + ".");
+    } else if (t.closest("[data-undo]")) {
+      state.ids = undoSnap.ids; state.rec = undoSnap.rec; state.removed = undoSnap.removed; undoSnap = null;
+      render(); document.getElementById("cc-h").focus(); announce("Courses restored. " + document.getElementById("cc-h").textContent + ".");
+    } else if ((b = t.closest(".opts-btn"))) {
+      var p = document.getElementById(b.getAttribute("aria-controls"));
+      var o = b.getAttribute("aria-expanded") !== "true";
+      b.setAttribute("aria-expanded", o); p.hidden = !o;
+    } else if ((b = t.closest("[data-tool]"))) {
+      runTool(b.getAttribute("data-tool"));
+    }
+  });
+  // Esc inside a course picker closes it (and doesn't close the whole comparison)
+  dlg.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape") return;
+    var list = e.target.closest(".pick");
+    if (!list) return;
+    e.stopPropagation();
+    var btn = dlg.querySelector('[aria-controls="' + list.id + '"]');
+    list.hidden = true; btn.setAttribute("aria-expanded", "false"); btn.focus();
+  });
+
+  /* ---------- Save, share, copy, print, download ---------- */
+  function runTool(act) {
+    if (act === "save") {
+      state.saved = !state.saved;
+      dlg.querySelectorAll('[data-tool="save"]').forEach(function (el) {
+        if (el.getAttribute("role") === "menuitemcheckbox") el.setAttribute("aria-checked", state.saved);
+        else el.setAttribute("aria-pressed", state.saved);
+        el.querySelector("use").setAttribute("href", state.saved ? "#i-heart-fill" : "#i-heart");
+      });
+      // PROTO: saving isn't stored anywhere; the participant only sees the button change and this message.
+      toast(state.saved ? "Comparison saved" : "Comparison removed from saved");
+    }
+    else if (act === "copy") copyText(comparisonText(), "Comparison copied. You can paste it anywhere.");
+    else if (act === "share") share();
+    else if (act === "print") window.print();
+    else if (act === "pdf") { toast("In the print window, choose “Save as PDF”."); setTimeout(function () { window.print(); }, 900); }
+    else if (act === "clear") {
+      if (!state.ids.length) return;
+      undoSnap = { ids: state.ids.slice(), rec: state.rec, removed: state.removed.slice() };
+      state.ids = []; state.rec = "pending"; state.removed = [];
+      render(); focusFirst("[data-pick]");
+      announce("All courses cleared. Choose a course to compare.");
+    }
+  }
+
+  /* Collapsed dropdown (ARIA menu button) when the pills don't fit */
+  var mBtn = document.getElementById("amenu-btn"), mList = document.getElementById("amenu-list");
+  var items = function () { return Array.prototype.slice.call(mList.querySelectorAll('[role^="menuitem"]')); };
+  function openMenu(focusLast) {
+    mList.hidden = false; mBtn.setAttribute("aria-expanded", "true");
+    var it = items(); (focusLast ? it[it.length - 1] : it[0]).focus();
+  }
+  function closeMenu(refocus) { if (mList.hidden) return; mList.hidden = true; mBtn.setAttribute("aria-expanded", "false"); if (refocus) mBtn.focus(); }
+  mBtn.addEventListener("click", function () { mList.hidden ? openMenu() : closeMenu(true); });
+  mBtn.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowDown") { e.preventDefault(); openMenu(); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); openMenu(true); }
+  });
+  mList.addEventListener("keydown", function (e) {
+    var it = items(), i = it.indexOf(document.activeElement);
+    if (e.key === "ArrowDown") { e.preventDefault(); it[(i + 1) % it.length].focus(); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); it[(i - 1 + it.length) % it.length].focus(); }
+    else if (e.key === "Home") { e.preventDefault(); it[0].focus(); }
+    else if (e.key === "End") { e.preventDefault(); it[it.length - 1].focus(); }
+    else if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); closeMenu(true); }
+    else if (e.key === "Tab") { closeMenu(false); }
+    else if (e.key.length === 1 && /\S/.test(e.key)) {
+      var k = e.key.toLowerCase();
+      var n = it.slice(i + 1).concat(it.slice(0, i + 1)).find(function (el) { return el.textContent.trim().toLowerCase().charAt(0) === k; });
+      if (n) n.focus();
+    }
+  });
+  document.addEventListener("click", function (e) { if (!mList.hidden && !e.target.closest(".amenu")) closeMenu(false); });
+  mList.addEventListener("click", function (e) {
+    var it = e.target.closest('[role^="menuitem"]'); if (!it) return;
+    e.stopPropagation();
+    closeMenu(true);
+    runTool(it.getAttribute("data-tool"));
+  });
+
+  function comparisonText() {
+    var cs = courses(), out = [];
+    if (!cs.length) return "No courses in this comparison.";
+    out.push("Course comparison – University of Portsmouth (September 2027 entry)");
+    out.push("Courses: " + cs.map(function (c) { return c.name; }).join("; "));
+    (OPT.copyFacts ? FACTS.filter(OPT.copyFacts) : FACTS).forEach(function (f) {
+      out.push(""); out.push(f.label.toUpperCase());
+      cs.forEach(function (c) { out.push("- " + c.name + ": " + f.text(c)); });
+      if (f.k === "duration") cs.forEach(function (c) {
+        c.options.forEach(function (o) { out.push("  · " + c.short + ", " + o.name + ": placement year " + (o.placement ? "yes" : "no")); });
+      });
+    });
+    out.push(""); out.push("Course pages:");
+    cs.forEach(function (c) { out.push("- " + c.name + ": " + c.url); });
+    out.push(""); out.push("Fees are subject to annual increase. Module availability may change. Check the course pages for the latest information.");
+    return out.join("\n");
+  }
+  function copyText(txt, okMsg) {
+    var back = document.activeElement;
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = txt; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+      dlg.appendChild(ta); ta.select();
+      var ok = false; try { ok = document.execCommand("copy"); } catch (err) {}
+      ta.remove(); if (back) back.focus();
+      toast(ok ? okMsg : "Couldn’t copy. Your browser blocked it.");
+    }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(txt).then(function () { toast(okMsg); }, fallback);
+    else fallback();
+  }
+  function share() {
+    var data = { title: document.getElementById("cc-h").textContent + " | University of Portsmouth", text: "Comparing " + courses().map(function (c) { return c.short; }).join(", "), url: location.href };
+    if (navigator.share && (!navigator.canShare || navigator.canShare(data))) {
+      navigator.share(data).catch(function (err) { if (err && err.name !== "AbortError") copyText(location.href, "Link copied. Paste it to share."); });
+    } else copyText(location.href, "Link copied. Paste it to share.");
+  }
+
+  /* ---------- Was this helpful? ---------- */
+  var fb = document.getElementById("fb");
+  fb.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-fb]"); if (!b) return;
+    if (b.getAttribute("data-fb") === "yes") {
+      fb.innerHTML = '<p tabindex="-1">Thanks for your feedback.</p>';
+      fb.firstChild.focus();
+    } else {
+      fb.innerHTML = '<p>Thanks for your feedback.</p><form id="fb-form"><label for="fb-more">What was missing? (optional)</label>' +
+        '<textarea id="fb-more" name="more" rows="3"></textarea><button type="submit" class="sbtn">Send</button></form>';
+      document.getElementById("fb-more").focus();
+      announce("Thanks for your feedback.");
+    }
+  });
+  fb.addEventListener("submit", function (e) {
+    e.preventDefault();
+    fb.innerHTML = '<p tabindex="-1">Thanks, we’ve got your comment.</p>';
+    fb.firstChild.focus();
+  });
+  // PROTO: "Thanks" is announced by moving focus to it (Yes) or through the polite live region (No, where focus goes to the text box), so it is never read twice. Answers aren't stored; Clarity records the clicks.
+
+  /* ---------- Dialog: focus, focus trap, close and reopen ---------- */
+  var scrim = document.querySelector(".cc-scrim");
+  var reopen = document.createElement("button");
+  reopen.type = "button"; reopen.className = "cc-reopen"; reopen.hidden = true;
+  document.body.appendChild(reopen);
+  dlg.addEventListener("keydown", function (e) {
+    if (e.key !== "Tab") return;
+    var f = Array.prototype.slice.call(dlg.querySelectorAll("a[href], button:not([tabindex='-1']):not([disabled]), textarea, input, [tabindex='0']"))
+      .filter(function (el) { return el.getClientRects().length && !el.closest("[hidden]"); });
+    if (!f.length) return;
+    if (e.shiftKey && (document.activeElement === f[0] || document.activeElement === dlg)) { e.preventDefault(); f[f.length - 1].focus(); }
+    else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+  });
+  function closeCc() { closeMenu(false); dlg.hidden = true; scrim.hidden = true; document.body.classList.remove("no-scroll"); reopen.hidden = false; reopen.focus(); }
+  function openCc() { dlg.hidden = false; scrim.hidden = false; document.body.classList.add("no-scroll"); reopen.hidden = true; dlg.focus({ preventScroll: true }); measure(); }
+  dlg.querySelector("[data-cc-close]").addEventListener("click", closeCc);
+  reopen.addEventListener("click", openCc);
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !dlg.hidden) closeCc(); });
+
+  window.CC = { render: render, measure: measure, state: state, COURSES: COURSES, toast: toast, announce: announce };
+  render();
+  dlg.focus({ preventScroll: true });
+})();
+
+</script>
+</body>
+</html>
